@@ -4493,6 +4493,15 @@ struct TestMain {
         await runPostProcessingPipelineEdgeCaseTests()
         await runVideoWriterEdgeCaseTests()
 
+        // Personal Coach Phase 0 Tests
+        runAppLoggerTests()
+        await runEventBusTests()
+        runSQLiteDatabaseTests()
+        runSchemaTests()
+        runUnifiedStoreTests()
+        runStoreSearchTests()
+        runLegacyHistoryMigratorTests()
+
         print("\n================================================")
         print("Results: \(passedTests)/\(totalTests) passed")
         if failedTests.isEmpty {

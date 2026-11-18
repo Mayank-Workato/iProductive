@@ -16,6 +16,10 @@ Capture (mic + system audio, separate tracks)
 Stack: Swift/SwiftUI, ScreenCaptureKit, Apple Speech + whisper.cpp, SQLite (FTS5), MLX or Ollama.
 Hardware: M4 Max, 36GB. Plan for large Whisper live plus a 14B-class LLM; 32B 4-bit is possible but tight.
 
+## Status
+
+- **Phase 0: done.** Logger, event bus, unified SQLite store (FTS5 search), legacy history import, coordinator dual-write. 445/445 tests pass.
+
 ## Phases
 
 | # | Phase | Done when |

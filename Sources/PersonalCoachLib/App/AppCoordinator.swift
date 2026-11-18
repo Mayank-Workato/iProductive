@@ -17,16 +17,27 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     private var currentRecord: MeetingRecord?
 
+    /// App-wide event bus. Later phases (live transcript, extraction, coaching) subscribe here.
+    public let eventBus: EventBus
+    /// Unified SQLite store. `nil` if it could not be opened; the app then keeps working on the
+    /// legacy JSON history only.
+    public let store: UnifiedStore?
+    private let logger = AppLogger.shared
+
     public init(
         appState: AppState = AppState(),
         appSettings: AppSettings = AppSettings(),
         permissionsManager: PermissionsManager = PermissionsManager(),
-        menuBarManager: MenuBarManager = MenuBarManager()
+        menuBarManager: MenuBarManager = MenuBarManager(),
+        eventBus: EventBus = EventBus(),
+        store: UnifiedStore? = AppCoordinator.openDefaultStore()
     ) {
         self.appState = appState
         self.appSettings = appSettings
         self.permissionsManager = permissionsManager
         self.menuBarManager = menuBarManager
+        self.eventBus = eventBus
+        self.store = store
 
         let rules = MeetingDetectionRules(
             debounceInterval: appSettings.detectionDebounceSeconds,
@@ -39,6 +50,13 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         self.recordingDatabase = RecordingDatabase()
 
         self.meetingDetector.delegate = self
+
+        // Bring old recording history into the unified store without blocking launch.
+        if let store {
+            Task.detached(priority: .utility) {
+                LegacyHistoryMigrator(store: store).migrate()
+            }
+        }
 
         // Start permission checks and meeting detection immediately at init.
         // The async work runs in a Task after init completes.
@@ -116,6 +134,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
     // MARK: - MeetingDetectorDelegate
 
     public func meetingDidStart(app: MeetingApp, title: String) {
+        eventBus.publish(.meetingDetected(app: app.rawValue, title: title))
         guard appSettings.autoDetectMeetings else { return }
         guard !appState.isRecording else { return }
         Task { @MainActor in
@@ -124,6 +143,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
     }
 
     public func meetingDidEnd(app: MeetingApp, duration: TimeInterval) {
+        eventBus.publish(.meetingEnded(app: app.rawValue, duration: duration))
         guard appState.isRecording else { return }
         Task { @MainActor in
             await stopRecording()
@@ -178,9 +198,12 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             return
         }
 
+        mirrorToStore(record)
+
         // Wire up callbacks
         coordinator.onRecordingStarted = { [weak self] in
             self?.appState.startRecording(app: .teams)
+            self?.eventBus.publish(.recordingStarted(eventID: record.id))
             self?.updateMenuBar()
         }
 
@@ -211,6 +234,8 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             }
             try? recordingDatabase.update(record)
             self.currentRecord = record
+            mirrorToStore(record)
+            eventBus.publish(.recordingStopped(eventID: record.id, duration: record.duration ?? 0))
 
             // Start post-processing if enabled and recording file is valid
             if appSettings.autoTranscribe, let url = outputURL {
@@ -282,8 +307,10 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
                     self?.appState.updateProcessingStatus(.extractingAudio)
                 case .transcribing:
                     self?.appState.updateProcessingStatus(.transcribing)
+                    self?.eventBus.publish(.processingStateChanged(eventID: record.id, state: .transcribing))
                 case .summarizing:
                     self?.appState.updateProcessingStatus(.summarizing)
+                    self?.eventBus.publish(.processingStateChanged(eventID: record.id, state: .summarizing))
                 case .completed:
                     self?.appState.updateProcessingStatus(.done)
                 case .failed(let msg):
@@ -309,8 +336,49 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             updatedRecord.processingState = .failed
         }
         try? recordingDatabase.update(updatedRecord)
+        mirrorToStore(updatedRecord)
+        if let segments = result.transcription?.segments {
+            storeSegments(segments, for: updatedRecord)
+        }
+        eventBus.publish(.processingStateChanged(eventID: record.id, state: updatedRecord.processingState))
         self.currentRecord = nil
         updateMenuBar()
+    }
+
+    // MARK: - Unified store
+
+    /// Opens the default on-disk store. Returns nil (and logs) rather than crashing on failure.
+    public static func openDefaultStore() -> UnifiedStore? {
+        do {
+            return try UnifiedStore(path: UnifiedStore.defaultURL().path)
+        } catch {
+            AppLogger.shared.error(.store, "Could not open unified store: \(error)")
+            return nil
+        }
+    }
+
+    /// Dual-write during the transition: the JSON database still drives the UI,
+    /// the unified store receives the same events.
+    private func mirrorToStore(_ record: MeetingRecord) {
+        guard let store else { return }
+        do {
+            try store.upsert(TimelineEvent(meetingRecord: record))
+        } catch {
+            logger.error(.store, "Could not mirror meeting \(record.id) to store: \(error)")
+        }
+    }
+
+    private func storeSegments(_ segments: [TranscriptSegment], for record: MeetingRecord) {
+        guard let store else { return }
+        let stored = segments.map {
+            StoredSegment(eventID: record.id, startTime: $0.startTime, endTime: $0.endTime,
+                          text: $0.text, speaker: nil, isFinal: true)
+        }
+        do {
+            try store.upsert(segments: stored)
+        } catch {
+            logger.error(.store, "Could not store transcript for \(record.id): \(error)")
+        }
     }
 
     // MARK: - Helpers
@@ -343,5 +411,6 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         let folderURL = URL(fileURLWithPath: record.folderPath)
         try? recordingStorage.deleteRecording(at: folderURL)
         try? recordingDatabase.delete(id: record.id)
+        try? store?.deleteEvent(id: record.id)
     }
 }
