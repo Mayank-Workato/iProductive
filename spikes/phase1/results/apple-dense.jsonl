@@ -1,0 +1,469 @@
+{"audioSeconds":103.28943750000001,"kind":"start","mode":"apple","pid":92356,"speed":1,"wav":"\/Users\/mayankchokhani\/PersonalCoach\/spikes\/phase1\/audio\/dense.wav"}
+{"kind":"info","targetFormat":"<AVAudioFormat 0x1050e33e0:  1 ch,  16000 Hz, Int16>"}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks","wall":3.9291484589999999}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks for","wall":3.9294045419999999}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks for join","wall":3.9295109589999999}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks for joining","wall":3.9296229170000001}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks for joining everyone","wall":3.9296943340000001}
+{"audioPos":4,"end":4,"final":false,"kind":"result","start":0,"text":"Thanks for joining everyone.","wall":3.9297883749999998}
+{"audioPos":4.0999999999999996,"end":1.5600000000000001,"final":true,"kind":"result","start":0,"text":"Thanks for joining everyone.","wall":4.0103410420000003}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today","wall":4.0104294999999999}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I","wall":4.0104572919999999}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want","wall":4.0104767499999996}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to","wall":4.0105069999999996}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk","wall":4.0105542090000004}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through","wall":4.0105886249999996}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the","wall":4.0106225000000002}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the re","wall":4.0106719589999997}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the ren","wall":4.0107184589999996}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renew","wall":4.0107809169999999}
+{"audioPos":4.0999999999999996,"end":4.0999999999999996,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal","wall":4.0108907089999999}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan","wall":7.7199438750000002}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for","wall":7.7202717500000002}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Ac","wall":7.7204422920000004}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme","wall":7.7215367500000003}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and","wall":7.7216262499999999}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the","wall":7.7217059590000003}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open","wall":7.7217862090000002}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open it","wall":7.7218730840000003}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items","wall":7.7220119169999997}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on","wall":7.7224929170000003}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the","wall":7.7226737920000001}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the W","wall":7.7227934170000001}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Werc","wall":7.7229592919999996}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Wercado","wall":7.7231279170000002}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Wercado m","wall":7.7233255420000004}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Wercado mig","wall":7.7234798339999999}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Wercado migration.","wall":7.7236561669999997}
+{"audioPos":7.7999999999999998,"end":6.8399999999999999,"final":true,"kind":"result","start":1.5600000000000001,"text":" Today I want to walk through the renewal plan for Acme and the open items on the Wercado migration.","wall":7.8001350839999999}
+{"audioPos":7.7999999999999998,"end":7.7999999999999998,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure","wall":7.8002253340000003}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure B","wall":11.527339917000001}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Bef","wall":11.527582334}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before","wall":11.527633834}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we","wall":11.52767725}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start","wall":11.527718500000001}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start,","wall":11.527795834000001}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we","wall":11.528520125}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we sign","wall":11.529023125}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed","wall":11.529218500000001}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off","wall":11.529349}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on","wall":11.529515958999999}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the","wall":11.529851292}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the re","wall":11.53012725}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revis","wall":11.53038175}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised","wall":11.530682709000001}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised stat","wall":11.531322667}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement","wall":11.531583334}
+{"audioPos":11.6,"end":11.6,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of","wall":11.5318665}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work","wall":15.414947292000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last","wall":15.4153875}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday","wall":15.415583208999999}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday,","wall":15.416426875000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so","wall":15.416855333999999}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so leg","wall":15.417223625}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal","wall":15.417612500000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is","wall":15.418071167000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is done","wall":15.418350584000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is done on","wall":15.419071792}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is done on our","wall":15.419499291999999}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side","wall":15.419981375000001}
+{"audioPos":15.5,"end":15.5,"final":false,"kind":"result","start":6.8399999999999999,"text":" Sure Before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side.","wall":15.420571459}
+{"audioPos":15.6,"end":14.699999999999999,"final":true,"kind":"result","start":6.8399999999999999,"text":" Sure, before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side.","wall":15.512494374999999}
+{"audioPos":15.6,"end":15.6,"final":false,"kind":"result","start":14.699999999999999,"text":" Great","wall":15.512593583999999}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":14.699999999999999,"text":" Great.","wall":19.221201958999998}
+{"audioPos":19.300000000000001,"end":15.539999999999999,"final":true,"kind":"result","start":14.699999999999999,"text":" Great.","wall":19.239519999999999}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Pri","wall":19.239587125}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya","wall":19.239657584}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya,","wall":19.239694917000001}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can","wall":19.239743334}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you","wall":19.239783625000001}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send","wall":19.239835458999998}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the","wall":19.239971624999999}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the upd","wall":19.240032416999998}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated","wall":19.240097375000001}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order","wall":19.240181042}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form","wall":19.240344084}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to","wall":19.240535084000001}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to pro","wall":19.240643834}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to proc","wall":19.240756542}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procure","wall":19.240852833999998}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement","wall":19.240970541999999}
+{"audioPos":19.300000000000001,"end":19.300000000000001,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by","wall":19.241100291999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday","wall":23.124405291999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday the","wall":23.125181125000001}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday the 14","wall":23.125568417}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday the 14th","wall":23.125920624999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday the 14th?","wall":23.126224624999999}
+{"audioPos":23.199999999999999,"end":20.039999999999999,"final":true,"kind":"result","start":15.539999999999999,"text":" Priya, can you send the updated order form to procurement by Friday the 14th?","wall":23.19102625}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes","wall":23.191125625000002}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes,","wall":23.191149709000001}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I","wall":23.191189958999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will","wall":23.191230209}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send","wall":23.191273500000001}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it","wall":23.191343875000001}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by","wall":23.191388291999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end","wall":23.191433499999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of","wall":23.191489666999999}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day","wall":23.191538584}
+{"audioPos":23.199999999999999,"end":23.199999999999999,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday","wall":23.191593292}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so","wall":26.919006416999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they","wall":26.919263916999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have","wall":26.919657417}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a","wall":26.920003417}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a full","wall":26.920475541999998}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a full day","wall":26.920910917}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a full day to","wall":26.921254749999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a full day to review","wall":26.921679791999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday so they have a full day to review.","wall":26.922081083999998}
+{"audioPos":27,"end":24.719999999999999,"final":true,"kind":"result","start":20.039999999999999,"text":" Yes, I will send it by end of day Thursday, so they have a full day to review.","wall":26.972983374999998}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":24.719999999999999,"text":" Per","wall":26.973108750000002}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":24.719999999999999,"text":" Perfect","wall":26.973171292}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":24.719999999999999,"text":" Perfect.","wall":26.973201792000001}
+{"audioPos":27,"end":25.559999999999999,"final":true,"kind":"result","start":24.719999999999999,"text":" Perfect.","wall":26.978552334}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":25.559999999999999,"text":" on","wall":26.978645499999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":25.559999999999999,"text":" on the","wall":26.978707249999999}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":25.559999999999999,"text":" on the int","wall":26.978742042}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integ","wall":26.978772709000001}
+{"audioPos":27,"end":27,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration","wall":26.978845249999999}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side","wall":30.715428333999999}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side,","wall":30.715486500000001}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we","wall":30.715750458999999}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need","wall":30.715816499999999}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to","wall":30.715913167}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move","wall":30.716107292}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the","wall":30.716222250000001}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sal","wall":30.716367584}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales","wall":30.716459292}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales force","wall":30.716655416999998}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece","wall":30.716821499999998}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to","wall":30.716898416999999}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Net","wall":30.716989250000001}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netu","wall":30.717361749999998}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite rec","wall":30.717527}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recip","wall":30.717665042}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into","wall":30.717797000000001}
+{"audioPos":30.800000000000001,"end":30.800000000000001,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into produ","wall":30.717949292}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production","wall":34.621390333999997}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before","wall":34.622075959}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the","wall":34.622431417000001}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the qu","wall":34.622705875000001}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the quarter","wall":34.623083209000001}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the quarter end","wall":34.623603791999997}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the quarter ends","wall":34.624069499999997}
+{"audioPos":34.700000000000003,"end":34.700000000000003,"final":false,"kind":"result","start":25.559999999999999,"text":" on the integration side, we need to move the sales forcece to Netuite recipes into production before the quarter ends.","wall":34.624530999999998}
+{"audioPos":34.799999999999997,"end":31.859999999999999,"final":true,"kind":"result","start":25.559999999999999,"text":" On the integration side, we need to move the sales force to NetSuite recipes into production before the quarter ends.","wall":34.712198459}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The","wall":34.712297624999998}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main","wall":34.712361209000001}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main block","wall":34.712400666999997}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker","wall":34.712423625}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is","wall":34.712465209000001}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the","wall":34.712499708999999}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sand","wall":34.712544874999999}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sandbox","wall":34.712621374999998}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sandbox con","wall":34.712708542000001}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sandbox conne","wall":34.712761708999999}
+{"audioPos":34.799999999999997,"end":34.799999999999997,"final":false,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sandbox connection.","wall":34.712811834}
+{"audioPos":34.799999999999997,"end":34.32,"final":true,"kind":"result","start":31.859999999999999,"text":" The main blocker is the sandbox connection.","wall":34.734065749999999}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our","wall":38.415322416999999}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our ad","wall":38.415506792000002}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin","wall":38.415767959}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin,","wall":38.415918083999998}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel","wall":38.416284083999997}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still","wall":38.417225166999998}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs","wall":38.417448833999998}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to","wall":38.417824625000002}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to r","wall":38.418018416999999}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rot","wall":38.418211083999999}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the","wall":38.418758124999997}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the A","wall":38.418983625000003}
+{"audioPos":38.5,"end":38.5,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the AP","wall":38.419437791999997}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API","wall":42.321023500000003}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API to","wall":42.321211208999998}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token","wall":42.321378834000001}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and","wall":42.321458084}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share","wall":42.321540542000001}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the","wall":42.321623291999998}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the new","wall":42.321721625000002}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the new cred","wall":42.322005959000002}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the new credential","wall":42.322143959000002}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the new credentials","wall":42.322238624999997}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":34.32,"text":" Our admin, Daniel still needs to rotate the API token and share the new credentials.","wall":42.322368333999997}
+{"audioPos":42.399999999999999,"end":40.380000000000003,"final":true,"kind":"result","start":34.32,"text":" Our admin, Daniel, still needs to rotate the API token and share the new credentials.","wall":42.389387458999998}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay","wall":42.389480124999999}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay.","wall":42.389514042000002}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay,","wall":42.389554416999999}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I","wall":42.389587208999998}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will","wall":42.389622500000002}
+{"audioPos":42.399999999999999,"end":42.399999999999999,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow","wall":42.389676709}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up","wall":46.117849333999999}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with","wall":46.11817525}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel","wall":46.118878834}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today","wall":46.119089709000001}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and","wall":46.119578791999999}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask","wall":46.119856667000001}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him","wall":46.120149542}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to","wall":46.120328334}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to conf","wall":46.120785499999997}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm","wall":46.121159792}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the","wall":46.121657417000002}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the to","wall":46.12207325}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token","wall":46.122358249999998}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token r","wall":46.122731792000003}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rot","wall":46.123073249999997}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rotation","wall":46.123450834000003}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rotation by","wall":46.123875292000001}
+{"audioPos":46.200000000000003,"end":46.200000000000003,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rotation by Wednesday","wall":46.124475167}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rotation by Wednesday.","wall":49.914346917000003}
+{"audioPos":50,"end":46.200000000000003,"final":true,"kind":"result","start":40.380000000000003,"text":" Okay, I will follow up with Daniel today and ask him to confirm the token rotation by Wednesday.","wall":49.977922583999998}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":46.200000000000003,"text":" One","wall":49.978020749999999}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":46.200000000000003,"text":" One more","wall":49.978062250000001}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":46.200000000000003,"text":" One more thing","wall":49.978112750000001}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":46.200000000000003,"text":" One more thing.","wall":49.978175667000002}
+{"audioPos":50,"end":47.100000000000001,"final":true,"kind":"result","start":46.200000000000003,"text":" One more thing.","wall":49.986374542}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We","wall":49.986437917000003}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We are","wall":49.986467042000001}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing","wall":49.986495499999997}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about","wall":49.986526584000003}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 25","wall":49.986860792000002}
+{"audioPos":50,"end":50,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250","wall":49.986950499999999}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 fa","wall":53.823392499999997}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed","wall":53.823880334000002}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed job","wall":53.823954084}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs","wall":53.824003042000001}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per","wall":53.824054250000003}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day","wall":53.824172500000003}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in","wall":53.824882959}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the","wall":53.825197666999998}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the inv","wall":53.825526709000002}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice","wall":53.825711542000001}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice syn","wall":53.825937125000003}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync","wall":53.826295334000001}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync,","wall":53.826763084}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, most","wall":53.8270725}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly","wall":53.827299875000001}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly time","wall":53.827651291999999}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly timeout","wall":53.827954750000004}
+{"audioPos":53.899999999999999,"end":53.899999999999999,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly timeouts","wall":53.828277042000003}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly timeouts.","wall":57.613429209000003}
+{"audioPos":57.700000000000003,"end":53.880000000000003,"final":true,"kind":"result","start":47.100000000000001,"text":" We are seeing about 250 failed jobs per day in the invoice sync, mostly timeouts.","wall":57.677502791999999}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That","wall":57.677634959000002}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is","wall":57.677746874999997}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is higher","wall":57.677805374999998}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is higher than","wall":57.677853208999998}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is higher than expect","wall":57.677916042}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is higher than expected","wall":57.677997124999997}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":53.880000000000003,"text":" That is higher than expected.","wall":57.678042542}
+{"audioPos":57.700000000000003,"end":54.960000000000001,"final":true,"kind":"result","start":53.880000000000003,"text":" That is higher than expected.","wall":57.690986625000001}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let","wall":57.691056916999997}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me","wall":57.691097249999999}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check","wall":57.691133917000002}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the","wall":57.691202292}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the er","wall":57.691272709000003}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error","wall":57.691315541999998}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error hand","wall":57.691361084}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling","wall":57.691405291999999}
+{"audioPos":57.700000000000003,"end":57.700000000000003,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings","wall":57.691451209}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and","wall":61.514137374999997}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send","wall":61.514608791999997}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you","wall":61.514657374999999}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a","wall":61.514689916999998}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a sum","wall":61.514734375000003}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary","wall":61.514768500000002}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of","wall":61.514824834000002}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of ret","wall":61.515121708999999}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry","wall":61.515301166999997}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry opt","wall":61.515488916999999}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry options","wall":61.515661000000001}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry options next","wall":61.515813874999999}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry options next week","wall":61.515992625000003}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry options next week.","wall":61.516156791999997}
+{"audioPos":61.600000000000001,"end":60,"final":true,"kind":"result","start":54.960000000000001,"text":" Let me check the error handling settings and send you a summary of retry options next week.","wall":61.576787584000002}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":60,"text":" I","wall":61.576863250000002}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":60,"text":" I appreciate","wall":61.576926374999999}
+{"audioPos":61.600000000000001,"end":61.600000000000001,"final":false,"kind":"result","start":60,"text":" I appreciate it","wall":61.576979999999999}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":60,"text":" I appreciate it.","wall":65.318966375000002}
+{"audioPos":65.400000000000006,"end":61.560000000000002,"final":true,"kind":"result","start":60,"text":" I appreciate it.","wall":65.332852541999998}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also","wall":65.332940750000006}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also,","wall":65.333017584000004}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can","wall":65.333097209000002}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we","wall":65.333118709000004}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule","wall":65.333224959000006}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a","wall":65.333634833999994}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training","wall":65.333738292000007}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training s","wall":65.334007084000007}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session","wall":65.334109709000003}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for","wall":65.334228792000005}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the","wall":65.334389208999994}
+{"audioPos":65.400000000000006,"end":65.400000000000006,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the fin","wall":65.334548792000007}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the finance","wall":69.112388959}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the finance team","wall":69.112521208999993}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the finance team.","wall":69.112610500000002}
+{"audioPos":69.200000000000003,"end":65.760000000000005,"final":true,"kind":"result","start":61.560000000000002,"text":" Also, can we schedule a training session for the finance team?","wall":69.150103999999999}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe","wall":69.150218499999994}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45","wall":69.150270042000002}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes","wall":69.150334291999997}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in","wall":69.150431249999997}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the","wall":69.150481959000004}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1","wall":69.150533209000002}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1st","wall":69.150580042000001}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1st week","wall":69.150626916999997}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1st week of","wall":69.150671791999997}
+{"audioPos":69.200000000000003,"end":69.200000000000003,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1st week of December","wall":69.150723416999995}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":65.760000000000005,"text":" maybe 45 minutes in the 1st week of December.","wall":73.015059124999993}
+{"audioPos":73.099999999999994,"end":69.239999999999995,"final":true,"kind":"result","start":65.760000000000005,"text":" Maybe 45 minutes in the 1st week of December.","wall":73.045625333999993}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.239999999999995,"text":" Ab","wall":73.045702250000005}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.239999999999995,"text":" Abs","wall":73.045742083999997}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.239999999999995,"text":" Absolutely","wall":73.045767291999994}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.239999999999995,"text":" Absolutely.","wall":73.045793333999995}
+{"audioPos":73.099999999999994,"end":69.959999999999994,"final":true,"kind":"result","start":69.239999999999995,"text":" Absolutely.","wall":73.053431625000002}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I","wall":73.053501499999996}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will","wall":73.053587833999998}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will d","wall":73.05364075}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft","wall":73.053704749999994}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a","wall":73.053779542000001}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a prop","wall":73.053831041999999}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed","wall":73.053869667000001}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed ag","wall":73.053927999999999}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agend","wall":73.054013041999994}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and","wall":73.054244749999995}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share","wall":73.054406083999993}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it","wall":73.054509749999994}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with","wall":73.054629167000002}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you","wall":73.054748333999996}
+{"audioPos":73.099999999999994,"end":73.099999999999994,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by","wall":73.054855166999999}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday","wall":76.826583499999998}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday,","wall":76.826761458999997}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and","wall":76.826908916999997}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we","wall":76.827130499999996}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can","wall":76.827530667000005}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick","wall":76.827811667000006}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a","wall":76.828098999999995}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a date","wall":76.828394458999995}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a date from","wall":76.828696958999998}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a date from there","wall":76.829025583999993}
+{"audioPos":76.900000000000006,"end":76.900000000000006,"final":false,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a date from there.","wall":76.829373167}
+{"audioPos":77,"end":74.760000000000005,"final":true,"kind":"result","start":69.959999999999994,"text":" I will draft a proposed agenda and share it with you by Monday, and we can pick a date from there.","wall":76.908698916999995}
+{"audioPos":77,"end":77,"final":false,"kind":"result","start":74.760000000000005,"text":" Last","wall":76.908815958999995}
+{"audioPos":77,"end":77,"final":false,"kind":"result","start":74.760000000000005,"text":" Last question","wall":76.908886917000004}
+{"audioPos":77,"end":77,"final":false,"kind":"result","start":74.760000000000005,"text":" Last question.","wall":76.908925292000006}
+{"audioPos":77,"end":75.900000000000006,"final":true,"kind":"result","start":74.760000000000005,"text":" Last question.","wall":76.914402667000004}
+{"audioPos":77,"end":77,"final":false,"kind":"result","start":75.900000000000006,"text":" What","wall":76.914463917000006}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is","wall":80.716031459000007}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the","wall":80.716224334000003}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process","wall":80.716285749999997}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if","wall":80.716587583999996}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we","wall":80.716652209000003}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want","wall":80.71684175}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to","wall":80.717046667000005}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add","wall":80.717255667000003}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an","wall":80.717415750000001}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an M","wall":80.717661917000001}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MC","wall":80.717771459000005}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP","wall":80.717908249999994}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP ser","wall":80.718040000000002}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server","wall":80.718311209000007}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for","wall":80.718469291999995}
+{"audioPos":80.799999999999997,"end":80.799999999999997,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the","wall":80.718600542000004}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support","wall":84.520335166999999}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team","wall":84.520783625000007}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team later","wall":84.521034584000006}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team later this","wall":84.521603499999998}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team later this year","wall":84.522011625000005}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team later this year?","wall":84.522519791999997}
+{"audioPos":84.599999999999994,"end":81.540000000000006,"final":true,"kind":"result","start":75.900000000000006,"text":" What is the process if we want to add an MCP server for the support team later this year?","wall":84.578000458999995}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We","wall":84.578137541999993}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can","wall":84.578189499999993}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can sc","wall":84.578251084000001}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope","wall":84.578349541999998}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that","wall":84.578398042000003}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as","wall":84.578446709000005}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as a","wall":84.578518833999993}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as a ph","wall":84.578557291999999}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as a phase","wall":84.5785865}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as a phase two","wall":84.578635583999997}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":81.540000000000006,"text":" We can scope that as a phase two?","wall":84.578683541999993}
+{"audioPos":84.599999999999994,"end":83.700000000000003,"final":true,"kind":"result","start":81.540000000000006,"text":" We can scope that as a phase two?","wall":84.599080999999998}
+{"audioPos":84.599999999999994,"end":84.599999999999994,"final":false,"kind":"result","start":83.700000000000003,"text":" I","wall":84.599143584000004}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will","wall":88.315239000000005}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask","wall":88.315379333999999}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our","wall":88.315762417000002}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our sol","wall":88.315921583999994}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solut","wall":88.316206249999993}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are","wall":88.317011209}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect","wall":88.317317083999995}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to","wall":88.317643042}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prep","wall":88.317945374999994}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare","wall":88.318147084000003}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a","wall":88.318423709000001}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short","wall":88.318675916999993}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short prop","wall":88.319104874999994}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short propos","wall":88.319244874999995}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal","wall":88.319380374999994}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with","wall":88.319563041999999}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with p","wall":88.319744291999996}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pric","wall":88.319888833999997}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing","wall":88.320038542000006}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing for","wall":88.320197209}
+{"audioPos":88.400000000000006,"end":88.400000000000006,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing for the","wall":88.320356000000004}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing for the next","wall":92.213359459000003}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing for the next call","wall":92.213486250000003}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connect to prepare a short proposal with pricing for the next call.","wall":92.213583249999999}
+{"audioPos":92.299999999999997,"end":88.739999999999995,"final":true,"kind":"result","start":83.700000000000003,"text":" I will ask our solutions are connected to prepare a short proposal with pricing for the next call.","wall":92.276635834000004}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That","wall":92.276841958999995}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works","wall":92.276895667000005}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for","wall":92.276926708999994}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for us","wall":92.277013667000006}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for us to","wall":92.277111125000005}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for us to rec","wall":92.277159041999994}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for us to recap","wall":92.277202291999998}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":88.739999999999995,"text":" That works for us to recap.","wall":92.277242541999996}
+{"audioPos":92.299999999999997,"end":91.379999999999995,"final":true,"kind":"result","start":88.739999999999995,"text":" That works for us to recap.","wall":92.294421249999999}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":91.379999999999995,"text":" I","wall":92.294481250000004}
+{"audioPos":92.299999999999997,"end":92.299999999999997,"final":false,"kind":"result","start":91.379999999999995,"text":" I send","wall":92.294523792000007}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":91.379999999999995,"text":" I send the","wall":96.023805749999994}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":91.379999999999995,"text":" I send the order","wall":96.025599374999999}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":91.379999999999995,"text":" I send the order for","wall":96.025729374999997}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":91.379999999999995,"text":" I send the order for Thursday","wall":96.025775999999993}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":91.379999999999995,"text":" I send the order for Thursday.","wall":96.025821917000002}
+{"audioPos":96.099999999999994,"end":93.540000000000006,"final":true,"kind":"result","start":91.379999999999995,"text":" I send the order form Thursday.","wall":96.051002374999996}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel","wall":96.051102459000006}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel r","wall":96.051191000000003}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rot","wall":96.051244667000006}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates","wall":96.051284584000001}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the","wall":96.051327083999993}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the to","wall":96.051369625000007}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token","wall":96.051478500000002}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by","wall":96.051604917000006}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday","wall":96.051687541999996}
+{"audioPos":96.099999999999994,"end":96.099999999999994,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday.","wall":96.051757875000007}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and","wall":99.927349958999997}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you","wall":99.928870833999994}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share","wall":99.928984834000005}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the","wall":99.929046124999999}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the ret","wall":99.929103792000006}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry","wall":99.929163333999995}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry opt","wall":99.929474291999995}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options","wall":99.929659666999996}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and","wall":99.929955667000002}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and the","wall":99.930256459000006}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and the training","wall":99.930662792000007}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and the training ag","wall":99.931224209000007}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and the training agend","wall":99.931529249999997}
+{"audioPos":100,"end":100,"final":false,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday. and you share the retry options and the training agenda.","wall":99.931987958999997}
+{"audioPos":100.09999999999999,"end":99.120000000000005,"final":true,"kind":"result","start":93.540000000000006,"text":" Daniel rotates the token by Wednesday, and you share the retry options and the training agenda.","wall":100.002956}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":99.120000000000005,"text":" Exactly","wall":103.221353334}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":99.120000000000005,"text":" Exactly right","wall":103.221631042}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":99.120000000000005,"text":" Exactly right.","wall":103.221756}
+{"audioPos":103.28943750000001,"end":100.26000000000001,"final":true,"kind":"result","start":99.120000000000005,"text":" Exactly right.","wall":103.23881666699999}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks","wall":103.23897624999999}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again","wall":103.239034667}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and","wall":103.23910025000001}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk","wall":103.23915358399999}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to","wall":103.239320417}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to you","wall":103.239467459}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to you all","wall":103.23985695899999}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to you all next","wall":103.24007254199999}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to you all next week","wall":103.240194417}
+{"audioPos":103.28943750000001,"end":103.28943750000001,"final":false,"kind":"result","start":100.26000000000001,"text":" Thanks again and talk to you all next week.","wall":103.24031358400001}
+{"audioPos":103.28943750000001,"end":102.84,"final":true,"kind":"result","start":100.26000000000001,"text":" Thanks again, and talk to you all next week.","wall":103.26941870900001}
+{"audioSeconds":103.28943750000001,"finalizeSeconds":0.10888779200000442,"kind":"done","wall":103.313514375}

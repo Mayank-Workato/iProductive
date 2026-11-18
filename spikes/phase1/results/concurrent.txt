@@ -1,0 +1,33 @@
+################ whisper streaming + gemma4 extraction every 15s
+WER:            0.3%   (311 ref words, 311 hyp words)
+key-term recall:100%   missed: none
+final lag:      median 0.81s  p90 0.88s  max 1.06s  (n=15)   (from the moment an utterance ends)
+word lag:       median 1.22s  p90 2.10s  max 3.25s  (n=310)   (word on screen minus word spoken)
+inference:      median 0.37s  max 0.68s   queue wait median 0.01s max 0.21s
+real-time factor (inference/audio): median 0.08  max 0.33
+cpu (% of one core, summed over procs): mean 3  peak 14   peak RSS 709 MB
+--- LLM calls during the stream:
+  wall 5.9s | load 0.1s | prompt 501 tok @ 22150 tok/s | output 264 tok @ 46.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.8s | load 0.1s | prompt 501 tok @ 19336 tok/s | output 264 tok @ 58.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.6s | load 0.1s | prompt 501 tok @ 19563 tok/s | output 264 tok @ 61.0 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.6s | load 0.1s | prompt 501 tok @ 18510 tok/s | output 264 tok @ 61.5 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.5s | load 0.1s | prompt 501 tok @ 19574 tok/s | output 264 tok @ 63.3 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.4s | load 0.1s | prompt 501 tok @ 5053 tok/s | output 264 tok @ 64.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.4s | load 0.1s | prompt 501 tok @ 20589 tok/s | output 264 tok @ 64.0 tok/s | valid JSON, items 6, recall 4/5
+System-wide memory free percentage: 50%
+################ whisper streaming + qwen3:32b extraction every 15s
+WER:            0.3%   (311 ref words, 311 hyp words)
+key-term recall:100%   missed: none
+final lag:      median 1.19s  p90 1.65s  max 1.90s  (n=15)   (from the moment an utterance ends)
+word lag:       median 1.56s  p90 2.46s  max 3.37s  (n=310)   (word on screen minus word spoken)
+inference:      median 0.76s  max 0.93s   queue wait median 0.01s max 0.73s
+real-time factor (inference/audio): median 0.14  max 0.38
+cpu (% of one core, summed over procs): mean 2  peak 12   peak RSS 661 MB
+--- LLM calls during the stream:
+  wall 17.9s | load 0.1s | prompt 490 tok @ 6826 tok/s | output 194 tok @ 11.0 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 7440 tok/s | output 194 tok @ 10.6 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.2s | load 0.1s | prompt 490 tok @ 6799 tok/s | output 194 tok @ 10.8 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 1024 tok/s | output 194 tok @ 10.8 tok/s | valid JSON, items 6, recall 5/5
+  wall 19.4s | load 0.1s | prompt 490 tok @ 7024 tok/s | output 194 tok @ 10.1 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 7059 tok/s | output 194 tok @ 10.6 tok/s | valid JSON, items 6, recall 5/5
+System-wide memory free percentage: 11%

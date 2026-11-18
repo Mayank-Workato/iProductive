@@ -6,3 +6,10 @@ DerivedData/
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
 .swiftpm/xcode/xcuserdata
 *.xcodeproj
+
+# Phase 1 spike artifacts
+spikes/phase1/models/
+spikes/phase1/.build/
+spikes/phase1/audio/parts/
+spikes/phase1/audio/*.wav
+spikes/phase1/audio/parts/

@@ -1,0 +1,2302 @@
+load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/0.9.11/libexec/libggml-blas.so
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.019 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 30150.67 MB
+load_backend: loaded MTL backend from /opt/homebrew/Cellar/ggml/0.9.11/libexec/libggml-metal.so
+load_backend: loaded CPU backend from /opt/homebrew/Cellar/ggml/0.9.11/libexec/libggml-cpu-apple_m4.so
+whisper_init_from_file_with_params_no_state: loading model from 'models/ggml-large-v3-turbo-q5_0.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 3
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51866
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 1280
+whisper_model_load: n_audio_head  = 20
+whisper_model_load: n_audio_layer = 32
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 1280
+whisper_model_load: n_text_head   = 20
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 128
+whisper_model_load: ftype         = 8
+whisper_model_load: qntvr         = 2
+whisper_model_load: type          = 5 (large v3)
+whisper_model_load: adding 1609 extra tokens
+whisper_model_load: n_langs       = 100
+whisper_model_load:         MTL0 total size =   573.40 MB
+whisper_model_load: model size    =  573.40 MB
+whisper_backend_init_gpu: device 0: BLAS (type: 3)
+whisper_backend_init_gpu: device 1: MTL0 (type: 1)
+whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)
+whisper_backend_init_gpu: using MTL0 backend
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M4 Max
+ggml_metal_init: picking default device: Apple M4 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+whisper_backend_init: using BLAS backend
+whisper_init_state: kv self size  =   10.49 MB
+whisper_init_state: kv cross size =   31.46 MB
+whisper_init_state: kv pad  size  =    7.86 MB
+whisper_init_state: compute buffer (conv)   =   37.69 MB
+whisper_init_state: compute buffer (encode) =   67.31 MB
+whisper_init_state: compute buffer (cross)  =   63.03 MB
+whisper_init_state: compute buffer (decode) =  100.04 MB
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing '00.wav' (111480 samples, 7.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (33600 samples, 2.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (67200 samples, 4.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (99200 samples, 6.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (115200 samples, 7.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (92800 samples, 5.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (84800 samples, 5.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (123200 samples, 7.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (144000 samples, 9.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (97600 samples, 6.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (129600 samples, 8.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (115200 samples, 7.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (148800 samples, 9.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (102400 samples, 6.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+whisper server listening at http://127.0.0.1:8089
+
+Received request: 00.wav
+Successfully loaded 00.wav
+Running whisper.cpp inference on 00.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (120000 samples, 7.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (121600 samples, 7.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (169600 samples, 10.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (172800 samples, 10.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (70400 samples, 4.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (35200 samples, 2.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (67200 samples, 4.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (100800 samples, 6.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (113600 samples, 7.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (134400 samples, 8.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (92800 samples, 5.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (84800 samples, 5.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (121600 samples, 7.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (107200 samples, 6.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (140800 samples, 8.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (142400 samples, 8.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (96000 samples, 6.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+ loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully l
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (107200 samples, 6.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (126400 samples, 7.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (115200 samples, 7.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (147200 samples, 9.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (102400 samples, 6.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (107200 samples, 6.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (116800 samples, 7.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (120000 samples, 7.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (172800 samples, 10.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (70400 samples, 4.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (33600 samples, 2.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (65600 samples, 4.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (99200 samples, 6.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (115200 samples, 7.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (92800 samples, 5.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+oaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loa
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (84800 samples, 5.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (123200 samples, 7.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (144000 samples, 9.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (97600 samples, 6.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (129600 samples, 8.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (107200 samples, 6.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (115200 samples, 7.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (148800 samples, 9.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (102400 samples, 6.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (120000 samples, 7.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (121600 samples, 7.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (70400 samples, 4.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (102400 samples, 6.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (136000 samples, 8.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (168000 samples, 10.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (172800 samples, 10.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (70400 samples, 4.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+ded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loade
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (33600 samples, 2.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (65600 samples, 4.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (97600 samples, 6.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (129600 samples, 8.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (163200 samples, 10.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (196800 samples, 12.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (230400 samples, 14.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (264000 samples, 16.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (297600 samples, 18.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (329600 samples, 20.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (363200 samples, 22.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (396800 samples, 24.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (204800 samples, 12.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (238400 samples, 14.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (270400 samples, 16.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (304000 samples, 19.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (336000 samples, 21.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (369600 samples, 23.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (203200 samples, 12.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (236800 samples, 14.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (270400 samples, 16.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (302400 samples, 18.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (334400 samples, 20.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (368000 samples, 23.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (104000 samples, 6.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (136000 samples, 8.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (169600 samples, 10.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (201600 samples, 12.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (235200 samples, 14.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (267200 samples, 16.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (300800 samples, 18.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+d a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded 
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (332800 samples, 20.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (366400 samples, 22.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (398400 samples, 24.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (71831 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (33600 samples, 2.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (65600 samples, 4.1 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (99200 samples, 6.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (131200 samples, 8.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (163200 samples, 10.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (196800 samples, 12.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (228800 samples, 14.3 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (262400 samples, 16.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (296000 samples, 18.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (329600 samples, 20.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (361600 samples, 22.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (395200 samples, 24.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (73600 samples, 4.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (203200 samples, 12.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (236800 samples, 14.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (268800 samples, 16.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (302400 samples, 18.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (336000 samples, 21.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (368000 samples, 23.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (38400 samples, 2.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (137600 samples, 8.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (203200 samples, 12.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (236800 samples, 14.8 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (270400 samples, 16.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (302400 samples, 18.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (334400 samples, 20.9 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (368000 samples, 23.0 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (403200 samples, 25.2 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (40000 samples, 2.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (72000 samples, 4.5 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (105600 samples, 6.6 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (139200 samples, 8.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (171200 samples, 10.7 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 8 / 14 | WHISPER : COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'a.wav' (198228 samples, 12.4 sec), 8 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+whisper_print_timings:     load time =   216.91 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =   770.66 ms
+whisper_print_timings:   sample time =  2215.85 ms /     1 runs (  2215.85 ms per run)
+whisper_print_timings:   encode time = 85337.34 ms /   278 runs (   306.97 ms per run)
+whisper_print_timings:   decode time = 11242.87 ms /  8951 runs (     1.26 ms per run)
+whisper_print_timings:   batchd time =   488.64 ms /   654 runs (     0.75 ms per run)
+whisper_print_timings:   prompt time =   301.40 ms /  1860 runs (     0.16 ms per run)
+whisper_print_timings:    total time = 806052.06 ms
+ggml_metal_free: deallocating
+wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+Received request: a.wav
+Successfully loaded a.wav
+Running whisper.cpp inference on a.wav
+
+Caught signal 15, shutting down gracefully...

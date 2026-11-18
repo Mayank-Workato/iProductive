@@ -1,0 +1,6 @@
+  wall 17.9s | load 0.1s | prompt 490 tok @ 6826 tok/s | output 194 tok @ 11.0 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 7440 tok/s | output 194 tok @ 10.6 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.2s | load 0.1s | prompt 490 tok @ 6799 tok/s | output 194 tok @ 10.8 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 1024 tok/s | output 194 tok @ 10.8 tok/s | valid JSON, items 6, recall 5/5
+  wall 19.4s | load 0.1s | prompt 490 tok @ 7024 tok/s | output 194 tok @ 10.1 tok/s | valid JSON, items 6, recall 5/5
+  wall 18.6s | load 0.1s | prompt 490 tok @ 7059 tok/s | output 194 tok @ 10.6 tok/s | valid JSON, items 6, recall 5/5

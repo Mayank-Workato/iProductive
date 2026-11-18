@@ -1,0 +1,30 @@
+=================== apple / clean (real time)
+run:            apple-clean.jsonl
+audio:          112.3s at speed x1
+wall total:     112.3s
+results:        464 (30 final, 434 partial), errors: 0
+WER:            1.9%   (311 ref words, 314 hyp words)
+key-term recall:89%   missed: ['Workato', 'Salesforce']
+first-text lag: median 3.66s  p90 6.75s  max 7.16s  (n=15)   (from the moment an utterance starts)
+final lag:      median 3.46s  p90 3.75s  max 4.04s  (n=13)   (from the moment an utterance ends)
+cpu (% of one core, summed over procs): mean 7  peak 19   peak RSS 184 MB
+--- sample finals ---
+[0.0-1.6] Thanks for joining everyone.
+[1.6-7.0]  Today I want to walk through the renewal plan for Acme and the open items on the Wercado migration.
+[7.0-15.5]  Sure, before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side.
+[15.5-16.6]  Great.
+=================== apple / noisy (real time)
+run:            apple-noisy.jsonl
+audio:          112.3s at speed x1
+wall total:     112.3s
+results:        467 (33 final, 434 partial), errors: 0
+WER:            2.9%   (311 ref words, 315 hyp words)
+key-term recall:89%   missed: ['Workato', 'Salesforce']
+first-text lag: median 3.66s  p90 6.75s  max 7.17s  (n=15)   (from the moment an utterance starts)
+final lag:      median 3.55s  p90 3.91s  max 4.65s  (n=13)   (from the moment an utterance ends)
+cpu (% of one core, summed over procs): mean 9  peak 37   peak RSS 171 MB
+--- sample finals ---
+[0.0-1.6] Thanks for joining everyone.
+[1.6-7.8]  Today, I want to walk through the renewal plan for Acme and the open items on the Wercado migration.
+[7.8-9.5]  Sure, before we start.
+[9.5-15.6]  We signed off on the revised statement of work last Thursday, so legal is done on our side.

@@ -1,0 +1,107 @@
+[
+ {
+  "i": 0,
+  "speaker": "You",
+  "start": 0.0,
+  "end": 6.97,
+  "text": "Thanks for joining everyone. Today I want to walk through the renewal plan for Acme and the open items on the Workato migration."
+ },
+ {
+  "i": 1,
+  "speaker": "Them",
+  "start": 7.57,
+  "end": 15.56,
+  "text": "Sure. Before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side."
+ },
+ {
+  "i": 2,
+  "speaker": "You",
+  "start": 16.16,
+  "end": 21.47,
+  "text": "Great. Priya, can you send the updated order form to procurement by Friday the fourteenth?"
+ },
+ {
+  "i": 3,
+  "speaker": "Them",
+  "start": 22.07,
+  "end": 26.82,
+  "text": "Yes, I will send it by end of day Thursday so they have a full day to review."
+ },
+ {
+  "i": 4,
+  "speaker": "You",
+  "start": 27.42,
+  "end": 34.6,
+  "text": "Perfect. On the integration side, we need to move the Salesforce to NetSuite recipes into production before the quarter ends."
+ },
+ {
+  "i": 5,
+  "speaker": "Them",
+  "start": 35.2,
+  "end": 43.72,
+  "text": "The main blocker is the sandbox connection. Our admin, Daniel, still needs to rotate the API token and share the new credentials."
+ },
+ {
+  "i": 6,
+  "speaker": "You",
+  "start": 44.32,
+  "end": 49.86,
+  "text": "Okay, I will follow up with Daniel today and ask him to confirm the token rotation by Wednesday."
+ },
+ {
+  "i": 7,
+  "speaker": "Them",
+  "start": 50.46,
+  "end": 57.97,
+  "text": "One more thing. We are seeing about two hundred and fifty failed jobs per day in the invoice sync, mostly timeouts."
+ },
+ {
+  "i": 8,
+  "speaker": "You",
+  "start": 58.57,
+  "end": 65.31,
+  "text": "That is higher than expected. Let me check the error handling settings and send you a summary of retry options next week."
+ },
+ {
+  "i": 9,
+  "speaker": "Them",
+  "start": 65.91,
+  "end": 74.64,
+  "text": "Appreciate it. Also, can we schedule a training session for the finance team? Maybe forty five minutes in the first week of December."
+ },
+ {
+  "i": 10,
+  "speaker": "You",
+  "start": 75.24,
+  "end": 81.13,
+  "text": "Absolutely. I will draft a proposed agenda and share it with you by Monday, and we can pick a date from there."
+ },
+ {
+  "i": 11,
+  "speaker": "Them",
+  "start": 81.73,
+  "end": 88.75,
+  "text": "Last question. What is the process if we want to add an MCP server for the support team later this year?"
+ },
+ {
+  "i": 12,
+  "speaker": "You",
+  "start": 89.35,
+  "end": 96.37,
+  "text": "We can scope that as a phase two. I will ask our solutions architect to prepare a short proposal with pricing for the next call."
+ },
+ {
+  "i": 13,
+  "speaker": "Them",
+  "start": 96.97,
+  "end": 107.18,
+  "text": "That works for us. To recap, I send the order form Thursday, Daniel rotates the token by Wednesday, and you share the retry options and the training agenda."
+ },
+ {
+  "i": 14,
+  "speaker": "You",
+  "start": 107.78,
+  "end": 111.69,
+  "text": "Exactly right. Thanks again, and talk to you all next week."
+ }
+]

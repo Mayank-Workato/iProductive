@@ -1,0 +1,97 @@
+=========== whisper q5 + vocabulary prompt / clean
+key-term recall:100%   missed: none
+first-text lag: median 2.40s  p90 4.41s  max 4.55s  (n=15)   (from the moment an utterance starts)
+final lag:      median 0.82s  p90 0.84s  max 0.98s  (n=15)   (from the moment an utterance ends)
+word lag:       median 1.19s  p90 2.08s  max 2.86s  (n=310)   (word on screen minus word spoken)
+sentence lag:   median 0.75s  p90 0.82s  max 0.83s  (n=15)   (last word on screen minus sentence end)
+inference:      median 0.38s  max 0.44s   queue wait median 0.01s max 0.18s
+real-time factor (inference/audio): median 0.08  max 0.21
+skipped stale partials: 0
+cpu (% of one core, summed over procs): mean 4  peak 18   peak RSS 708 MB
+--- sample finals ---
+[0.0-7.2] Thanks for joining everyone. Today I want to walk through
+ the renewal plan for Acme and the open items on the Workato
+ migration.
+[7.2-15.8] Sure, before we start, we signed off on the revised
+ statement of work last Thursday, so legal is done on our
+ side.
+[15.8-21.6] Great, Priya, can you send the updated order form to
+ procurement by Friday the 14th?
+[21.7-27.0] Yes, I will send it by end of day Thursday so they have a
+ full day to review.
+=========== whisper q5 / dense (no gaps)
+. That is higher than expected.
+ Let me check the error handling settings and send you a
+ summary of retry options next week.
+ Appreciate it. Also, can we schedule a training session for
+ the finance team?
+ Maybe 45 minutes in the first week of December.
+ Absolutely. I will draft a proposed agenda and share it
+ with you by Monday, and we can pick a date
+[74.1-99.3] Pick a date from there.
+ Last question.
+ What is the process if we want to add an MCP server for the
+ support team later this year?
+ We can scope that as a phase 2.
+ I will ask our solutions architect to prepare a short
+ proposal with pricing for the next call.
+ That works for us.
+ To recap.
+ I send the order form Thursday.
+ Daniel rotates the token by Wednesday.
+ And you share the retry options and the training agenda.
+=========== whisper q5 / overlap (1.2s interruptions)
+ handling settings and send you a summary of
+ retry options.
+[49.4-74.6] try options next week.
+ Also, can we schedule a training session for the finance
+ team?
+ Maybe 45 minutes in the first week of December.
+ I will draft a proposed agenda and share it with you by
+ Monday.
+ And we can pick a date from there.
+ What is the process if we want to add an MCP server for the
+ support team later this year?
+ That is a phase two.
+ I will ask our solutions architect to prepare a short
+ proposal with pricing for the next
+ call.
+[74.1-86.5] for us. To recap, I send the order form Thursday, Daniel
+ rotates the token by Wednesday, and you
+ share the retry options and the training agenda. Exactly
+ right. Thanks again, and talk to you all
+ next week.
+=========== apple / dense (no gaps)
+run:            apple-dense.jsonl
+audio:          103.3s at speed x1
+wall total:     103.3s
+results:        466 (29 final, 437 partial), errors: 0
+WER:            1.9%   (311 ref words, 314 hyp words)
+key-term recall:89%   missed: ['Workato', 'Salesforce']
+first-text lag: median 3.86s  p90 4.82s  max 5.70s  (n=15)   (from the moment an utterance starts)
+final lag:      median 1.95s  p90 3.11s  max 3.91s  (n=13)   (from the moment an utterance ends)
+word lag:       median 2.12s  p90 3.56s  max 4.81s  (n=282)   (word on screen minus word spoken)
+sentence lag:   median 0.88s  p90 2.37s  max 2.86s  (n=14)   (last word on screen minus sentence end)
+cpu (% of one core, summed over procs): mean 3  peak 31   peak RSS 172 MB
+--- sample finals ---
+[0.0-1.6] Thanks for joining everyone.
+[1.6-6.8]  Today I want to walk through the renewal plan for Acme and the open items on the Wercado migration.
+[6.8-14.7]  Sure, before we start, we signed off on the revised statement of work last Thursday, so legal is done on our side.
+[14.7-15.5]  Great.
+=========== apple / overlap (1.2s interruptions)
+run:            apple-overlap.jsonl
+audio:          86.5s at speed x1
+wall total:     86.5s
+results:        409 (26 final, 383 partial), errors: 0
+WER:            12.5%   (311 ref words, 287 hyp words)
+key-term recall:84%   missed: ['Priya', 'Workato', 'Salesforce']
+first-text lag: median 4.30s  p90 6.71s  max 8.42s  (n=15)   (from the moment an utterance starts)
+final lag:      median 1.39s  p90 2.99s  max 3.40s  (n=13)   (from the moment an utterance ends)
+word lag:       median 2.58s  p90 4.18s  max 5.49s  (n=241)   (word on screen minus word spoken)
+sentence lag:   median 1.66s  p90 3.08s  max 3.40s  (n=13)   (last word on screen minus sentence end)
+cpu (% of one core, summed over procs): mean 3  peak 28   peak RSS 163 MB
+--- sample finals ---
+[0.0-1.6] Thanks for joining everyone.
+[1.6-6.7]  Today I want to walk through the renewal plan for Acme and the open items on the Wakano migration.
+[6.7-7.8]  When we start.
+[7.8-13.6]  We signed off on the revised statement of work last Thursday, so legal is done on our side.

@@ -1,0 +1,281 @@
+time=2026-11-18T18:13:34.106+05:30 level=INFO source=routes.go:1744 msg="server config" env="map[HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/Users/mayankchokhani/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false http_proxy: https_proxy: no_proxy:]"
+time=2026-11-18T18:13:34.107+05:30 level=INFO source=routes.go:1746 msg="Ollama cloud disabled: false"
+time=2026-11-18T18:13:34.110+05:30 level=INFO source=images.go:499 msg="total blobs: 14"
+time=2026-11-18T18:13:34.111+05:30 level=INFO source=images.go:506 msg="total unused blobs removed: 0"
+time=2026-11-18T18:13:34.112+05:30 level=INFO source=routes.go:1802 msg="Listening on 127.0.0.1:11434 (version 0.20.2)"
+time=2026-11-18T18:13:34.112+05:30 level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-11-18T18:13:34.114+05:30 level=INFO source=server.go:432 msg="starting runner" cmd="/opt/homebrew/Cellar/ollama/0.20.2/bin/ollama runner --ollama-engine --port 56923"
+time=2026-11-18T18:13:42.431+05:30 level=INFO source=types.go:42 msg="inference compute" id=0 filter_id=0 library=Metal compute=0.0 name=Metal description="Apple M4 Max" libdirs="" driver=0.0 pci_id="" type=discrete total="28.1 GiB" available="28.1 GiB"
+time=2026-11-18T18:13:42.432+05:30 level=INFO source=routes.go:1852 msg="vram-based default context" total_vram="28.1 GiB" default_num_ctx=32768
+[GIN] 2026/11/18 - 18:13:42 | 200 |    4.640041ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:42 | 200 |    4.807708ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:42 | 200 |    4.899333ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:42 | 200 |      4.9405ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:42 | 200 |    1.496708ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:42 | 200 |      77.375µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:13:42 | 200 |    1.408458ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/18 - 18:13:43 | 200 |      15.583µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:13:43 | 200 |   56.972875ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:13:43 | 200 |      15.667µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:13:43 | 200 |  136.826292ms |       127.0.0.1 | POST     "/api/show"
+time=2026-11-18T18:14:06.000+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:14:06.000+05:30 level=INFO source=server.go:432 msg="starting runner" cmd="/opt/homebrew/Cellar/ollama/0.20.2/bin/ollama runner --ollama-engine --model /Users/mayankchokhani/.ollama/models/blobs/sha256-4c27e0f5b5adf02ac956c7322bd2ee7636fe3f45a8512c9aba5385242cb6e09a --port 57107"
+time=2026-11-18T18:14:06.002+05:30 level=INFO source=sched.go:484 msg="system memory" total="36.0 GiB" free="8.8 GiB" free_swap="0 B"
+time=2026-11-18T18:14:06.002+05:30 level=INFO source=sched.go:491 msg="gpu memory" id=0 library=Metal available="27.6 GiB" free="28.1 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-11-18T18:14:06.002+05:30 level=INFO source=server.go:759 msg="loading model" "model layers"=43 requested=-1
+time=2026-11-18T18:14:06.063+05:30 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-11-18T18:14:06.064+05:30 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:57107"
+time=2026-11-18T18:14:06.071+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:06.103+05:30 level=INFO source=ggml.go:136 msg="" architecture=gemma4 file_type=Q4_K_M name="" description="" num_tensors=2131 num_key_values=55
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.006 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   Apple M4 Max
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 30150.67 MB
+time=2026-11-18T18:14:06.104+05:30 level=INFO source=ggml.go:104 msg=system Metal.0.EMBED_LIBRARY=1 CPU.0.NEON=1 CPU.0.ARM_FMA=1 CPU.0.FP16_VA=1 CPU.0.DOTPROD=1 CPU.0.LLAMAFILE=1 CPU.0.ACCELERATE=1 compiler=cgo(clang)
+ggml_metal_init: allocating
+ggml_metal_init: picking default device: Apple M4 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+time=2026-11-18T18:14:06.169+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:14:06.177+05:30 level=INFO source=model.go:138 msg="vision: decode" elapsed=377.916µs bounds=(0,0)-(2048,2048)
+time=2026-11-18T18:14:06.236+05:30 level=INFO source=model.go:145 msg="vision: preprocess" elapsed=59.037208ms size="[768 768]"
+time=2026-11-18T18:14:06.236+05:30 level=INFO source=model.go:148 msg="vision: pixelValues" shape="[768 768 3]" dim0=768 dim1=768 dim2=3
+time=2026-11-18T18:14:06.236+05:30 level=INFO source=model.go:152 msg="vision: patches" patchesX=48 patchesY=48 total=2304 patchSize=16
+time=2026-11-18T18:14:06.237+05:30 level=INFO source=model.go:156 msg="vision: encoded" elapsed=59.751666ms shape="[2560 256]"
+time=2026-11-18T18:14:06.257+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:07.717+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:14:07.728+05:30 level=INFO source=model.go:138 msg="vision: decode" elapsed=472.667µs bounds=(0,0)-(2048,2048)
+time=2026-11-18T18:14:07.788+05:30 level=INFO source=model.go:145 msg="vision: preprocess" elapsed=59.84475ms size="[768 768]"
+time=2026-11-18T18:14:07.788+05:30 level=INFO source=model.go:148 msg="vision: pixelValues" shape="[768 768 3]" dim0=768 dim1=768 dim2=3
+time=2026-11-18T18:14:07.788+05:30 level=INFO source=model.go:152 msg="vision: patches" patchesX=48 patchesY=48 total=2304 patchSize=16
+time=2026-11-18T18:14:07.789+05:30 level=INFO source=model.go:156 msg="vision: encoded" elapsed=61.109625ms shape="[2560 256]"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=ggml.go:482 msg="offloading 42 repeating layers to GPU"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=ggml.go:494 msg="offloaded 43/43 layers to GPU"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:240 msg="model weights" device=Metal size="8.9 GiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:245 msg="model weights" device=CPU size="587.0 MiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:251 msg="kv cache" device=Metal size="308.0 MiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:262 msg="compute graph" device=Metal size="309.8 MiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:267 msg="compute graph" device=CPU size="5.0 MiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=device.go:272 msg="total memory" size="10.1 GiB"
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-11-18T18:14:07.902+05:30 level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-11-18T18:14:07.905+05:30 level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-11-18T18:14:11.919+05:30 level=INFO source=server.go:1390 msg="llama runner started in 5.91 seconds"
+[GIN] 2026/11/18 - 18:14:16 | 200 | 10.777548458s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:14:20 | 200 |  3.892931875s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:14:24 | 200 |   3.87638275s |       127.0.0.1 | POST     "/api/chat"
+time=2026-11-18T18:14:24.498+05:30 level=INFO source=sched.go:627 msg="updated VRAM based on existing loaded models" gpu=0 library=Metal total="28.1 GiB" available="18.6 GiB"
+time=2026-11-18T18:14:24.529+05:30 level=INFO source=server.go:247 msg="enabling flash attention"
+time=2026-11-18T18:14:24.530+05:30 level=INFO source=server.go:432 msg="starting runner" cmd="/opt/homebrew/Cellar/ollama/0.20.2/bin/ollama runner --ollama-engine --model /Users/mayankchokhani/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312 --port 57147"
+time=2026-11-18T18:14:24.532+05:30 level=INFO source=sched.go:484 msg="system memory" total="36.0 GiB" free="5.1 GiB" free_swap="0 B"
+time=2026-11-18T18:14:24.532+05:30 level=INFO source=sched.go:491 msg="gpu memory" id=0 library=Metal available="18.1 GiB" free="18.6 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-11-18T18:14:24.532+05:30 level=INFO source=server.go:759 msg="loading model" "model layers"=65 requested=-1
+time=2026-11-18T18:14:24.616+05:30 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-11-18T18:14:24.616+05:30 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:57147"
+time=2026-11-18T18:14:24.622+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:24.634+05:30 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q4_K_M name="Qwen3 32B" description="" num_tensors=707 num_key_values=28
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 7.492 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   Apple M4 Max
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 30150.67 MB
+time=2026-11-18T18:14:24.636+05:30 level=INFO source=ggml.go:104 msg=system Metal.0.EMBED_LIBRARY=1 CPU.0.NEON=1 CPU.0.ARM_FMA=1 CPU.0.FP16_VA=1 CPU.0.DOTPROD=1 CPU.0.LLAMAFILE=1 CPU.0.ACCELERATE=1 compiler=cgo(clang)
+ggml_metal_init: allocating
+ggml_metal_init: picking default device: Apple M4 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=server.go:1031 msg="model requires more gpu memory than is currently available, evicting a model to make space" "loaded layers"=58
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:close LoraPath:[] Parallel:0 BatchSize:0 FlashAttention:Disabled KvSize:0 KvCacheType: NumThreads:0 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:240 msg="model weights" device=Metal size="18.4 GiB"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:245 msg="model weights" device=CPU size="417.3 MiB"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:251 msg="kv cache" device=Metal size="2.0 GiB"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:262 msg="compute graph" device=Metal size="184.0 MiB"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:267 msg="compute graph" device=CPU size="10.0 MiB"
+time=2026-11-18T18:14:32.185+05:30 level=INFO source=device.go:272 msg="total memory" size="21.0 GiB"
+time=2026-11-18T18:14:32.272+05:30 level=INFO source=sched.go:484 msg="system memory" total="36.0 GiB" free="5.9 GiB" free_swap="0 B"
+time=2026-11-18T18:14:32.272+05:30 level=INFO source=sched.go:491 msg="gpu memory" id=0 library=Metal available="27.6 GiB" free="28.1 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-11-18T18:14:32.272+05:30 level=INFO source=server.go:759 msg="loading model" "model layers"=65 requested=-1
+time=2026-11-18T18:14:32.272+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:32.297+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:33.920+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:240 msg="model weights" device=Metal size="18.4 GiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:245 msg="model weights" device=CPU size="417.3 MiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:251 msg="kv cache" device=Metal size="2.0 GiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:262 msg="compute graph" device=Metal size="184.0 MiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:267 msg="compute graph" device=CPU size="10.0 MiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=device.go:272 msg="total memory" size="21.0 GiB"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=ggml.go:482 msg="offloading 64 repeating layers to GPU"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=ggml.go:494 msg="offloaded 65/65 layers to GPU"
+time=2026-11-18T18:14:33.922+05:30 level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-11-18T18:14:33.923+05:30 level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-11-18T18:14:41.447+05:30 level=INFO source=server.go:1390 msg="llama runner started in 16.91 seconds"
+[GIN] 2026/11/18 - 18:14:56 | 200 | 32.157057208s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:15:08 | 200 | 11.743411125s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:15:20 | 200 | 12.218859583s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:15:20 | 200 |      464.25µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:15:20 | 200 |     373.583µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/11/18 - 18:15:31 | 200 |      49.166µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:15:31 | 200 |   62.154541ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:15:31 | 200 |    1.239791ms |       127.0.0.1 | POST     "/api/generate"
+time=2026-11-18T18:15:31.872+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:15:31.875+05:30 level=INFO source=server.go:432 msg="starting runner" cmd="/opt/homebrew/Cellar/ollama/0.20.2/bin/ollama runner --ollama-engine --model /Users/mayankchokhani/.ollama/models/blobs/sha256-4c27e0f5b5adf02ac956c7322bd2ee7636fe3f45a8512c9aba5385242cb6e09a --port 57239"
+time=2026-11-18T18:15:31.877+05:30 level=INFO source=sched.go:484 msg="system memory" total="36.0 GiB" free="14.7 GiB" free_swap="0 B"
+time=2026-11-18T18:15:31.877+05:30 level=INFO source=sched.go:491 msg="gpu memory" id=0 library=Metal available="27.6 GiB" free="28.1 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-11-18T18:15:31.877+05:30 level=INFO source=server.go:759 msg="loading model" "model layers"=43 requested=-1
+time=2026-11-18T18:15:31.895+05:30 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-11-18T18:15:31.895+05:30 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:57239"
+time=2026-11-18T18:15:31.900+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:15:31.931+05:30 level=INFO source=ggml.go:136 msg="" architecture=gemma4 file_type=Q4_K_M name="" description="" num_tensors=2131 num_key_values=55
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.025 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   Apple M4 Max
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 30150.67 MB
+time=2026-11-18T18:15:31.932+05:30 level=INFO source=ggml.go:104 msg=system Metal.0.EMBED_LIBRARY=1 CPU.0.NEON=1 CPU.0.ARM_FMA=1 CPU.0.FP16_VA=1 CPU.0.DOTPROD=1 CPU.0.LLAMAFILE=1 CPU.0.ACCELERATE=1 compiler=cgo(clang)
+ggml_metal_init: allocating
+ggml_metal_init: picking default device: Apple M4 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+time=2026-11-18T18:15:32.003+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:15:32.011+05:30 level=INFO source=model.go:138 msg="vision: decode" elapsed=1.346208ms bounds=(0,0)-(2048,2048)
+time=2026-11-18T18:15:32.071+05:30 level=INFO source=model.go:145 msg="vision: preprocess" elapsed=59.622791ms size="[768 768]"
+time=2026-11-18T18:15:32.071+05:30 level=INFO source=model.go:148 msg="vision: pixelValues" shape="[768 768 3]" dim0=768 dim1=768 dim2=3
+time=2026-11-18T18:15:32.071+05:30 level=INFO source=model.go:152 msg="vision: patches" patchesX=48 patchesY=48 total=2304 patchSize=16
+time=2026-11-18T18:15:32.071+05:30 level=INFO source=model.go:156 msg="vision: encoded" elapsed=61.261833ms shape="[2560 256]"
+time=2026-11-18T18:15:32.090+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:15:32.288+05:30 level=INFO source=model.go:97 msg="gemma4: token IDs" image=255999 image_end=258882 audio=256000 audio_end=258883
+time=2026-11-18T18:15:32.295+05:30 level=INFO source=model.go:138 msg="vision: decode" elapsed=165.667µs bounds=(0,0)-(2048,2048)
+time=2026-11-18T18:15:32.349+05:30 level=INFO source=model.go:145 msg="vision: preprocess" elapsed=54.0925ms size="[768 768]"
+time=2026-11-18T18:15:32.350+05:30 level=INFO source=model.go:148 msg="vision: pixelValues" shape="[768 768 3]" dim0=768 dim1=768 dim2=3
+time=2026-11-18T18:15:32.350+05:30 level=INFO source=model.go:152 msg="vision: patches" patchesX=48 patchesY=48 total=2304 patchSize=16
+time=2026-11-18T18:15:32.350+05:30 level=INFO source=model.go:156 msg="vision: encoded" elapsed=54.941042ms shape="[2560 256]"
+time=2026-11-18T18:15:32.390+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:43[ID:0 Layers:43(0..42)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=ggml.go:482 msg="offloading 42 repeating layers to GPU"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=ggml.go:494 msg="offloaded 43/43 layers to GPU"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:240 msg="model weights" device=Metal size="8.9 GiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:245 msg="model weights" device=CPU size="587.0 MiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:251 msg="kv cache" device=Metal size="308.0 MiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:262 msg="compute graph" device=Metal size="309.8 MiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:267 msg="compute graph" device=CPU size="5.0 MiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=device.go:272 msg="total memory" size="10.1 GiB"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-11-18T18:15:32.391+05:30 level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-11-18T18:15:34.651+05:30 level=INFO source=server.go:1390 msg="llama runner started in 2.77 seconds"
+[GIN] 2026/11/18 - 18:15:38 | 200 |    7.2555615s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:15:42 | 200 |  3.828796375s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:16:01 | 200 |  4.850418084s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:16:07 | 200 |  5.919239375s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:16:21 | 200 |  4.764514166s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:16:36 | 200 |  4.617542334s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:16:51 | 200 |    4.5787845s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:17:06 | 200 |  4.454416292s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:17:21 | 200 |  4.427925833s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:17:36 | 200 |  4.415011458s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:17:54 | 200 |      27.625µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:17:54 | 200 |  124.995709ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:17:54 | 200 |    1.147417ms |       127.0.0.1 | POST     "/api/generate"
+time=2026-11-18T18:17:54.745+05:30 level=INFO source=server.go:247 msg="enabling flash attention"
+time=2026-11-18T18:17:54.746+05:30 level=INFO source=server.go:432 msg="starting runner" cmd="/opt/homebrew/Cellar/ollama/0.20.2/bin/ollama runner --ollama-engine --model /Users/mayankchokhani/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312 --port 57500"
+time=2026-11-18T18:17:54.748+05:30 level=INFO source=sched.go:484 msg="system memory" total="36.0 GiB" free="19.6 GiB" free_swap="0 B"
+time=2026-11-18T18:17:54.748+05:30 level=INFO source=sched.go:491 msg="gpu memory" id=0 library=Metal available="27.6 GiB" free="28.1 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-11-18T18:17:54.748+05:30 level=INFO source=server.go:759 msg="loading model" "model layers"=65 requested=-1
+time=2026-11-18T18:17:54.761+05:30 level=INFO source=runner.go:1417 msg="starting ollama engine"
+time=2026-11-18T18:17:54.761+05:30 level=INFO source=runner.go:1452 msg="Server listening on 127.0.0.1:57500"
+time=2026-11-18T18:17:54.771+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:17:54.782+05:30 level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q4_K_M name="Qwen3 32B" description="" num_tensors=707 num_key_values=28
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.006 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   Apple M4 Max
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 30150.67 MB
+time=2026-11-18T18:17:54.783+05:30 level=INFO source=ggml.go:104 msg=system Metal.0.EMBED_LIBRARY=1 CPU.0.NEON=1 CPU.0.ARM_FMA=1 CPU.0.FP16_VA=1 CPU.0.DOTPROD=1 CPU.0.LLAMAFILE=1 CPU.0.ACCELERATE=1 compiler=cgo(clang)
+ggml_metal_init: allocating
+ggml_metal_init: picking default device: Apple M4 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+time=2026-11-18T18:17:54.826+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:17:56.370+05:30 level=INFO source=runner.go:1290 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Enabled KvSize:8192 KvCacheType: NumThreads:10 GPULayers:65[ID:0 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-11-18T18:17:56.384+05:30 level=INFO source=device.go:240 msg="model weights" device=Metal size="18.4 GiB"
+time=2026-11-18T18:17:56.370+05:30 level=INFO source=ggml.go:482 msg="offloading 64 repeating layers to GPU"
+time=2026-11-18T18:17:56.370+05:30 level=INFO source=ggml.go:489 msg="offloading output layer to GPU"
+time=2026-11-18T18:17:56.370+05:30 level=INFO source=ggml.go:494 msg="offloaded 65/65 layers to GPU"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=device.go:245 msg="model weights" device=CPU size="417.3 MiB"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=device.go:251 msg="kv cache" device=Metal size="2.0 GiB"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=device.go:262 msg="compute graph" device=Metal size="184.0 MiB"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=device.go:267 msg="compute graph" device=CPU size="10.0 MiB"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=device.go:272 msg="total memory" size="21.0 GiB"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-11-18T18:17:56.409+05:30 level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-11-18T18:18:01.652+05:30 level=INFO source=server.go:1390 msg="llama runner started in 6.90 seconds"
+[GIN] 2026/11/18 - 18:18:19 | 200 | 25.177676167s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:18:37 | 200 | 17.866582334s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:18:56 | 200 | 18.575783791s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:19:14 | 200 |  18.23007825s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:19:33 | 200 | 18.621660667s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:19:52 | 200 | 19.399685625s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:20:11 | 200 | 18.616662792s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/18 - 18:20:13 | 200 |      85.625µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:20:13 | 200 |      76.569ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:20:13 | 200 |    1.115375ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/18 - 18:20:24 | 200 |      18.291µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:20:24 | 200 |  137.362958ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:20:24 | 200 |    1.251542ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/18 - 18:20:24 | 200 |      13.667µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/18 - 18:20:24 | 200 |    54.31375ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/11/18 - 18:20:24 | 200 |    1.037833ms |       127.0.0.1 | POST     "/api/generate"

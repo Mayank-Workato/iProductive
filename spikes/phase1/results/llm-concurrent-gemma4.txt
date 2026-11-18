@@ -1,0 +1,7 @@
+  wall 5.9s | load 0.1s | prompt 501 tok @ 22150 tok/s | output 264 tok @ 46.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.8s | load 0.1s | prompt 501 tok @ 19336 tok/s | output 264 tok @ 58.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.6s | load 0.1s | prompt 501 tok @ 19563 tok/s | output 264 tok @ 61.0 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.6s | load 0.1s | prompt 501 tok @ 18510 tok/s | output 264 tok @ 61.5 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.5s | load 0.1s | prompt 501 tok @ 19574 tok/s | output 264 tok @ 63.3 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.4s | load 0.1s | prompt 501 tok @ 5053 tok/s | output 264 tok @ 64.8 tok/s | valid JSON, items 6, recall 4/5
+  wall 4.4s | load 0.1s | prompt 501 tok @ 20589 tok/s | output 264 tok @ 64.0 tok/s | valid JSON, items 6, recall 4/5
