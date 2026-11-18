@@ -1,0 +1,49 @@
+# PersonalCoach build plan
+
+Native macOS app, local-only. Extends the MeetingCapture codebase.
+
+## Architecture
+
+```
+Capture (mic + system audio, separate tracks)
+   -> Streaming transcriber (partial/final segments, speaker = You/Them)
+   -> Event bus -> Live window (2nd screen)
+                -> Action-item extractor (local LLM, rolling)
+                -> Coaching engine
+                -> Unified SQLite store <- Slack ingest, Gmail ingest, Calendar
+```
+
+Stack: Swift/SwiftUI, ScreenCaptureKit, Apple Speech + whisper.cpp, SQLite (FTS5), MLX or Ollama.
+Hardware: M4 Max, 36GB. Plan for large Whisper live plus a 14B-class LLM; 32B 4-bit is possible but tight.
+
+## Phases
+
+| # | Phase | Done when |
+|---|---|---|
+| 0 | Foundations: event bus, logger, unified schema (Event, Message, TranscriptSegment, ActionItem, Person, CoachingNote), migrate old history | App builds, tests pass, old recordings still show |
+| 1 | Streaming transcription: protocol with partial/final segments, separate mic/system tracks, Apple Speech + whisper.cpp sliding window, batch Whisper as accuracy pass | Live text within ~2s during a Teams call |
+| 2 | Live display: second-screen SwiftUI window, speaker colors, pause, recording indicator | A real call runs with the window full-screen on the other monitor |
+| 3 | Local action-item extraction: `LocalLLMService` behind the summarizer protocol, rolling cadence, structured items (owner, due, source, confidence, status, timestamp), accept/edit/dismiss | Items appear during the call and can be corrected in one click |
+| 4 | Hotkeys and quick capture: global push-to-talk, clipboard, notifications (port of voice-to-text-mac) | Cmd+Shift+V dictation works in any app |
+| 5 | Broader detection: Zoom, Meet, Slack huddles, Calendar signal, per-app toggles | Each app starts/stops capture automatically |
+| 6 | Slack and Gmail ingestion: read-only OAuth, tokens in Keychain, unified timeline | A commitment in Slack and in email both appear in the item list |
+| 7 | Cross-source intelligence: dedupe, two-way commitments, stale reminders, FTS search, local Q&A | Same task from three sources shows as one item |
+| 8 | Coaching: talk ratio, fillers, pace, interruptions, question counts, WSS discovery coverage, live nudges, scorecard | Every call gets a scorecard |
+| 9 | Follow-ups and sync: draft recaps (never auto-sent), optional Jira/Tasks/Calendar sync with confirm | Drafts appear after each meeting; nothing leaves without a click |
+| 10 | Hardening: retention, per-source pause, redaction, audit log, encrypted store, crash recovery, signing | Runs all day without disrupting a call |
+
+Estimate: 10-14 weeks for one person; Phases 0-3 give a useful tool in 4-6 weeks.
+
+## First steps
+
+1. Phase 0 foundations.
+2. Phase 1 spike: compare Apple Speech vs whisper.cpp (large-v3-turbo) on live mic + system audio, and measure how large a local LLM can run alongside.
+
+## Risks
+
+- Live transcription accuracy/speed: dual backends plus accuracy pass.
+- Local LLM quality: structured output, confidence scores, human confirmation.
+- CPU/battery during calls: cadenced LLM calls, lighter mode.
+- Teams title detection breaking on updates: configurable rules, fixture tests.
+- Slack/Gmail app approval: personal OAuth apps first; check Workato policy before connecting work accounts.
+- Consent/legal: visible indicator, easy pause, consent banner, employer policy.

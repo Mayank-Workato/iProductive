@@ -1,0 +1,277 @@
+import SwiftUI
+
+/// Main settings window with tabs
+public struct SettingsView: View {
+    @ObservedObject public var settings: AppSettings
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        TabView {
+            RecordingSettingsView(settings: settings)
+                .tabItem {
+                    Label("Recording", systemImage: "record.circle")
+                }
+
+            DetectionSettingsView(settings: settings)
+                .tabItem {
+                    Label("Detection", systemImage: "eye")
+                }
+
+            TranscriptionSettingsView(settings: settings)
+                .tabItem {
+                    Label("Transcription", systemImage: "text.quote")
+                }
+
+            APISettingsView(settings: settings)
+                .tabItem {
+                    Label("API", systemImage: "key")
+                }
+
+            GeneralSettingsView(settings: settings)
+                .tabItem {
+                    Label("General", systemImage: "gear")
+                }
+        }
+        .frame(width: 480, height: 360)
+    }
+}
+
+/// Recording quality and source settings
+public struct RecordingSettingsView: View {
+    @ObservedObject public var settings: AppSettings
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        Form {
+            Section("Video Quality") {
+                Slider(value: $settings.videoQuality, in: 0.1...1.0, step: 0.1) {
+                    Text("Quality: \(qualityLabel)")
+                }
+                Picker("Frame Rate", selection: $settings.fps) {
+                    Text("15 fps").tag(15)
+                    Text("24 fps").tag(24)
+                    Text("30 fps").tag(30)
+                    Text("60 fps").tag(60)
+                }
+            }
+
+            Section("Audio Sources") {
+                Toggle("Capture System Audio", isOn: $settings.captureSystemAudio)
+                Toggle("Capture Microphone", isOn: $settings.captureMicrophone)
+            }
+
+            Section("Output") {
+                HStack {
+                    Text(settings.outputDirectory)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer()
+                    Button("Choose...") {
+                        chooseOutputDirectory()
+                    }
+                }
+            }
+        }
+        .padding()
+    }
+
+    public var qualityLabel: String {
+        if settings.videoQuality <= 0.3 { return "Low" }
+        if settings.videoQuality <= 0.6 { return "Medium" }
+        if settings.videoQuality <= 0.8 { return "High" }
+        return "Maximum"
+    }
+
+    private func chooseOutputDirectory() {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = false
+        if panel.runModal() == .OK, let url = panel.url {
+            settings.outputDirectory = url.path
+        }
+    }
+}
+
+/// Meeting detection settings
+public struct DetectionSettingsView: View {
+    @ObservedObject public var settings: AppSettings
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        Form {
+            Section("Auto-Detection") {
+                Toggle("Auto-detect meetings", isOn: $settings.autoDetectMeetings)
+            }
+
+            Section("Timing") {
+                HStack {
+                    Text("Start delay (seconds)")
+                    Spacer()
+                    TextField("", value: $settings.detectionDebounceSeconds, format: .number)
+                        .frame(width: 60)
+                }
+                HStack {
+                    Text("Stop grace period (seconds)")
+                    Spacer()
+                    TextField("", value: $settings.detectionGracePeriodSeconds, format: .number)
+                        .frame(width: 60)
+                }
+            }
+        }
+        .padding()
+    }
+}
+
+/// Transcription engine settings
+public struct TranscriptionSettingsView: View {
+    @ObservedObject public var settings: AppSettings
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        Form {
+            Section("Transcription") {
+                Toggle("Auto-transcribe after recording", isOn: $settings.autoTranscribe)
+                Picker("Engine", selection: $settings.transcriptionEngine) {
+                    ForEach(TranscriptionEngine.allCases, id: \.self) { engine in
+                        Text(engine.displayName).tag(engine)
+                    }
+                }
+            }
+
+            Section("Summarization") {
+                Toggle("Auto-summarize after transcription", isOn: $settings.autoSummarize)
+                if !settings.hasAPIKey {
+                    Text("Claude API key required for summarization")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
+        .padding()
+    }
+}
+
+/// API key settings
+public struct APISettingsView: View {
+    @ObservedObject public var settings: AppSettings
+    @State private var apiKeyInput: String = ""
+    @State private var showKey: Bool = false
+    @State private var statusMessage: String?
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        Form {
+            Section("Claude API Key") {
+                HStack {
+                    if showKey {
+                        TextField("API Key", text: $apiKeyInput)
+                    } else {
+                        SecureField("API Key", text: $apiKeyInput)
+                    }
+                    Button(showKey ? "Hide" : "Show") {
+                        showKey.toggle()
+                    }
+                }
+
+                HStack {
+                    Button("Save") {
+                        saveAPIKey()
+                    }
+                    .disabled(apiKeyInput.isEmpty)
+
+                    Button("Delete") {
+                        deleteAPIKey()
+                    }
+                    .disabled(!settings.hasAPIKey)
+
+                    if let status = statusMessage {
+                        Text(status)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+
+                if settings.hasAPIKey {
+                    Label("API key is stored in Keychain", systemImage: "checkmark.circle.fill")
+                        .foregroundColor(.green)
+                        .font(.caption)
+                }
+            }
+
+            Section("Info") {
+                Text("Your API key is stored securely in the macOS Keychain and never sent anywhere except the Anthropic API.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+        }
+        .padding()
+        .onAppear {
+            if let key = settings.getAPIKey() {
+                apiKeyInput = key
+            }
+        }
+    }
+
+    private func saveAPIKey() {
+        do {
+            try settings.setAPIKey(apiKeyInput)
+            statusMessage = "Saved"
+        } catch {
+            statusMessage = "Save failed"
+        }
+    }
+
+    private func deleteAPIKey() {
+        do {
+            try settings.deleteAPIKey()
+            apiKeyInput = ""
+            statusMessage = "Deleted"
+        } catch {
+            statusMessage = "Delete failed"
+        }
+    }
+}
+
+/// General app settings
+public struct GeneralSettingsView: View {
+    @ObservedObject public var settings: AppSettings
+
+    public init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    public var body: some View {
+        Form {
+            Section("Startup") {
+                Toggle("Launch at login", isOn: $settings.launchAtLogin)
+            }
+
+            Section("Notifications") {
+                Toggle("Show notifications", isOn: $settings.showNotifications)
+            }
+
+            Section {
+                Button("Reset All Settings") {
+                    settings.resetToDefaults()
+                }
+            }
+        }
+        .padding()
+    }
+}

@@ -1,0 +1,160 @@
+import Foundation
+import AVFoundation
+
+/// Protocol for writing video+audio to file (testable)
+public protocol VideoWriting: AnyObject {
+    var isWriting: Bool { get }
+    var outputURL: URL? { get }
+    func startWriting(to url: URL, width: Int, height: Int, configuration: RecordingConfiguration) throws
+    func appendVideoSample(_ sampleBuffer: CMSampleBuffer)
+    func appendSystemAudioSample(_ sampleBuffer: CMSampleBuffer)
+    func appendMicAudioSample(_ sampleBuffer: CMSampleBuffer)
+    func finishWriting() async
+}
+
+/// Writes H.264 video + AAC audio to MP4 using AVAssetWriter
+public final class VideoWriter: VideoWriting {
+    public private(set) var isWriting = false
+    public private(set) var outputURL: URL?
+
+    private var assetWriter: AVAssetWriter?
+    private var videoInput: AVAssetWriterInput?
+    private var systemAudioInput: AVAssetWriterInput?
+    private var micAudioInput: AVAssetWriterInput?
+    private var hasStartedSession = false
+
+    /// Serial queue to synchronize all AVAssetWriter operations.
+    /// Sample appends come from ScreenCaptureKit's background queues,
+    /// while finishWriting comes from the coordinator's async context.
+    /// Without serialization, concurrent append + markAsFinished causes
+    /// the writer to silently fail, producing MP4s with no moov atom.
+    private let writerQueue = DispatchQueue(label: "com.personalcoach.videowriter", qos: .userInteractive)
+
+    public init() {}
+
+    public func startWriting(to url: URL, width: Int, height: Int, configuration: RecordingConfiguration) throws {
+        guard !isWriting else { throw RecordingError.alreadyRecording }
+
+        // Remove existing file
+        try? FileManager.default.removeItem(at: url)
+
+        let writer = try AVAssetWriter(url: url, fileType: .mp4)
+
+        // Video input
+        let videoSettings: [String: Any] = [
+            AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoWidthKey: width,
+            AVVideoHeightKey: height,
+            AVVideoCompressionPropertiesKey: [
+                AVVideoAverageBitRateKey: Int(Double(width * height) * 3.0 * configuration.videoQuality),
+                AVVideoExpectedSourceFrameRateKey: configuration.fps,
+            ]
+        ]
+        let vInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
+        vInput.expectsMediaDataInRealTime = true
+        writer.add(vInput)
+        videoInput = vInput
+
+        // System audio input
+        if configuration.captureSystemAudio {
+            let sysAudioSettings: [String: Any] = [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: configuration.audioSampleRate,
+                AVNumberOfChannelsKey: configuration.audioChannels,
+                AVEncoderBitRateKey: 128000,
+            ]
+            let sInput = AVAssetWriterInput(mediaType: .audio, outputSettings: sysAudioSettings)
+            sInput.expectsMediaDataInRealTime = true
+            writer.add(sInput)
+            systemAudioInput = sInput
+        }
+
+        // Microphone audio input
+        if configuration.captureMicrophone {
+            let micSettings: [String: Any] = [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: configuration.audioSampleRate,
+                AVNumberOfChannelsKey: 1,
+                AVEncoderBitRateKey: 64000,
+            ]
+            let mInput = AVAssetWriterInput(mediaType: .audio, outputSettings: micSettings)
+            mInput.expectsMediaDataInRealTime = true
+            writer.add(mInput)
+            micAudioInput = mInput
+        }
+
+        guard writer.startWriting() else {
+            throw RecordingError.writeFailed(writer.error?.localizedDescription ?? "Unknown error")
+        }
+
+        assetWriter = writer
+        outputURL = url
+        isWriting = true
+        hasStartedSession = false
+    }
+
+    public func appendVideoSample(_ sampleBuffer: CMSampleBuffer) {
+        writerQueue.sync {
+            guard isWriting, let input = videoInput, input.isReadyForMoreMediaData else { return }
+            startSessionIfNeeded(with: sampleBuffer)
+            input.append(sampleBuffer)
+        }
+    }
+
+    public func appendSystemAudioSample(_ sampleBuffer: CMSampleBuffer) {
+        writerQueue.sync {
+            guard isWriting, let input = systemAudioInput, input.isReadyForMoreMediaData else { return }
+            startSessionIfNeeded(with: sampleBuffer)
+            input.append(sampleBuffer)
+        }
+    }
+
+    public func appendMicAudioSample(_ sampleBuffer: CMSampleBuffer) {
+        writerQueue.sync {
+            guard isWriting, let input = micAudioInput, input.isReadyForMoreMediaData else { return }
+            startSessionIfNeeded(with: sampleBuffer)
+            input.append(sampleBuffer)
+        }
+    }
+
+    public func finishWriting() async {
+        guard isWriting, let writer = assetWriter else { return }
+
+        // Drain the writer queue: set isWriting = false so no more appends proceed,
+        // then mark inputs as finished — all on the same serial queue to avoid races.
+        let hadSession = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+            writerQueue.sync {
+                let session = hasStartedSession
+                isWriting = false  // Prevents further appends
+                if session {
+                    videoInput?.markAsFinished()
+                    systemAudioInput?.markAsFinished()
+                    micAudioInput?.markAsFinished()
+                }
+                continuation.resume(returning: session)
+            }
+        }
+
+        if hadSession {
+            await writer.finishWriting()
+            if writer.status == .failed {
+                let errorDesc = writer.error?.localizedDescription ?? "Unknown error"
+                print("[VideoWriter] finishWriting failed: \(errorDesc)")
+            }
+        } else {
+            writer.cancelWriting()
+        }
+    }
+
+    /// Whether the writer received any samples
+    public var hasReceivedSamples: Bool {
+        hasStartedSession
+    }
+
+    private func startSessionIfNeeded(with sampleBuffer: CMSampleBuffer) {
+        guard !hasStartedSession else { return }
+        let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
+        assetWriter?.startSession(atSourceTime: time)
+        hasStartedSession = true
+    }
+}
