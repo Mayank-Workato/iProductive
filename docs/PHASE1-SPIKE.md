@@ -47,6 +47,46 @@ Whisper inference: median 0.36 s for a ~7 s utterance (real-time factor 0.07), s
 Both models produced duplicate items (the same task as "Priya" and as "Them"). qwen3:32b invented a year for
 dates that had none in the transcript.
 
+## Addendum: Apple's other on-device models
+
+Same machine, same 112 s clean call. Raw results: `results/dictation-clean.jsonl`, `results/fm.jsonl`.
+
+### DictationTranscriber (macOS 26, en_US) vs SpeechTranscriber
+
+| Run | WER | Key-term recall | First text after speech starts | Final after speech ends | Peak RSS |
+|---|---|---|---|---|---|
+| SpeechTranscriber (re-run) | 1.9% | 89% | 3.6 s | 3.5 s (13 finals) | 172 MB |
+| DictationTranscriber | 4.5% | 84% | **0.8 s** | **16 s (only 4 finals)** | 279 MB |
+
+- Dictation shows text sooner, but it finalizes only a handful of times per call, so there are no usable segment
+  boundaries for `StoredSegment.isFinal`. It also returns no punctuation or capitalisation, and mis-hears more of the
+  domain terms ("Workato" became "cattle"; "NetSuite" and "Priya" were also missed).
+- The SpeechTranscriber re-run reproduced the first run (1.9% WER, 2.25 s median word lag), which is the only repeat
+  measurement in this spike.
+- Verdict: not a replacement for SpeechTranscriber. Its only advantage is quicker first text.
+
+### Apple Foundation Models (on-device system LLM) vs Ollama, action-item extraction
+
+Same transcript and ground truth as `llm_bench.py`, temperature 0, 3 runs each (`fm_score.py`).
+
+| Model | Per extraction | Items returned | Recall (5 true items) | Notes |
+|---|---|---|---|---|
+| Foundation Models, free-text JSON | 2.4 s | 6 | 3/5 | Echoed the schema placeholder "You\|Them" as an owner |
+| Foundation Models, guided schema | 2.2 s | 5 | 4/5 | Always valid; no duplicates |
+| gemma4 8B (Ollama) | ~4 s | | 4/5 | 74 tok/s, ~10 GB |
+| qwen3:32b (Ollama) | ~12 s | | 5/5 | ~22 GB |
+
+- Guided generation matched gemma4's recall in about half the time, with no model download and no server.
+- The recall metric is a keyword match; it does not check the owner. Reading the output, owners were wrong in places
+  (for example the order form assigned to "You" when the other party sends it), so this is not a quality tie.
+- The guided run missed the "draft a training agenda" item (it has the training session but not the agenda), and
+  the "Daniel rotates the token" item was assigned to "Them". No run invented a year, unlike qwen3:32b.
+- Free-text output was identical across the 3 runs; guided output varied slightly between runs even at
+  temperature 0 (recall stayed 4/5).
+- Only one transcript was tested, so treat this as a signal, not a ranking.
+- `@Generable` does not compile with the Command Line Tools toolchain (the macro plugin ships with Xcode), so
+  the harness builds the schema at runtime (`DynamicGenerationSchema`). A real app build under Xcode could use the macro.
+
 ## Conclusions
 
 1. **Whisper is the more accurate and responsive engine** on speech with pauses: lower WER, ~1 s less lag, and a

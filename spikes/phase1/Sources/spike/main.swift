@@ -11,6 +11,21 @@ func argValue(_ name: String, in args: [String]) -> String? {
 }
 
 let args = Array(CommandLine.arguments.dropFirst())
+
+// spike fm --transcript FILE --out FILE [--reps 3]   (Apple on-device LLM extraction; no audio)
+if args.first == "fm" {
+    guard let tpath = argValue("--transcript", in: args), let out = argValue("--out", in: args),
+          let text = try? String(contentsOfFile: tpath, encoding: .utf8) else {
+        print("usage: spike fm --transcript FILE --out FILE [--reps N]"); exit(2)
+    }
+    if #available(macOS 26.0, *) {
+        do {
+            try await runFoundationModels(transcript: text, reps: Int(argValue("--reps", in: args) ?? "3") ?? 3, out: out)
+        } catch { print("error: \(error)"); exit(1) }
+    } else { print("fm mode needs macOS 26"); exit(2) }
+    exit(0)
+}
+
 guard let mode = args.first, let wav = argValue("--wav", in: args), let out = argValue("--out", in: args) else {
     print("usage: spike (apple|whisper) --wav FILE --out FILE [options]")
     exit(2)
@@ -28,6 +43,12 @@ do {
             try await runApple(samples: samples, rate: rate, speed: speed, log: log)
         } else {
             print("apple mode needs macOS 26"); exit(2)
+        }
+    case "dictation":
+        if #available(macOS 26.0, *) {
+            try await runDictation(samples: samples, rate: rate, speed: speed, log: log)
+        } else {
+            print("dictation mode needs macOS 26"); exit(2)
         }
     case "whisper":
         guard let server = argValue("--server", in: args), let url = URL(string: server) else {

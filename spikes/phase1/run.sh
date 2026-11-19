@@ -10,7 +10,7 @@ OUT="$HERE/results/$TAG.jsonl"
 CSV="$HERE/results/$TAG.cpu.csv"
 BIN="$HERE/.build/debug/spike"
 
-if [[ "$BACKEND" == "apple" ]]; then PATTERN='spike|speech|Speech|corespeech|assetsd'; else PATTERN='spike|whisper-server'; fi
+if [[ "$BACKEND" == "apple" || "$BACKEND" == "dictation" ]]; then PATTERN='spike|speech|Speech|corespeech|assetsd'; else PATTERN='spike|whisper-server'; fi
 
 echo "t,cpu,rss" > "$CSV"
 (
