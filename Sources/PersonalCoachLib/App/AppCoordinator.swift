@@ -16,6 +16,9 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
     private let recordingDatabase: RecordingDatabase
 
     private var currentRecord: MeetingRecord?
+    private var liveSession: LiveTranscriptionSession?
+    /// Events whose transcript came from the live session; batch post-processing must not store a second copy.
+    private var eventsWithLiveTranscript = Set<UUID>()
 
     /// App-wide event bus. Later phases (live transcript, extraction, coaching) subscribe here.
     public let eventBus: EventBus
@@ -212,8 +215,42 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             self?.updateMenuBar()
         }
 
+        await startLiveTranscription(for: record, coordinator: coordinator)
+
         // Start recording
         await coordinator.startRecording(outputURL: outputURL)
+    }
+
+    /// Optional live transcript. Any failure leaves recording and batch transcription unaffected.
+    @MainActor
+    private func startLiveTranscription(for record: MeetingRecord, coordinator: RecordingCoordinator) async {
+        guard appSettings.liveTranscription, #available(macOS 26.0, *) else { return }
+        let eventID = record.id
+        let session = await LiveTranscriptionSession.makeDefault(eventID: eventID) { [weak self] segment in
+            self?.publishLive(segment)
+        }
+        guard let session else { return }
+        do {
+            try await session.start()
+        } catch {
+            logger.error(.transcription, "Live transcription could not start: \(error)")
+            await session.stop()
+            return
+        }
+        liveSession = session
+        coordinator.onLiveAudio = { [weak session] buffer, track in session?.append(buffer, track: track) }
+    }
+
+    /// Live segments go to the bus (UI, extractors) and the store (partials are revised in place by id).
+    private func publishLive(_ segment: StoredSegment) {
+        eventBus.publish(.transcriptSegment(segment))
+        guard let store else { return }
+        do {
+            try store.upsert(segments: [segment])
+            if segment.isFinal { eventsWithLiveTranscript.insert(segment.eventID) }
+        } catch {
+            logger.error(.store, "Could not store live segment: \(error)")
+        }
     }
 
     @MainActor
@@ -223,8 +260,13 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         appState.stopRecording()
         updateMenuBar()
 
+        coordinator.onLiveAudio = nil
         let outputURL = await coordinator.stopRecording()
         self.recordingCoordinator = nil
+        if let session = liveSession {
+            await session.stop()
+            liveSession = nil
+        }
 
         // Update the meeting record
         if var record = currentRecord {
@@ -370,6 +412,10 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     private func storeSegments(_ segments: [TranscriptSegment], for record: MeetingRecord) {
         guard let store else { return }
+        guard !eventsWithLiveTranscript.contains(record.id) else {
+            logger.info(.store, "Keeping live transcript for \(record.id); skipping batch copy")
+            return
+        }
         let stored = segments.map {
             StoredSegment(eventID: record.id, startTime: $0.startTime, endTime: $0.endTime,
                           text: $0.text, speaker: nil, isFinal: true)

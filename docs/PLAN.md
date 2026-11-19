@@ -20,6 +20,8 @@ Hardware: M4 Max, 36GB. Plan for large Whisper live plus a 14B-class LLM; 32B 4-
 
 - **Phase 0: done.** Logger, event bus, unified SQLite store (FTS5 search), legacy history import, coordinator dual-write. 445/445 tests pass.
 
+- **Phase 1: hybrid transcriber built** (see [PHASE1-STREAMING.md](PHASE1-STREAMING.md)): off by default, tested end to end on a recorded call (1.0% WER vs 1.9% Apple-only); live mic/system-audio capture not yet exercised. 475 tests pass.
+
 - **Phase 1 spike: done.** See [PHASE1-SPIKE.md](PHASE1-SPIKE.md). Recommendation: Apple SpeechAnalyzer for live text, Whisper q5 turbo + vocabulary prompt for the authoritative text, ~8B local LLM.
   Addendum: DictationTranscriber rejected (4.5% WER, 4 finals per call); Apple Foundation Models is a viable light extractor (4/5 recall, ~2 s). `WhisperTranscriber` binary lookup fixed (`whisper-cli`).
 

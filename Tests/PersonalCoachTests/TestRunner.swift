@@ -4501,6 +4501,8 @@ struct TestMain {
         runUnifiedStoreTests()
         runStoreSearchTests()
         runLegacyHistoryMigratorTests()
+        await runPhase1Tests()
+        await runPhase1IntegrationIfRequested()
 
         print("\n================================================")
         print("Results: \(passedTests)/\(totalTests) passed")

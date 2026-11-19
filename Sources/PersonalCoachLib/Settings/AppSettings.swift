@@ -51,6 +51,11 @@ public final class AppSettings: ObservableObject {
         didSet { defaults.set(autoTranscribe, forKey: Keys.autoTranscribe) }
     }
 
+    /// Live transcription during recording (Apple SpeechAnalyzer, revised by Whisper when installed).
+    @Published public var liveTranscription: Bool {
+        didSet { defaults.set(liveTranscription, forKey: Keys.liveTranscription) }
+    }
+
     // MARK: - Summarization Settings
 
     @Published public var autoSummarize: Bool {
@@ -83,6 +88,7 @@ public final class AppSettings: ObservableObject {
             rawValue: defaults.string(forKey: Keys.transcriptionEngine) ?? ""
         ) ?? .whisper
         self.autoTranscribe = defaults.object(forKey: Keys.autoTranscribe) as? Bool ?? true
+        self.liveTranscription = defaults.object(forKey: Keys.liveTranscription) as? Bool ?? false
         self.autoSummarize = defaults.object(forKey: Keys.autoSummarize) as? Bool ?? true
         self.launchAtLogin = defaults.object(forKey: Keys.launchAtLogin) as? Bool ?? false
         self.showNotifications = defaults.object(forKey: Keys.showNotifications) as? Bool ?? true
@@ -113,6 +119,7 @@ public final class AppSettings: ObservableObject {
         detectionGracePeriodSeconds = 10.0
         transcriptionEngine = .whisper
         autoTranscribe = true
+        liveTranscription = false
         autoSummarize = true
         launchAtLogin = false
         showNotifications = true
@@ -152,6 +159,7 @@ public final class AppSettings: ObservableObject {
         static let detectionGracePeriod = "settings.detectionGracePeriod"
         static let transcriptionEngine = "settings.transcriptionEngine"
         static let autoTranscribe = "settings.autoTranscribe"
+        static let liveTranscription = "settings.liveTranscription"
         static let autoSummarize = "settings.autoSummarize"
         static let launchAtLogin = "settings.launchAtLogin"
         static let showNotifications = "settings.showNotifications"

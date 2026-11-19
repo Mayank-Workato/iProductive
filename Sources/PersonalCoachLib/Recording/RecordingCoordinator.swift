@@ -17,6 +17,8 @@ public final class RecordingCoordinator: ObservableObject {
     public var onRecordingStarted: (() -> Void)?
     public var onRecordingStopped: ((URL?) -> Void)?
     public var onError: ((RecordingError) -> Void)?
+    /// Raw audio tap for live transcription. Called on the capture threads; keep it cheap.
+    public var onLiveAudio: ((AVAudioPCMBuffer, LiveAudioTrack) -> Void)?
 
     public init(
         configuration: RecordingConfiguration = .default,
@@ -48,6 +50,9 @@ public final class RecordingCoordinator: ObservableObject {
                 }
                 sr.onAudioSampleBuffer = { [weak self] buffer in
                     self?.videoWriter.appendSystemAudioSample(buffer)
+                    if let tap = self?.onLiveAudio, let pcm = PCMConverter.pcmBuffer(from: buffer) {
+                        tap(pcm, .systemAudio)
+                    }
                 }
             }
             try await screenRecorder.startCapture(configuration: configuration)
@@ -57,6 +62,7 @@ public final class RecordingCoordinator: ObservableObject {
                 if let mic = micRecorder as? MicrophoneRecorder {
                     mic.onAudioBuffer = { [weak self] buffer, time in
                         guard let self = self else { return }
+                        self.onLiveAudio?(buffer, .microphone)
                         if let sampleBuffer = Self.convertPCMBufferToSampleBuffer(buffer, time: time) {
                             self.videoWriter.appendMicAudioSample(sampleBuffer)
                         }
