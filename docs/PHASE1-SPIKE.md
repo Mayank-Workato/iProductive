@@ -138,7 +138,7 @@ The Phase 0 schema already supports this: `StoredSegment` has `isFinal`, partial
 
 - `WhisperTranscriber` (inherited from MeetingCapture) looks for a binary called `whisper-cpp`, but Homebrew's
   whisper.cpp 1.8.4 installs `whisper-cli`. Whisper has therefore probably never run in the batch pipeline; it
-  silently fell back to Apple Speech. To fix in Phase 1.
+  silently fell back to Apple Speech. **Fixed:** the lookup now tries `whisper-cli` first, then `whisper-cpp`.
 - `gemma4` reports audio capability. Worth a look later as a one-model option, untested here.
 
 ## Reproduce

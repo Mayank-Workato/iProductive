@@ -26,17 +26,20 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
         }
     }
 
+    /// Homebrew's whisper.cpp 1.8+ installs `whisper-cli`; older builds installed `whisper-cpp`.
+    static let candidateBinaryPaths = [
+        "/opt/homebrew/bin/whisper-cli",
+        "/usr/local/bin/whisper-cli",
+        "/opt/homebrew/bin/whisper-cpp",
+        "/usr/local/bin/whisper-cpp",
+    ]
+
     public var isAvailable: Bool {
         // Check if whisper binary exists
         if let path = whisperBinaryPath {
             return FileManager.default.fileExists(atPath: path)
         }
-        // Check common locations
-        let commonPaths = [
-            "/usr/local/bin/whisper-cpp",
-            "/opt/homebrew/bin/whisper-cpp",
-        ]
-        return commonPaths.contains { FileManager.default.fileExists(atPath: $0) }
+        return resolvedBinaryPath != nil
     }
 
     public var modelURL: URL {
@@ -118,11 +121,7 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
         if let path = whisperBinaryPath, FileManager.default.fileExists(atPath: path) {
             return path
         }
-        let commonPaths = [
-            "/usr/local/bin/whisper-cpp",
-            "/opt/homebrew/bin/whisper-cpp",
-        ]
-        return commonPaths.first { FileManager.default.fileExists(atPath: $0) }
+        return Self.candidateBinaryPaths.first { FileManager.default.fileExists(atPath: $0) }
     }
 
     private func parseWhisperJSON(at url: URL) throws -> TranscriptionResult {
