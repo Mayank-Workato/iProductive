@@ -65,7 +65,7 @@ defaults write com.personalcoach.app settings.liveTranscription -bool true
 
 The spike's 0.3% (Whisper on whole pause-delimited utterances) is not reached: segments are Apple's finals, often
 1-5 s, so Whisper has less context. Remaining errors are Whisper's own ("sales force", "invoice sink") and one
-clipped trailing word before the context prompt was added. A wider trailing pad (0.3 s) made WER worse, so it stays 0.15 s.
+clipped trailing word before the context prompt was added. A wider pad (0.3 s each side) scored worse, but only on an earlier, cruder WER metric before the overlap trimmer existed, so 0.15 s is a default, not a tuned value.
 
 Reproduce (needs the spike's audio and model, see PHASE1-SPIKE.md):
 
