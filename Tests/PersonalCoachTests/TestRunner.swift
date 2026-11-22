@@ -4503,6 +4503,7 @@ struct TestMain {
         runLegacyHistoryMigratorTests()
         await runPhase1Tests()
         await runPhase1IntegrationIfRequested()
+        await runPhase1SessionIntegrationIfRequested()
 
         print("\n================================================")
         print("Results: \(passedTests)/\(totalTests) passed")

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>PersonalCoach</string>
+	<key>CFBundleDisplayName</key>
+	<string>PersonalCoach</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.personalcoach.app</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleExecutable</key>
+	<string>PersonalCoachApp</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PersonalCoach needs microphone access to record your voice during meetings.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>PersonalCoach needs screen recording access to capture your meeting window.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>PersonalCoach uses speech recognition to transcribe meeting recordings.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright 2026. All rights reserved.</string>
+</dict>
+</plist>

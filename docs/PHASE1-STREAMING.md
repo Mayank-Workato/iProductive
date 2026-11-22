@@ -85,3 +85,12 @@ python3 $S/score_text.py $S/audio/reference.json /tmp/hybrid.txt /tmp/live.txt
 - **Dense/overlapping speech** with this design, real (non-synthetic) voices, and CPU/battery over a full call.
 - `AnalysisContext.contextualStrings` is set but its effect on Apple's accuracy was not isolated.
 - The app has no live window yet (Phase 2); segments reach only the event bus and the store.
+
+## Session-level check (added after the first report)
+
+`PC_SESSION_MIC_WAV=a.wav PC_SESSION_SYS_WAV=b.wav swift run PersonalCoachTests` drives
+`LiveTranscriptionSession.makeDefault` (it starts its own whisper-server, two Apple engines, glossary from
+Application Support) with one file per track in real time. With clean.wav on the mic track and dense.wav on the
+system track: server ready in 1.1 s, 30 "You" and 29 "Them" segments, all final, glossary terms spelled correctly.
+This verifies server lifecycle and two-track wiring. It still does NOT cover the real microphone,
+ScreenCaptureKit, the CMSampleBuffer conversion, or macOS permission flows; those need the app running with a person.

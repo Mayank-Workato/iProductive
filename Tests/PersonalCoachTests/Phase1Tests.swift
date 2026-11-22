@@ -489,3 +489,59 @@ func runPhase1IntegrationIfRequested() async {
         print("  FAIL: integration — \(error)")
     }
 }
+
+/// Drives the production `LiveTranscriptionSession.makeDefault` (its own whisper-server, two Apple engines)
+/// with one wav per track in real time. Off by default:
+/// `PC_SESSION_MIC_WAV=a.wav PC_SESSION_SYS_WAV=b.wav swift run PersonalCoachTests`
+func runPhase1SessionIntegrationIfRequested() async {
+    let env = ProcessInfo.processInfo.environment
+    guard #available(macOS 26.0, *), let micPath = env["PC_SESSION_MIC_WAV"],
+          let sysPath = env["PC_SESSION_SYS_WAV"] else { return }
+    print("\n=== Phase 1 session integration (makeDefault, two tracks) ===")
+    do {
+        let out = Collected()
+        let t0 = Date()
+        guard let session = await LiveTranscriptionSession.makeDefault(eventID: UUID(), emit: out.add) else {
+            throw NSError(domain: "t", code: 1, userInfo: [NSLocalizedDescriptionKey: "makeDefault returned nil"])
+        }
+        print(String(format: "  session ready after %.1f s (includes whisper-server start)", Date().timeIntervalSince(t0)))
+        try await session.start()
+
+        let mic = try AVAudioFile(forReading: URL(fileURLWithPath: micPath))
+        let sys = try AVAudioFile(forReading: URL(fileURLWithPath: sysPath))
+        let secondsPerChunk = 0.1
+        let start = Date()
+        var tick = 0
+        func feed(_ f: AVAudioFile, _ track: LiveAudioTrack) throws -> Bool {
+            let frames = AVAudioFrameCount(f.processingFormat.sampleRate * secondsPerChunk)
+            guard f.framePosition < f.length,
+                  let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: frames) else { return false }
+            try f.read(into: b, frameCount: frames)
+            session.append(b, track: track)
+            return true
+        }
+        while true {
+            let m = try feed(mic, .microphone), s = try feed(sys, .systemAudio)
+            if !m && !s { break }
+            tick += 1
+            let wait = Double(tick) * secondsPerChunk - Date().timeIntervalSince(start)
+            if wait > 0 { try await Task.sleep(nanoseconds: UInt64(wait * 1e9)) }
+        }
+        await session.stop()
+
+        var latest: [UUID: StoredSegment] = [:]
+        for s in out.all { latest[s.id] = s }
+        let segs = latest.values.sorted { $0.startTime < $1.startTime }
+        for who in ["You", "Them"] {
+            let mine = segs.filter { $0.speaker == who }
+            print("  \(who): \(mine.count) segments, all final: \(mine.allSatisfy(\.isFinal))")
+            for s in mine.prefix(4) { print(String(format: "     [%5.1f] ", s.startTime) + s.text) }
+            try expect(!mine.isEmpty, "\(who) track produced no segments")
+        }
+        try expect(segs.allSatisfy(\.isFinal), "every segment should end final")
+        passedTests += 1; totalTests += 1
+    } catch {
+        failedTests.append(("Phase1 session integration", "\(error)")); totalTests += 1
+        print("  FAIL: session integration — \(error)")
+    }
+}
