@@ -1,6 +1,7 @@
 import Foundation
 import AppKit
 import AVFoundation
+import Combine
 
 /// Central coordinator that wires MeetingDetector, RecordingCoordinator,
 /// PostProcessingPipeline, Storage, and AppState together for end-to-end operation.
@@ -24,6 +25,8 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
     public let eventBus: EventBus
     /// Drives the live transcript window.
     public let liveTranscript: LiveTranscriptModel
+    /// Fires when the UI should bring up the live window (recording started with live transcription and auto-open on).
+    public let liveWindowRequests = PassthroughSubject<Void, Never>()
     /// Unified SQLite store. `nil` if it could not be opened; the app then keeps working on the
     /// legacy JSON history only.
     public let store: UnifiedStore?
@@ -210,6 +213,9 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         coordinator.onRecordingStarted = { [weak self] in
             self?.appState.startRecording(app: .teams)
             self?.eventBus.publish(.recordingStarted(eventID: record.id))
+            if self?.appSettings.shouldAutoOpenLiveWindow == true {
+                DispatchQueue.main.async { self?.liveWindowRequests.send() }
+            }
             self?.updateMenuBar()
         }
 

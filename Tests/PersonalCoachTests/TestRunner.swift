@@ -4505,6 +4505,7 @@ struct TestMain {
         await runPhase1IntegrationIfRequested()
         await runPhase1SessionIntegrationIfRequested()
         await runPhase2Tests()
+        runPhase2AutoOpenTests()
         await runPhase2SnapshotIfRequested()
 
         print("\n================================================")

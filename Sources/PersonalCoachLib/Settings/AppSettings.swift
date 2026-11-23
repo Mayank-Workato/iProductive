@@ -56,6 +56,14 @@ public final class AppSettings: ObservableObject {
         didSet { defaults.set(liveTranscription, forKey: Keys.liveTranscription) }
     }
 
+    /// Open the Live Transcript window when a recording starts (only has an effect with live transcription on).
+    @Published public var autoOpenLiveWindow: Bool {
+        didSet { defaults.set(autoOpenLiveWindow, forKey: Keys.autoOpenLiveWindow) }
+    }
+
+    /// True when starting a recording should bring up the live window.
+    public var shouldAutoOpenLiveWindow: Bool { liveTranscription && autoOpenLiveWindow }
+
     // MARK: - Summarization Settings
 
     @Published public var autoSummarize: Bool {
@@ -89,6 +97,7 @@ public final class AppSettings: ObservableObject {
         ) ?? .whisper
         self.autoTranscribe = defaults.object(forKey: Keys.autoTranscribe) as? Bool ?? true
         self.liveTranscription = defaults.object(forKey: Keys.liveTranscription) as? Bool ?? false
+        self.autoOpenLiveWindow = defaults.object(forKey: Keys.autoOpenLiveWindow) as? Bool ?? true
         self.autoSummarize = defaults.object(forKey: Keys.autoSummarize) as? Bool ?? true
         self.launchAtLogin = defaults.object(forKey: Keys.launchAtLogin) as? Bool ?? false
         self.showNotifications = defaults.object(forKey: Keys.showNotifications) as? Bool ?? true
@@ -120,6 +129,7 @@ public final class AppSettings: ObservableObject {
         transcriptionEngine = .whisper
         autoTranscribe = true
         liveTranscription = false
+        autoOpenLiveWindow = true
         autoSummarize = true
         launchAtLogin = false
         showNotifications = true
@@ -160,6 +170,7 @@ public final class AppSettings: ObservableObject {
         static let transcriptionEngine = "settings.transcriptionEngine"
         static let autoTranscribe = "settings.autoTranscribe"
         static let liveTranscription = "settings.liveTranscription"
+        static let autoOpenLiveWindow = "settings.autoOpenLiveWindow"
         static let autoSummarize = "settings.autoSummarize"
         static let launchAtLogin = "settings.launchAtLogin"
         static let showNotifications = "settings.showNotifications"

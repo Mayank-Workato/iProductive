@@ -18,8 +18,7 @@ struct PersonalCoachApp: App {
                 onQuit: quit
             )
         } label: {
-            Image(systemName: coordinator.menuBarManager.iconState.symbolName)
-                .accessibilityLabel(coordinator.menuBarManager.iconState.accessibilityLabel)
+            MenuBarLabel(coordinator: coordinator)
         }
 
         Window("Live Transcript", id: "live-transcript") {
@@ -44,6 +43,27 @@ struct PersonalCoachApp: App {
     private func quit() {
         coordinator.stop()
         NSApplication.shared.terminate(nil)
+    }
+}
+
+/// Menu bar icon. It lives for the whole app run, so it also listens for "open the live window" requests.
+struct MenuBarLabel: View {
+    @ObservedObject var coordinator: AppCoordinator
+    @ObservedObject var menuBarManager: MenuBarManager
+    @Environment(\.openWindow) private var openWindow
+
+    init(coordinator: AppCoordinator) {
+        self.coordinator = coordinator
+        self.menuBarManager = coordinator.menuBarManager
+    }
+
+    var body: some View {
+        Image(systemName: menuBarManager.iconState.symbolName)
+            .accessibilityLabel(menuBarManager.iconState.accessibilityLabel)
+            .onReceive(coordinator.liveWindowRequests) {
+                // No app activation: the window appears without taking focus from the call.
+                openWindow(id: "live-transcript")
+            }
     }
 }
 

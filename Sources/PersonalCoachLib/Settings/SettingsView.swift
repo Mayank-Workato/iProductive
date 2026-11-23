@@ -146,6 +146,8 @@ public struct TranscriptionSettingsView: View {
                 Toggle("Live transcription during recording", isOn: $settings.liveTranscription)
                 Text("Shows text as people speak in the Live Transcript window. Uses Whisper to correct it when installed.")
                     .font(.caption).foregroundColor(.secondary)
+                Toggle("Open Live Transcript window when recording starts", isOn: $settings.autoOpenLiveWindow)
+                    .disabled(!settings.liveTranscription)
                 Toggle("Auto-transcribe after recording", isOn: $settings.autoTranscribe)
                 Picker("Engine", selection: $settings.transcriptionEngine) {
                     ForEach(TranscriptionEngine.allCases, id: \.self) { engine in

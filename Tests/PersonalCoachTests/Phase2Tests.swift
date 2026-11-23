@@ -157,3 +157,19 @@ func runPhase2Tests() async {
         try? png.write(to: URL(fileURLWithPath: out)); print("snapshot written: \(out)")
     }
 }
+
+func runPhase2AutoOpenTests() {
+    func settings() -> AppSettings {
+        let d = UserDefaults(suiteName: "pc-test-\(UUID().uuidString)")!
+        return AppSettings(defaults: d, keychainService: MockKeychainService())
+    }
+    test("Phase2: auto-open defaults on but needs live transcription") {
+        let s = settings()
+        try expect(s.autoOpenLiveWindow && !s.liveTranscription)
+        try expect(!s.shouldAutoOpenLiveWindow)
+        s.liveTranscription = true
+        try expect(s.shouldAutoOpenLiveWindow)
+        s.autoOpenLiveWindow = false
+        try expect(!s.shouldAutoOpenLiveWindow)
+    }
+}
