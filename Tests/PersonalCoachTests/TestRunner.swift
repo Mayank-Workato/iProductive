@@ -4504,6 +4504,8 @@ struct TestMain {
         await runPhase1Tests()
         await runPhase1IntegrationIfRequested()
         await runPhase1SessionIntegrationIfRequested()
+        await runPhase2Tests()
+        await runPhase2SnapshotIfRequested()
 
         print("\n================================================")
         print("Results: \(passedTests)/\(totalTests) passed")

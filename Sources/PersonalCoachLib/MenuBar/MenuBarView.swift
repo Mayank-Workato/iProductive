@@ -5,6 +5,7 @@ public struct MenuBarView: View {
     @ObservedObject var appState: AppState
     @ObservedObject var permissionsManager: PermissionsManager
     var onRecordToggle: () -> Void
+    var onOpenLiveTranscript: () -> Void
     var onOpenSettings: () -> Void
     var onQuit: () -> Void
 
@@ -12,12 +13,14 @@ public struct MenuBarView: View {
         appState: AppState,
         permissionsManager: PermissionsManager,
         onRecordToggle: @escaping () -> Void = {},
+        onOpenLiveTranscript: @escaping () -> Void = {},
         onOpenSettings: @escaping () -> Void = {},
         onQuit: @escaping () -> Void = {}
     ) {
         self.appState = appState
         self.permissionsManager = permissionsManager
         self.onRecordToggle = onRecordToggle
+        self.onOpenLiveTranscript = onOpenLiveTranscript
         self.onOpenSettings = onOpenSettings
         self.onQuit = onQuit
     }
@@ -119,6 +122,15 @@ public struct MenuBarView: View {
 
     private var bottomActions: some View {
         VStack(spacing: 4) {
+            Button(action: onOpenLiveTranscript) {
+                HStack {
+                    Image(systemName: "text.bubble")
+                    Text("Live Transcript")
+                    Spacer()
+                }
+            }
+            .keyboardShortcut("l", modifiers: [.command, .shift])
+
             Button(action: onOpenSettings) {
                 HStack {
                     Image(systemName: "gear")

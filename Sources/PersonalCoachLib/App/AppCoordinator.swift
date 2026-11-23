@@ -22,6 +22,8 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     /// App-wide event bus. Later phases (live transcript, extraction, coaching) subscribe here.
     public let eventBus: EventBus
+    /// Drives the live transcript window.
+    public let liveTranscript: LiveTranscriptModel
     /// Unified SQLite store. `nil` if it could not be opened; the app then keeps working on the
     /// legacy JSON history only.
     public let store: UnifiedStore?
@@ -40,6 +42,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         self.permissionsManager = permissionsManager
         self.menuBarManager = menuBarManager
         self.eventBus = eventBus
+        self.liveTranscript = LiveTranscriptModel(eventBus: eventBus)
         self.store = store
 
         let rules = MeetingDetectionRules(
