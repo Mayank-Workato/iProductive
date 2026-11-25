@@ -85,7 +85,19 @@ fi
 # Step 7: Create PkgInfo
 echo -n "APPL????" > "$APP_BUNDLE/Contents/PkgInfo"
 
-# Step 8: Code sign if identity provided
+# Step 8: Code sign.
+# macOS ties Screen Recording / Microphone permission to the signature. An unsigned (ad-hoc) build gets a new
+# identity on every rebuild, so macOS asks for permission again each time. A stable certificate fixes that:
+# without --sign, use the local self-signed "PersonalCoach Local Signing" certificate if it is in the keychain.
+LOCAL_IDENTITY="PersonalCoach Local Signing"
+if [ -z "$SIGN_IDENTITY" ] && security find-certificate -c "$LOCAL_IDENTITY" >/dev/null 2>&1; then
+    SIGN_IDENTITY="$LOCAL_IDENTITY"
+fi
+if [ -z "$SIGN_IDENTITY" ]; then
+    echo ""
+    echo "WARNING: unsigned build. macOS will ask for Screen Recording and Microphone permission again after"
+    echo "         every rebuild. Create a \"$LOCAL_IDENTITY\" code-signing certificate to stop this (see README)."
+fi
 if [ -n "$SIGN_IDENTITY" ]; then
     echo ""
     echo "--- Step 3: Code signing ---"

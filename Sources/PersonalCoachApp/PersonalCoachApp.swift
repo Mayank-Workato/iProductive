@@ -26,9 +26,11 @@ struct PersonalCoachApp: App {
         }
         .defaultSize(width: 900, height: 600)
 
-        Settings {
+        // A plain window instead of the `Settings` scene: that scene's action does not open from a menu-bar-only app.
+        Window("PersonalCoach Settings", id: "settings") {
             SettingsView(settings: coordinator.appSettings)
         }
+        .windowResizability(.contentSize)
     }
 
     private func openLiveTranscript() {
@@ -37,7 +39,8 @@ struct PersonalCoachApp: App {
     }
 
     private func openSettings() {
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        openWindow(id: "settings")
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func quit() {
