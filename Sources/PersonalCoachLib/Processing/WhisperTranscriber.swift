@@ -8,14 +8,22 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
     private let modelName: String
     private let modelsDirectory: URL
     private let whisperBinaryPath: String?
+    /// Other models to use when `modelName` is not present. In the app this is the live transcriber's
+    /// large-v3-turbo model, so the batch pass works without a second download.
+    private let fallbackModelURLs: [URL]
+    private let glossaryPrompt: String
 
     public init(
         modelName: String = "ggml-base.bin",
         modelsDirectory: URL? = nil,
-        whisperBinaryPath: String? = nil
+        whisperBinaryPath: String? = nil,
+        fallbackModelURLs: [URL]? = nil,
+        glossaryPrompt: String? = nil
     ) {
         self.modelName = modelName
         self.whisperBinaryPath = whisperBinaryPath
+        self.fallbackModelURLs = fallbackModelURLs ?? (modelsDirectory == nil ? [WhisperServerProcess.modelURL] : [])
+        self.glossaryPrompt = glossaryPrompt ?? (modelsDirectory == nil ? Glossary.load().whisperPrompt() : "")
         if let dir = modelsDirectory {
             self.modelsDirectory = dir
         } else {
@@ -34,20 +42,28 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
         "/usr/local/bin/whisper-cpp",
     ]
 
+    /// Needs both the binary and a model; otherwise the pipeline moves on to its fallback transcriber.
     public var isAvailable: Bool {
-        // Check if whisper binary exists
+        let hasBinary: Bool
         if let path = whisperBinaryPath {
-            return FileManager.default.fileExists(atPath: path)
+            hasBinary = FileManager.default.fileExists(atPath: path)
+        } else {
+            hasBinary = resolvedBinaryPath != nil
         }
-        return resolvedBinaryPath != nil
+        return hasBinary && isModelDownloaded
     }
 
     public var modelURL: URL {
         modelsDirectory.appendingPathComponent(modelName)
     }
 
+    /// The model that will actually be used: `modelURL` if present, else the first fallback that exists.
+    public var resolvedModelURL: URL? {
+        ([modelURL] + fallbackModelURLs).first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
     public var isModelDownloaded: Bool {
-        FileManager.default.fileExists(atPath: modelURL.path)
+        resolvedModelURL != nil
     }
 
     /// Download the whisper model if not already present
@@ -79,7 +95,7 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
             throw TranscriptionError.serviceUnavailable("whisper-cpp binary not found")
         }
 
-        guard isModelDownloaded else {
+        guard let model = resolvedModelURL else {
             throw TranscriptionError.modelNotFound("Model \(modelName) not downloaded")
         }
 
@@ -93,24 +109,33 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: binaryPath)
-        process.arguments = [
-            "-m", modelURL.path,
+        var arguments = [
+            "-m", model.path,
             "-f", audioURL.path,
             "--output-json",
             "-of", audioURL.deletingPathExtension().path,
             "--language", "auto",
         ]
+        if !glossaryPrompt.isEmpty { arguments += ["--prompt", glossaryPrompt] }
+        process.arguments = arguments
 
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = pipe
+        // Output goes to a log file, not a Pipe: whisper-cli prints every segment, and a Pipe that is only read
+        // after exit fills up (64 KB) on long meetings, blocking whisper-cli forever.
+        let logURL = audioURL.deletingLastPathComponent().appendingPathComponent("whisper.log")
+        FileManager.default.createFile(atPath: logURL.path, contents: nil)
+        let log = try FileHandle(forWritingTo: logURL)
+        defer { try? log.close() }
+        process.standardOutput = log
+        process.standardError = log
 
-        try process.run()
-        process.waitUntilExit()
+        try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
+            process.terminationHandler = { _ in c.resume() }
+            do { try process.run() } catch { process.terminationHandler = nil; c.resume(throwing: error) }
+        }
 
         guard process.terminationStatus == 0 else {
-            let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-            throw TranscriptionError.transcriptionFailed("whisper-cpp exited with code \(process.terminationStatus): \(output)")
+            let tail = ((try? String(contentsOf: logURL, encoding: .utf8)) ?? "").suffix(2_000)
+            throw TranscriptionError.transcriptionFailed("whisper-cli exited with code \(process.terminationStatus): \(tail)")
         }
 
         // Parse JSON output

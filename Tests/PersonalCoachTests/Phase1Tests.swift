@@ -298,16 +298,66 @@ func runPhase1Tests() async {
         try expect(refiner.calls[1].prompt.hasSuffix("first sentence about Workato"), "prompt was \(refiner.calls[1].prompt)")
     }
 
-    await testAsync("Hybrid: empty updates are ignored and an empty final closes the open segment") {
+    await testAsync("Hybrid: empty updates are ignored; an empty final finalizes the open segment with its last partial") {
         let (h, engine, out) = makeHybrid(refiner: nil)
         try await h.start()
         engine.send("   ", 0, 1, final: false)
         try assertEqual(out.all.count, 0)
+        engine.send("", 0, 1, final: true)
+        try assertEqual(out.all.count, 0, "an empty final with nothing open emits nothing")
         engine.send("hello", 0, 1, final: false)
         engine.send("", 0, 1, final: true)
         engine.send("next", 2, 3, final: false)
-        try assertEqual(out.all.count, 2)
-        try expect(out.all[0].id != out.all[1].id, "segment after the empty final starts fresh")
+        let all = out.all
+        try assertEqual(all.count, 3)
+        try expect(all[1].id == all[0].id && all[1].isFinal && all[1].text == "hello", "open partial must end final")
+        try expect(all[2].id != all[0].id, "segment after the empty final starts fresh")
+    }
+
+    await testAsync("Hybrid: stop finalizes a segment the engine left open") {
+        let (h, engine, out) = makeHybrid(refiner: nil)
+        try await h.start()
+        engine.send("trailing words", 4, 5, final: false)
+        await h.stop()
+        let last = out.all.last
+        try expect(last?.isFinal == true && last?.text == "trailing words", "got \(String(describing: last))")
+        try expect(Set(out.all.map(\.id)).count == 1)
+    }
+
+    await testAsync("Hybrid: Whisper context follows segment order even when a short final skips refinement") {
+        let refiner = FakeRefiner(); refiner.result = .success("long refined")
+        let (h, engine, _) = makeHybrid(refiner: refiner)
+        feed(h, seconds: 10)
+        try await h.start()
+        engine.send("first long segment", 0, 3, final: true)     // queued for refinement
+        engine.send("ok", 3.1, 3.3, final: true)                  // too short: final at once
+        engine.send("third long segment", 4, 7, final: true)      // queued after the first
+        await h.stop()
+        try assertEqual(refiner.calls.count, 2)
+        try expect(!refiner.calls[0].prompt.contains("ok"), "first segment must not see later text: \(refiner.calls[0].prompt)")
+        try expect(refiner.calls[1].prompt.hasSuffix("ok"), "third segment's context is the short one before it: \(refiner.calls[1].prompt)")
+    }
+
+    await testAsync("DeferredRefiner: unavailable until attached, then delegates") {
+        let d = DeferredRefiner()
+        try expect(!d.isAvailable)
+        var threw = false
+        do { _ = try await d.refine(samples: [], sampleRate: 16_000, prompt: "") } catch { threw = true }
+        try expect(threw)
+        let inner = FakeRefiner(); inner.result = .success("x")
+        d.attach(inner)
+        try expect(d.isAvailable)
+        try assertEqual(try await d.refine(samples: [0], sampleRate: 16_000, prompt: "p"), "x")
+    }
+
+    await testAsync("Hybrid: before the refiner is ready, finals keep the live text") {
+        let d = DeferredRefiner()
+        let (h, engine, out) = makeHybrid(refiner: d)
+        feed(h, seconds: 5)
+        try await h.start()
+        engine.send("early words here", 0, 2, final: true)
+        await h.stop()
+        try expect(out.all.last?.isFinal == true && out.all.last?.text == "early words here")
     }
 
     await testAsync("Hybrid: time offset shifts stored times but not the audio slice") {
@@ -380,9 +430,17 @@ func runPhase1Tests() async {
         try assertEqual(PCMConverter().convert(buffer).count, 0)
     }
 
-    test("WhisperServerProcess: free port is usable and varies") {
+    test("WhisperServerProcess: free port is an unprivileged, bindable port") {
         let a = try WhisperServerProcess.freePort()
         try expect(a > 1024)
+        // The port must really be free: binding it again succeeds.
+        let fd = socket(AF_INET, SOCK_STREAM, 0); defer { close(fd) }
+        var addr = sockaddr_in(); addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_addr.s_addr = inet_addr("127.0.0.1"); addr.sin_port = a.bigEndian
+        let rc = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size)) }
+        }
+        try assertEqual(rc, 0, "port \(a) was not free")
     }
 }
 
@@ -393,7 +451,10 @@ func runPhase1Tests() async {
 /// PC_INTEGRATION_REF=/path/reference.json swift run PersonalCoachTests`
 func runPhase1IntegrationIfRequested() async {
     let env = ProcessInfo.processInfo.environment
-    guard #available(macOS 26.0, *), let wavPath = env["PC_INTEGRATION_WAV"] else { return }
+    guard #available(macOS 26.0, *), let wavPath = env["PC_INTEGRATION_WAV"] else {
+        print("\n(skipped: Phase 1 integration — set PC_INTEGRATION_WAV to run it)")
+        return
+    }
     print("\n=== Phase 1 integration (real Apple engine + Whisper) ===")
 
     func words(_ s: String) -> [String] {
@@ -496,7 +557,10 @@ func runPhase1IntegrationIfRequested() async {
 func runPhase1SessionIntegrationIfRequested() async {
     let env = ProcessInfo.processInfo.environment
     guard #available(macOS 26.0, *), let micPath = env["PC_SESSION_MIC_WAV"],
-          let sysPath = env["PC_SESSION_SYS_WAV"] else { return }
+          let sysPath = env["PC_SESSION_SYS_WAV"] else {
+        print("(skipped: Phase 1 session integration — set PC_SESSION_MIC_WAV and PC_SESSION_SYS_WAV to run it)")
+        return
+    }
     print("\n=== Phase 1 session integration (makeDefault, two tracks) ===")
     do {
         let out = Collected()

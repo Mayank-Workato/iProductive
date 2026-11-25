@@ -27,6 +27,11 @@ public final class AppleSpeechTranscriber: TranscriptionServiceProtocol {
 
         let request = SFSpeechURLRecognitionRequest(url: audioURL)
         request.shouldReportPartialResults = false
+        // Local-only: never send meeting audio to Apple's servers.
+        guard recognizer.supportsOnDeviceRecognition else {
+            throw TranscriptionError.serviceUnavailable("On-device speech recognition is not available for \(locale.identifier)")
+        }
+        request.requiresOnDeviceRecognition = true
 
         return try await withCheckedThrowingContinuation { continuation in
             recognizer.recognitionTask(with: request) { result, error in

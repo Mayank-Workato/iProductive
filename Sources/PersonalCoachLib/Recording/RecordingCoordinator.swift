@@ -18,7 +18,13 @@ public final class RecordingCoordinator: ObservableObject {
     public var onRecordingStopped: ((URL?) -> Void)?
     public var onError: ((RecordingError) -> Void)?
     /// Raw audio tap for live transcription. Called on the capture threads; keep it cheap.
-    public var onLiveAudio: ((AVAudioPCMBuffer, LiveAudioTrack) -> Void)?
+    /// Locked because it is set on the main thread while capture threads read it.
+    public var onLiveAudio: ((AVAudioPCMBuffer, LiveAudioTrack) -> Void)? {
+        get { liveAudioLock.withLock { _onLiveAudio } }
+        set { liveAudioLock.withLock { _onLiveAudio = newValue } }
+    }
+    private var _onLiveAudio: ((AVAudioPCMBuffer, LiveAudioTrack) -> Void)?
+    private let liveAudioLock = NSLock()
 
     public init(
         configuration: RecordingConfiguration = .default,

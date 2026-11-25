@@ -608,6 +608,12 @@ func runStoreSearchTests() {
             _ = try store.search(q)
         }
         try assertEqual(try store.eventCount(), 1)
+        // Stray punctuation around a real word must find the same results as the word alone.
+        let plain = try store.search("renewal").count
+        try expect(plain > 0)
+        for q in ["renewal\"", "(renewal", "renewal:", "\"renewal\""] {
+            try assertEqual(try store.search(q).count, plain, "query \(q) should match like 'renewal'")
+        }
     }
 
     test("Search: empty or whitespace query returns nothing") {

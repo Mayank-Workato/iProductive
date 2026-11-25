@@ -82,8 +82,12 @@ public struct MenuBarView: View {
             Text("\(permissionsManager.pendingRequiredCount) permission(s) needed before recording.")
                 .font(.caption2)
                 .foregroundColor(.secondary)
-            Button("Open Settings…") {
-                onOpenSettings()
+            Button("Grant access…") {
+                if permissionsManager.screenRecordingState != .granted {
+                    permissionsManager.requestScreenRecording()
+                } else {
+                    permissionsManager.openMicrophoneSettings()
+                }
             }
             .font(.caption)
             .buttonStyle(.link)

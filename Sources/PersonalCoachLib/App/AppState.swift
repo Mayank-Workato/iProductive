@@ -33,6 +33,8 @@ public final class AppState: ObservableObject {
     @Published public var processingStatus: ProcessingStatus = .idle
     @Published public var lastError: String?
     @Published public var hasCompletedOnboarding: Bool
+    /// A start was requested and capture is not running yet (Whisper and capture setup can take a moment).
+    @Published public var isStartingRecording = false
 
     private var durationTimer: Timer?
     private var recordingStartTime: Date?
@@ -101,7 +103,8 @@ public final class AppState: ObservableObject {
 
     /// Call when recording starts
     public func startRecording(app: MeetingApp = .teams) {
-        guard recordingState == .idle else { return }
+        // A new meeting may start while the previous one is still being processed.
+        guard recordingState == .idle || recordingState == .processing else { return }
         recordingState = .recording
         detectedApp = app
         recordingDuration = 0
@@ -126,7 +129,8 @@ public final class AppState: ObservableObject {
     /// Update the processing step
     public func updateProcessingStatus(_ status: ProcessingStatus) {
         processingStatus = status
-        if status == .done || status == .failed {
+        // Only leave the processing state; a recording that started meanwhile keeps its state.
+        if (status == .done || status == .failed) && recordingState == .processing {
             recordingState = .idle
             if status == .failed {
                 // Keep last error if set
@@ -153,6 +157,13 @@ public final class AppState: ObservableObject {
         processingStatus = .failed
     }
 
+    /// A post-processing failure. Unlike `setError`, it leaves a recording that started meanwhile running.
+    public func setProcessingError(_ message: String) {
+        lastError = message
+        processingStatus = .failed
+        if recordingState == .processing { recordingState = .idle }
+    }
+
     /// Mark onboarding as completed
     public func completeOnboarding() {
         hasCompletedOnboarding = true
@@ -162,10 +173,14 @@ public final class AppState: ObservableObject {
     // MARK: - Duration Timer
 
     private func startDurationTimer() {
-        durationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+        stopDurationTimer()
+        // Added to the main run loop explicitly: a timer scheduled from a background thread never fires.
+        let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
             guard let self, let start = self.recordingStartTime else { return }
             self.recordingDuration = Date().timeIntervalSince(start)
         }
+        RunLoop.main.add(timer, forMode: .common)
+        durationTimer = timer
     }
 
     private func stopDurationTimer() {

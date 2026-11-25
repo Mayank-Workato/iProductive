@@ -46,10 +46,15 @@ public final class RecordingStorage: RecordingStoring {
             ? "\(sanitizedApp)-Meeting-\(timeStr)"
             : "\(sanitizedApp)-\(sanitizedTitle)-\(timeStr)"
 
-        let folderURL = baseDirectory
-            .appendingPathComponent(dateFolder)
-            .appendingPathComponent(meetingFolder)
-
+        // Two recordings with the same title in the same minute must not share a folder: the second would
+        // overwrite the first one's recording.mp4. Add a counter until the name is free.
+        let dayURL = baseDirectory.appendingPathComponent(dateFolder)
+        var folderURL = dayURL.appendingPathComponent(meetingFolder)
+        var counter = 2
+        while fileManager.fileExists(atPath: folderURL.path) {
+            folderURL = dayURL.appendingPathComponent("\(meetingFolder)-\(counter)")
+            counter += 1
+        }
         try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: true)
         return folderURL
     }

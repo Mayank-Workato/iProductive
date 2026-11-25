@@ -3,39 +3,41 @@ import SwiftUI
 /// Main settings window with tabs
 public struct SettingsView: View {
     @ObservedObject public var settings: AppSettings
+    @State private var tab: Tab = .recording
+
+    enum Tab: String, CaseIterable, Identifiable {
+        case recording = "Recording", detection = "Detection", transcription = "Transcription", api = "API", general = "General"
+        var id: String { rawValue }
+    }
 
     public init(settings: AppSettings) {
         self.settings = settings
     }
 
+    // Tabs are a segmented control inside the content. A TabView in a plain Window puts its tabs in the
+    // toolbar, where macOS 26 collapses them into a ">>" overflow menu at this width.
     public var body: some View {
-        TabView {
-            RecordingSettingsView(settings: settings)
-                .tabItem {
-                    Label("Recording", systemImage: "record.circle")
-                }
+        VStack(spacing: 0) {
+            Picker("Section", selection: $tab) {
+                ForEach(Tab.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding([.horizontal, .top], 16)
+            .padding(.bottom, 8)
 
-            DetectionSettingsView(settings: settings)
-                .tabItem {
-                    Label("Detection", systemImage: "eye")
+            Group {
+                switch tab {
+                case .recording: RecordingSettingsView(settings: settings)
+                case .detection: DetectionSettingsView(settings: settings)
+                case .transcription: TranscriptionSettingsView(settings: settings)
+                case .api: APISettingsView(settings: settings)
+                case .general: GeneralSettingsView(settings: settings)
                 }
-
-            TranscriptionSettingsView(settings: settings)
-                .tabItem {
-                    Label("Transcription", systemImage: "text.quote")
-                }
-
-            APISettingsView(settings: settings)
-                .tabItem {
-                    Label("API", systemImage: "key")
-                }
-
-            GeneralSettingsView(settings: settings)
-                .tabItem {
-                    Label("General", systemImage: "gear")
-                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 480, height: 360)
+        .frame(width: 560, height: 420)
     }
 }
 

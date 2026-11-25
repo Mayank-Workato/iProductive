@@ -135,6 +135,14 @@ public final class PermissionsManager: ObservableObject {
         return state
     }
 
+    /// Shows the system Screen Recording prompt once (and adds the app to the list in System Settings).
+    /// Call on first launch or from a user action, never in a loop.
+    public func requestScreenRecording() {
+        if !CGRequestScreenCaptureAccess() {
+            openScreenRecordingSettings()
+        }
+    }
+
     /// Open System Settings to the Screen Recording pane
     public func openScreenRecordingSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
@@ -181,16 +189,11 @@ public final class SystemPermissionChecker: PermissionChecking {
     }
 
     public func checkScreenRecordingPermissionAsync() async -> PermissionState {
-        // The most reliable check: actually try to get shareable content.
-        // CGPreflightScreenCaptureAccess() can return stale results after rebuilds.
-        do {
-            let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
-            // If we get content with displays, permission is granted
-            return content.displays.isEmpty ? .denied : .granted
-        } catch {
-            // SCShareableContent throws if not authorized
-            return .denied
-        }
+        // Status check only. Probing with SCShareableContent starts a capture request, which shows the
+        // "would like to record this computer's screen" prompt whenever access is missing. Polled every few
+        // seconds, that re-opened the prompt over and over. CGPreflightScreenCaptureAccess never prompts; its
+        // old "stale after rebuild" problem came from unsigned builds changing identity, fixed by stable signing.
+        CGPreflightScreenCaptureAccess() ? .granted : .denied
     }
 
     public func checkSpeechRecognitionPermission() -> PermissionState {

@@ -19,6 +19,8 @@ public final class PCMConverter {
         guard buffer.frameLength > 0 else { return [] }
         if converterInput != buffer.format {
             converter = AVAudioConverter(from: buffer.format, to: target)
+            // Without downmix the converter keeps only channel 0, dropping anything panned right.
+            converter?.downmix = true
             converterInput = buffer.format
         }
         guard let converter else { return [] }

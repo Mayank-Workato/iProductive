@@ -227,15 +227,24 @@ func runAppStateTests() {
         try assertEqual(s.detectedApp, .teams)
     }
 
-    test("Start recording ignored when not idle") {
+    test("Start recording ignored while recording or stopping; allowed while the previous meeting processes") {
         let s = AppState()
         s.recordingState = .recording
         s.startRecording()
         try assertEqual(s.recordingState, .recording)
 
+        s.recordingState = .stopping
+        s.startRecording()
+        try assertEqual(s.recordingState, .stopping)
+
+        // Back-to-back meetings: the next one must be able to start while the last is transcribed.
         s.recordingState = .processing
         s.startRecording()
-        try assertEqual(s.recordingState, .processing)
+        try assertEqual(s.recordingState, .recording)
+        s.updateProcessingStatus(.done)
+        try assertEqual(s.recordingState, .recording, "finishing old processing must not end the new recording")
+        s.setProcessingError("old meeting failed")
+        try assertEqual(s.recordingState, .recording, "an old processing error must not end the new recording")
     }
 
     test("Start recording clears last error") {
@@ -2557,12 +2566,28 @@ func runWhisperTranscriberTests() {
         try expect(!w.isAvailable)
     }
 
-    test("WhisperTranscriber - custom binary path checked") {
+    test("WhisperTranscriber - available only with both binary and model") {
         let tmpBin = "/tmp/whisper-test-\(UUID().uuidString)"
         FileManager.default.createFile(atPath: tmpBin, contents: nil)
-        let w = WhisperTranscriber(whisperBinaryPath: tmpBin)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("wt-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let w = WhisperTranscriber(modelName: "m.bin", modelsDirectory: dir, whisperBinaryPath: tmpBin)
+        try expect(!w.isAvailable, "binary alone is not enough; the pipeline must fall back instead of failing")
+        FileManager.default.createFile(atPath: dir.appendingPathComponent("m.bin").path, contents: Data([0]))
         try expect(w.isAvailable)
         try? FileManager.default.removeItem(atPath: tmpBin)
+        try? FileManager.default.removeItem(at: dir)
+    }
+
+    test("WhisperTranscriber - falls back to another installed model") {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("wt-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let other = dir.appendingPathComponent("other.bin")
+        let w = WhisperTranscriber(modelName: "missing.bin", modelsDirectory: dir, fallbackModelURLs: [other])
+        try expect(w.resolvedModelURL == nil)
+        FileManager.default.createFile(atPath: other.path, contents: Data([0]))
+        try assertEqual(w.resolvedModelURL, other)
+        try? FileManager.default.removeItem(at: dir)
     }
 }
 
@@ -3596,13 +3621,15 @@ func runRecordingStorageEdgeCaseTests() {
         try expect(folder1 != folder2)
     }
 
-    test("Edge: same title same time → same folder path (idempotent mkdir)") {
+    test("Edge: same title same minute → separate folders (a second recording must not overwrite the first)") {
         let storage = RecordingStorage(baseDirectory: edgeBase.appendingPathComponent("t7"))
         let date = Date()
         let folder1 = try storage.createMeetingFolder(app: "Teams", title: "Same", date: date)
         let folder2 = try storage.createMeetingFolder(app: "Teams", title: "Same", date: date)
-        // createDirectory with withIntermediateDirectories:true doesn't fail if it exists
-        try assertEqual(folder1.path, folder2.path)
+        let folder3 = try storage.createMeetingFolder(app: "Teams", title: "Same", date: date)
+        try expect(Set([folder1.path, folder2.path, folder3.path]).count == 3, "folders must differ")
+        try expect(folder2.lastPathComponent == folder1.lastPathComponent + "-2")
+        try expect(folder3.lastPathComponent == folder1.lastPathComponent + "-3")
     }
 
     test("Edge: listRecordingFolders ignores files at date level") {
@@ -4504,6 +4531,9 @@ struct TestMain {
         await runPhase1Tests()
         await runPhase1IntegrationIfRequested()
         await runPhase1SessionIntegrationIfRequested()
+        runSystemAudioPathTests()
+        await runReviewFixTests()
+        await runBatchIntegrationIfRequested()
         await runPhase2Tests()
         runPhase2AutoOpenTests()
         await runPhase2SnapshotIfRequested()

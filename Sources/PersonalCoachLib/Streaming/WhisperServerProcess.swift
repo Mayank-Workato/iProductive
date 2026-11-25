@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 /// Launches and supervises a local `whisper-server` (whisper.cpp) bound to 127.0.0.1 on a free port.
 /// Model: large-v3-turbo q5_0 (same accuracy as the full model at a third of the memory; Phase 1 spike).
@@ -49,8 +50,10 @@ public final class WhisperServerProcess {
                        "-t", String(threads), "-l", "en"]
         p.standardOutput = FileHandle.nullDevice
         p.standardError = FileHandle.nullDevice
+        Self.reapOrphans()
         try p.run()
         lock.withLock { process = p }
+        Self.recordPID(p.processIdentifier, add: true)
 
         let url = URL(string: "http://127.0.0.1:\(port)")!
         let deadline = Date().addingTimeInterval(readyTimeout)
@@ -71,8 +74,72 @@ public final class WhisperServerProcess {
 
     public func stop() {
         lock.lock(); let p = process; process = nil; lock.unlock()
-        if p?.isRunning == true { p?.terminate() }
+        if let p {
+            if p.isRunning { p.terminate() }
+            Self.recordPID(p.processIdentifier, add: false)
+        }
         baseURL = nil
+    }
+
+    // MARK: - Orphans
+
+    /// Servers we launched, so ones left behind by a crash or force-quit can be cleaned up later.
+    /// Tests point this at a temporary file so they never touch the real one.
+    public static var pidFileOverride: URL?
+    static var pidFileURL: URL {
+        if let pidFileOverride { return pidFileOverride }
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return base.appendingPathComponent("PersonalCoach/whisper-server.pids")
+    }
+    private static let pidLock = NSLock()
+
+    private static func readPIDs() -> [pid_t] {
+        ((try? String(contentsOf: pidFileURL, encoding: .utf8)) ?? "")
+            .split(whereSeparator: \.isNewline).compactMap { pid_t($0) }
+    }
+
+    private static func writePIDs(_ pids: [pid_t]) {
+        try? FileManager.default.createDirectory(at: pidFileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? pids.map(String.init).joined(separator: "\n").write(to: pidFileURL, atomically: true, encoding: .utf8)
+    }
+
+    public static func recordPID(_ pid: pid_t, add: Bool) {
+        pidLock.withLock {
+            var pids = readPIDs().filter { $0 != pid }
+            if add { pids.append(pid) }
+            writePIDs(pids)
+        }
+    }
+
+    /// Kills recorded whisper-server processes whose parent has died (re-parented to launchd).
+    /// A server still owned by a live PersonalCoach process is left alone.
+    public static func reapOrphans() {
+        pidLock.withLock {
+            var keep: [pid_t] = []
+            for pid in readPIDs() {
+                guard isWhisperServer(pid) else { continue }   // gone, or the pid was reused by something else
+                if parentPID(of: pid) == 1 {
+                    kill(pid, SIGTERM)
+                    AppLogger.shared.log(.info, .transcription, "Stopped orphaned whisper-server \(pid)")
+                } else {
+                    keep.append(pid)
+                }
+            }
+            writePIDs(keep)
+        }
+    }
+
+    private static func isWhisperServer(_ pid: pid_t) -> Bool {
+        var buffer = [CChar](repeating: 0, count: 4096)
+        guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { return false }
+        return String(cString: buffer).hasSuffix("/whisper-server")
+    }
+
+    private static func parentPID(of pid: pid_t) -> pid_t {
+        var info = proc_bsdinfo()
+        let size = Int32(MemoryLayout<proc_bsdinfo>.size)
+        guard proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, size) == size else { return -1 }
+        return pid_t(info.pbi_ppid)
     }
 
     deinit { stop() }

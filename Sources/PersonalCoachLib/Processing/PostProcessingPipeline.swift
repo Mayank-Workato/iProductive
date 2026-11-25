@@ -58,19 +58,19 @@ public final class PostProcessingPipeline {
 
         // Step 2: Transcribe
         updateState(.transcribing)
-        let transcription: TranscriptionResult
-        do {
-            if transcriber.isAvailable {
-                transcription = try await transcriber.transcribe(audioURL: audioURL)
-            } else if let fallback = fallbackTranscriber, fallback.isAvailable {
-                transcription = try await fallback.transcribe(audioURL: audioURL)
-            } else {
-                let msg = "No transcription service available"
-                updateState(.failed(msg))
-                return PostProcessingResult(success: false, error: msg)
+        // Try the primary, then the fallback, both when unavailable and when the primary fails.
+        var transcription: TranscriptionResult?
+        var lastError: Error?
+        for service in [transcriber, fallbackTranscriber].compactMap({ $0 }) where service.isAvailable {
+            do {
+                transcription = try await service.transcribe(audioURL: audioURL)
+                break
+            } catch {
+                lastError = error
             }
-        } catch {
-            let msg = "Transcription failed: \(error.localizedDescription)"
+        }
+        guard let transcription else {
+            let msg = lastError.map { "Transcription failed: \($0.localizedDescription)" } ?? "No transcription service available"
             updateState(.failed(msg))
             return PostProcessingResult(success: false, error: msg)
         }

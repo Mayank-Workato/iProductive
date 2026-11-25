@@ -151,10 +151,12 @@ public enum SchemaMigrator {
         }
         for migration in Schema.migrations where migration.version > current {
             do {
+                // The version bump is part of the transaction (user_version is transactional), so a crash
+                // between the two can't leave tables created but the version unchanged.
                 try db.transaction {
                     try db.executeScript(migration.sql)
+                    try db.setUserVersion(migration.version)
                 }
-                try db.setUserVersion(migration.version)
             } catch {
                 throw SQLiteError.migration("Migration \(migration.version) (\(migration.name)) failed: \(error)")
             }

@@ -18,8 +18,16 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     private var currentRecord: MeetingRecord?
     private var liveSession: LiveTranscriptionSession?
+    private var liveStartTask: Task<Void, Never>?
     /// Events whose transcript came from the live session; batch post-processing must not store a second copy.
+    /// Written from transcription threads, read on main, so it is locked.
     private var eventsWithLiveTranscript = Set<UUID>()
+    private let liveEventsLock = NSLock()
+    /// True from the moment a start is requested until capture is running or the start failed (main thread only).
+    private var isStartingRecording = false
+    /// A stop that arrived while a start was still in progress; honoured once the start finishes.
+    private var stopRequestedDuringStart = false
+    private var cancellables = Set<AnyCancellable>()
 
     /// App-wide event bus. Later phases (live transcript, extraction, coaching) subscribe here.
     public let eventBus: EventBus
@@ -82,79 +90,111 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         guard !hasStarted else { return }
         hasStarted = true
 
-        // Immediately set best-guess state from sync checks so the UI
-        // doesn't flash "permissions required" while the async check runs.
+        // A crash or force-quit can leave a whisper-server behind; clean it up before anything else.
+        DispatchQueue.global(qos: .utility).async { WhisperServerProcess.reapOrphans() }
+
         permissionsManager.refreshAll()
         updateMenuBar()
 
-        Task {
-            // Refine with the accurate async screen recording check
-            await permissionsManager.refreshAllAsync()
-            await MainActor.run { updateMenuBar() }
+        // Keep the menu bar icon in step with permission changes (granting in System Settings, polling).
+        permissionsManager.objectWillChange
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in DispatchQueue.main.async { self?.updateMenuBar() } }
+            .store(in: &cancellables)
 
-            // Only prompt for permissions on first launch (before onboarding is complete)
+        // Turning auto-detection on or off in Settings takes effect immediately.
+        appSettings.$autoDetectMeetings
+            .dropFirst()
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] enabled in
+                guard let self else { return }
+                if enabled { self.meetingDetector.startDetecting() } else { self.meetingDetector.stopDetecting() }
+            }
+            .store(in: &cancellables)
+
+        Task { @MainActor in
+            await permissionsManager.refreshAllAsync()
+            updateMenuBar()
+
+            // Ask for permissions once, on first launch. Later launches only check, so nothing re-prompts.
             if !appState.hasCompletedOnboarding {
-                // Request microphone if not yet determined (skip if already granted, denied, or restricted)
                 if permissionsManager.microphoneState == .unknown {
                     await permissionsManager.requestMicrophone()
                 }
                 if permissionsManager.speechRecognitionState == .unknown {
                     await permissionsManager.requestSpeechRecognition()
                 }
-                // Screen Recording can't be requested programmatically — open Settings only if not yet granted
-                if permissionsManager.screenRecordingState == .unknown || permissionsManager.screenRecordingState == .denied {
-                    permissionsManager.openScreenRecordingSettings()
+                if permissionsManager.screenRecordingState != .granted {
+                    permissionsManager.requestScreenRecording()
                 }
-
+                appState.completeOnboarding()
                 await permissionsManager.refreshAllAsync()
-                await MainActor.run { updateMenuBar() }
+                updateMenuBar()
             }
 
-            // Periodically re-check permissions so UI updates when user grants in System Settings
+            // Re-check periodically so the UI updates when the user grants access in System Settings.
             if !permissionsManager.allRequiredPermissionsGranted {
                 permissionsManager.startPeriodicRefresh(interval: 3.0)
             }
 
+            // Detection timers need the main run loop, so this must run on the main thread.
             if appSettings.autoDetectMeetings {
                 meetingDetector.startDetecting()
             }
         }
     }
 
-    /// Call on app quit to clean up
-    public func stop() {
-        if appState.isRecording {
-            Task { await stopRecording() }
-        }
+    /// Call on app quit. Stops a recording in progress and waits until the file and transcript are finalized.
+    @MainActor
+    public func shutdown() async {
         meetingDetector.stopDetecting()
+        permissionsManager.stopPeriodicRefresh()
+        if isStartingRecording { stopRequestedDuringStart = true }
+        while isStartingRecording { try? await Task.sleep(nanoseconds: 100_000_000) }
+        if recordingCoordinator != nil { await stopRecording(runProcessing: false) }
+    }
+
+    /// Fire-and-forget variant kept for callers that cannot await.
+    public func stop() {
+        Task { @MainActor in await shutdown() }
     }
 
     // MARK: - Manual Recording Toggle
 
-    /// Toggle recording on/off (from menu bar button)
+    /// Toggle recording on/off (menu bar button, live window button)
     public func toggleRecording() {
-        if appState.isRecording {
-            Task { await stopRecording() }
-        } else {
-            Task { await startRecording(title: "Manual Recording") }
+        Task { @MainActor in
+            if isStartingRecording {
+                stopRequestedDuringStart = true
+            } else if appState.isRecording {
+                await stopRecording()
+            } else {
+                await startRecording(title: "Manual Recording")
+            }
         }
     }
+
+    /// True while a recording is being started or is running.
+    @MainActor public var isRecordingOrStarting: Bool { isStartingRecording || appState.isRecording }
 
     // MARK: - MeetingDetectorDelegate
 
     public func meetingDidStart(app: MeetingApp, title: String) {
         eventBus.publish(.meetingDetected(app: app.rawValue, title: title))
-        guard appSettings.autoDetectMeetings else { return }
-        guard !appState.isRecording else { return }
         Task { @MainActor in
+            guard appSettings.autoDetectMeetings, !isRecordingOrStarting else { return }
             await startRecording(title: title)
         }
     }
 
     public func meetingDidEnd(app: MeetingApp, duration: TimeInterval) {
         eventBus.publish(.meetingEnded(app: app.rawValue, duration: duration))
-        guard appState.isRecording else { return }
         Task { @MainActor in
+            // Only auto-stop what auto-detection started; a manual recording is the user's to stop.
+            guard appSettings.autoDetectMeetings else { return }
+            if isStartingRecording { stopRequestedDuringStart = true; return }
+            guard appState.isRecording else { return }
             await stopRecording()
         }
     }
@@ -163,15 +203,19 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     @MainActor
     private func startRecording(title: String) async {
+        guard !isStartingRecording, recordingCoordinator == nil else { return }
         guard permissionsManager.allRequiredPermissionsGranted else {
             appState.setError("Permissions not granted")
             updateMenuBar()
             return
         }
+        isStartingRecording = true
+        appState.isStartingRecording = true
+        stopRequestedDuringStart = false
+        defer { isStartingRecording = false; appState.isStartingRecording = false }
 
         let config = appSettings.buildRecordingConfiguration()
         let coordinator = RecordingCoordinator(configuration: config)
-        self.recordingCoordinator = coordinator
 
         // Create storage folder
         let folder: URL
@@ -189,16 +233,13 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
         let outputURL = recordingStorage.recordingURL(in: folder)
 
-        // Create the meeting record
         let record = MeetingRecord(
             meetingApp: MeetingApp.teams.rawValue,
             meetingTitle: title,
             startDate: Date(),
             folderPath: folder.path
         )
-        self.currentRecord = record
 
-        // Save record to database
         do {
             try recordingDatabase.save(record)
         } catch {
@@ -206,48 +247,85 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             updateMenuBar()
             return
         }
-
+        self.recordingCoordinator = coordinator
+        self.currentRecord = record
         mirrorToStore(record)
 
-        // Wire up callbacks
+        // RecordingCoordinator calls these from background threads; UI state and timers belong on main.
         coordinator.onRecordingStarted = { [weak self] in
-            self?.appState.startRecording(app: .teams)
-            self?.eventBus.publish(.recordingStarted(eventID: record.id))
-            if self?.appSettings.shouldAutoOpenLiveWindow == true {
-                DispatchQueue.main.async { self?.liveWindowRequests.send() }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.appState.startRecording(app: .teams)
+                self.eventBus.publish(.recordingStarted(eventID: record.id))
+                if self.appSettings.shouldAutoOpenLiveWindow { self.liveWindowRequests.send() }
+                self.updateMenuBar()
             }
-            self?.updateMenuBar()
         }
-
         coordinator.onError = { [weak self] error in
-            self?.appState.setError(error.localizedDescription)
-            self?.updateMenuBar()
+            DispatchQueue.main.async {
+                self?.appState.setError(error.localizedDescription)
+                self?.updateMenuBar()
+            }
         }
 
-        await startLiveTranscription(for: record, coordinator: coordinator)
+        // Live transcription starts alongside capture rather than before it: the engines buffer early audio,
+        // and Whisper loads in the background, so the first seconds of the meeting are not lost.
+        await prepareLiveTranscription(for: record, coordinator: coordinator)
 
-        // Start recording
         await coordinator.startRecording(outputURL: outputURL)
+
+        guard coordinator.isRecording else {
+            // Capture failed to start: release everything this attempt created.
+            logger.error(.capture, "Recording did not start; cleaning up")
+            coordinator.onLiveAudio = nil
+            await stopLiveSession()
+            recordingCoordinator = nil
+            currentRecord = nil
+            try? recordingDatabase.delete(id: record.id)
+            try? store?.deleteEvent(id: record.id)
+            try? recordingStorage.deleteRecording(at: folder)
+            updateMenuBar()
+            return
+        }
+
+        if stopRequestedDuringStart {
+            stopRequestedDuringStart = false
+            isStartingRecording = false
+            // Let the main-queue started callback run first so the state machine is in .recording.
+            await Task.yield()
+            DispatchQueue.main.async { [weak self] in Task { @MainActor in await self?.stopRecording() } }
+        }
     }
 
     /// Optional live transcript. Any failure leaves recording and batch transcription unaffected.
     @MainActor
-    private func startLiveTranscription(for record: MeetingRecord, coordinator: RecordingCoordinator) async {
+    private func prepareLiveTranscription(for record: MeetingRecord, coordinator: RecordingCoordinator) async {
         guard appSettings.liveTranscription, #available(macOS 26.0, *) else { return }
         let eventID = record.id
         let session = await LiveTranscriptionSession.makeDefault(eventID: eventID) { [weak self] segment in
             self?.publishLive(segment)
         }
         guard let session else { return }
-        do {
-            try await session.start()
-        } catch {
-            logger.error(.transcription, "Live transcription could not start: \(error)")
-            await session.stop()
-            return
-        }
         liveSession = session
         coordinator.onLiveAudio = { [weak session] buffer, track in session?.append(buffer, track: track) }
+        liveStartTask = Task { [weak self] in
+            do {
+                try await session.start()
+            } catch {
+                self?.logger.error(.transcription, "Live transcription could not start: \(error)")
+                await MainActor.run { coordinator.onLiveAudio = nil }
+            }
+        }
+    }
+
+    @MainActor
+    private func stopLiveSession() async {
+        await liveStartTask?.value
+        liveStartTask = nil
+        if let session = liveSession {
+            await session.stop()
+            liveSession = nil
+        }
     }
 
     /// Live segments go to the bus (UI, extractors) and the store (partials are revised in place by id).
@@ -256,26 +334,24 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
         guard let store else { return }
         do {
             try store.upsert(segments: [segment])
-            if segment.isFinal { eventsWithLiveTranscript.insert(segment.eventID) }
+            if segment.isFinal { liveEventsLock.withLock { _ = eventsWithLiveTranscript.insert(segment.eventID) } }
         } catch {
             logger.error(.store, "Could not store live segment: \(error)")
         }
     }
 
     @MainActor
-    private func stopRecording() async {
+    private func stopRecording(runProcessing: Bool = true) async {
         guard let coordinator = recordingCoordinator else { return }
+        self.recordingCoordinator = nil
 
         appState.stopRecording()
         updateMenuBar()
 
-        coordinator.onLiveAudio = nil
+        // Stop capture first, then detach the tap, so the last audio still reaches the transcriber.
         let outputURL = await coordinator.stopRecording()
-        self.recordingCoordinator = nil
-        if let session = liveSession {
-            await session.stop()
-            liveSession = nil
-        }
+        coordinator.onLiveAudio = nil
+        await stopLiveSession()
 
         // Update the meeting record
         if var record = currentRecord {
@@ -289,7 +365,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             eventBus.publish(.recordingStopped(eventID: record.id, duration: record.duration ?? 0))
 
             // Start post-processing if enabled and recording file is valid
-            if appSettings.autoTranscribe, let url = outputURL {
+            if runProcessing, appSettings.autoTranscribe, let url = outputURL {
                 let fileSize = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? UInt64) ?? 0
                 if fileSize > 1000 {
                     // Check file is a valid MP4 (has moov atom)
@@ -298,10 +374,10 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
                     if tracks != nil && !(tracks?.isEmpty ?? true) {
                         await runPostProcessing(record: record)
                     } else {
-                        appState.setError("Recording has no audio track — was the recording too short?")
+                        appState.setProcessingError("Recording has no audio track — was the recording too short?")
                     }
                 } else {
-                    appState.setError("Recording file is too small or empty — try recording for longer")
+                    appState.setProcessingError("Recording file is too small or empty — try recording for longer")
                 }
             } else {
                 appState.updateProcessingStatus(.done)
@@ -365,7 +441,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
                 case .completed:
                     self?.appState.updateProcessingStatus(.done)
                 case .failed(let msg):
-                    self?.appState.setError(msg)
+                    self?.appState.setProcessingError(msg)
                 default:
                     break
                 }
@@ -392,7 +468,8 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
             storeSegments(segments, for: updatedRecord)
         }
         eventBus.publish(.processingStateChanged(eventID: record.id, state: updatedRecord.processingState))
-        self.currentRecord = nil
+        // A new meeting may have started while this one was processing; leave its record alone.
+        if currentRecord?.id == record.id { self.currentRecord = nil }
         updateMenuBar()
     }
 
@@ -421,7 +498,7 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
 
     private func storeSegments(_ segments: [TranscriptSegment], for record: MeetingRecord) {
         guard let store else { return }
-        guard !eventsWithLiveTranscript.contains(record.id) else {
+        guard !liveEventsLock.withLock({ eventsWithLiveTranscript.contains(record.id) }) else {
             logger.info(.store, "Keeping live transcript for \(record.id); skipping batch copy")
             return
         }

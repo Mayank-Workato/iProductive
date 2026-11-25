@@ -127,8 +127,27 @@ func runPhase2Tests() async {
 }
 
 /// Renders the live window with sample text to a PNG. Off by default: `PC_SNAPSHOT=/path/out.png`.
+@MainActor private func render<V: View>(_ view: V, size: NSSize, to path: String, dark: Bool = true) async {
+    let host = NSHostingView(rootView: view)
+    let appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+    host.appearance = appearance
+    let win = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
+    win.appearance = appearance
+    win.contentView = host
+    host.frame = NSRect(origin: .zero, size: size)
+    host.layoutSubtreeIfNeeded()
+    try? await Task.sleep(nanoseconds: 300_000_000)
+    host.layoutSubtreeIfNeeded()
+    guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { print("snapshot failed"); return }
+    host.cacheDisplay(in: host.bounds, to: rep)
+    if let png = rep.representation(using: .png, properties: [:]) {
+        try? png.write(to: URL(fileURLWithPath: path)); print("snapshot written: \(path)")
+    }
+}
+
+/// Renders the main window (with sample text) and Settings to PNGs. Off by default: `PC_SNAPSHOT=/dir`.
 @MainActor func runPhase2SnapshotIfRequested() async {
-    guard let out = ProcessInfo.processInfo.environment["PC_SNAPSHOT"] else { return }
+    guard let dir = ProcessInfo.processInfo.environment["PC_SNAPSHOT"] else { return }
     let bus = EventBus(); let model = LiveTranscriptModel(eventBus: bus); let e = UUID()
     let appState = AppState(); appState.recordingState = .recording; appState.recordingDuration = 754
     let lines: [(String, String, Bool)] = [
@@ -140,22 +159,30 @@ func runPhase2Tests() async {
     bus.publish(.recordingStarted(eventID: e))
     for (i, l) in lines.enumerated() { bus.publish(.transcriptSegment(seg(e, l.1, start: Double(i) * 4, speaker: l.0, final: l.2))) }
     try? await Task.sleep(nanoseconds: 300_000_000)
-    let view = LiveTranscriptView(model: model, appState: appState)
-    let host = NSHostingView(rootView: view)
-    host.appearance = NSAppearance(named: .darkAqua)
-    let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 520), styleMask: [.titled],
-                       backing: .buffered, defer: false)
-    win.appearance = NSAppearance(named: .darkAqua)
-    win.contentView = host
-    host.frame = NSRect(x: 0, y: 0, width: 900, height: 520)
-    host.layoutSubtreeIfNeeded()
-    try? await Task.sleep(nanoseconds: 300_000_000)
-    host.layoutSubtreeIfNeeded()
-    guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { print("snapshot failed"); return }
-    host.cacheDisplay(in: host.bounds, to: rep)
-    if let png = rep.representation(using: .png, properties: [:]) {
-        try? png.write(to: URL(fileURLWithPath: out)); print("snapshot written: \(out)")
-    }
+    let settings = AppSettings(defaults: UserDefaults(suiteName: "pc-snap-\(UUID().uuidString)")!, keychainService: MockKeychainService())
+    settings.liveTranscription = true
+    await render(LiveTranscriptView(model: model, appState: appState, permissions: grantedPermissions(), settings: settings),
+                 size: NSSize(width: 900, height: 520), to: dir + "/main-window-recording.png")
+
+    // Idle, live transcription off, Screen Recording missing: what a new user sees.
+    let idle = AppState()
+    let offSettings = AppSettings(defaults: UserDefaults(suiteName: "pc-snap-\(UUID().uuidString)")!, keychainService: MockKeychainService())
+    let missing = MockPermissionChecker(); missing.microphoneState = .granted; missing.screenRecordingState = .denied
+    let pm = PermissionsManager(checker: missing); pm.refreshAll()
+    await render(LiveTranscriptView(model: LiveTranscriptModel(eventBus: EventBus()), appState: idle, permissions: pm, settings: offSettings),
+                 size: NSSize(width: 900, height: 360), to: dir + "/main-window-first-run.png")
+    await render(SettingsView(settings: offSettings), size: NSSize(width: 560, height: 420), to: dir + "/settings.png", dark: false)
+}
+
+/// A PermissionsManager with everything granted (for UI snapshots).
+func grantedPermissions() -> PermissionsManager {
+    let checker = MockPermissionChecker()
+    checker.microphoneState = .granted
+    checker.screenRecordingState = .granted
+    checker.speechRecognitionState = .granted
+    let manager = PermissionsManager(checker: checker)
+    manager.refreshAll()
+    return manager
 }
 
 func runPhase2AutoOpenTests() {

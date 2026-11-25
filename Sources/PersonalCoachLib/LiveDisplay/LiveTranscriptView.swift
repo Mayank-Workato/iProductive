@@ -4,11 +4,21 @@ import SwiftUI
 public struct LiveTranscriptView: View {
     @ObservedObject var model: LiveTranscriptModel
     @ObservedObject var appState: AppState
+    @ObservedObject var permissions: PermissionsManager
+    @ObservedObject var settings: AppSettings
+    var onToggleRecording: () -> Void
+    var onOpenSettings: () -> Void
     @AppStorage("live.fontSize") private var fontSize: Double = 28
 
-    public init(model: LiveTranscriptModel, appState: AppState) {
+    public init(model: LiveTranscriptModel, appState: AppState, permissions: PermissionsManager,
+                settings: AppSettings, onToggleRecording: @escaping () -> Void = {},
+                onOpenSettings: @escaping () -> Void = {}) {
         self.model = model
         self.appState = appState
+        self.permissions = permissions
+        self.settings = settings
+        self.onToggleRecording = onToggleRecording
+        self.onOpenSettings = onOpenSettings
     }
 
     public static func color(for speaker: String) -> Color {
@@ -22,6 +32,8 @@ public struct LiveTranscriptView: View {
     public var body: some View {
         VStack(spacing: 0) {
             header
+            if !permissions.allRequiredPermissionsGranted { permissionBanner }
+            if !settings.liveTranscription { liveOffBanner }
             Divider()
             transcript
         }
@@ -30,14 +42,30 @@ public struct LiveTranscriptView: View {
         .preferredColorScheme(.dark)
     }
 
+    private var recordTitle: String {
+        if appState.isStartingRecording { return "Starting…" }
+        switch appState.recordingState {
+        case .recording: return "Stop"
+        case .stopping: return "Stopping…"
+        default: return "Record"
+        }
+    }
+
     private var header: some View {
         HStack(spacing: 14) {
+            Button(action: onToggleRecording) {
+                Label(recordTitle, systemImage: appState.recordingState == .recording ? "stop.circle.fill" : "record.circle")
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(appState.recordingState == .recording ? .red : .accentColor)
+            .disabled(!permissions.allRequiredPermissionsGranted || appState.recordingState == .stopping)
+            .keyboardShortcut("r", modifiers: [.command, .shift])
+            .help("Start or stop recording (⇧⌘R while this window is focused)")
             HStack(spacing: 8) {
                 Circle()
-                    .fill(model.state.isRecording ? Color.red : Color.gray)
+                    .fill(appState.recordingState == .recording ? Color.red : Color.gray)
                     .frame(width: 12, height: 12)
-                Text(model.state.isRecording ? "Recording \(appState.formattedDuration)" : "Not recording")
-                    .font(.headline).monospacedDigit()
+                Text(statusText).font(.headline).monospacedDigit()
             }
             Spacer()
             Button { fontSize = max(14, fontSize - 4) } label: { Text("A−") }
@@ -52,8 +80,51 @@ public struct LiveTranscriptView: View {
             }
             .keyboardShortcut(.space, modifiers: [])
             .help("Freeze the screen so you can read; recording continues")
+            Button(action: onOpenSettings) { Image(systemName: "gearshape") }
+                .help("Settings")
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    private var statusText: String {
+        switch appState.recordingState {
+        case .recording: return "Recording \(appState.formattedDuration)"
+        case .processing: return appState.statusText
+        case .stopping: return "Stopping…"
+        case .idle: return appState.lastError.map { "Error: \($0)" } ?? "Not recording"
+        }
+    }
+
+    private var permissionBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundColor(.orange)
+            Text(missingPermissionsText).font(.callout)
+            Spacer()
+            Button("Grant access…") {
+                if permissions.screenRecordingState != .granted { permissions.requestScreenRecording() }
+                else { permissions.openMicrophoneSettings() }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(Color.orange.opacity(0.15))
+    }
+
+    private var missingPermissionsText: String {
+        var missing: [String] = []
+        if permissions.screenRecordingState != .granted { missing.append("Screen & System Audio Recording") }
+        if permissions.microphoneState != .granted { missing.append("Microphone") }
+        return "Recording needs " + missing.joined(separator: " and ") + " access."
+    }
+
+    private var liveOffBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "text.bubble").foregroundColor(.secondary)
+            Text("Live transcription is off. Recordings are transcribed after they end.").font(.callout)
+            Spacer()
+            Button("Turn on") { settings.liveTranscription = true }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(Color.gray.opacity(0.15))
     }
 
     private var transcript: some View {
@@ -107,7 +178,7 @@ public struct LiveTranscriptView: View {
     private var placeholder: some View {
         Text(model.state.isRecording
              ? "Listening…"
-             : "Start a recording to see the live transcript here.\nTurn on “Live transcription” in Settings → Transcription.")
+             : "Press Record to start. The transcript appears here as people speak.")
             .font(.system(size: max(16, fontSize * 0.6)))
             .foregroundColor(.gray)
     }

@@ -27,6 +27,9 @@ public final class ScreenRecorder: NSObject, ScreenRecording {
 
     private var stream: SCStream?
     private var streamOutput: StreamOutputHandler?
+    /// Serial queues: a concurrent queue lets consecutive audio buffers run in parallel and arrive out of order.
+    private let videoQueue = DispatchQueue(label: "personalcoach.capture.video", qos: .userInteractive)
+    private let audioQueue = DispatchQueue(label: "personalcoach.capture.audio", qos: .userInteractive)
 
     /// Called with each video sample buffer
     public var onVideoSampleBuffer: ((CMSampleBuffer) -> Void)?
@@ -57,6 +60,8 @@ public final class ScreenRecorder: NSObject, ScreenRecording {
 
         if configuration.captureSystemAudio {
             streamConfig.capturesAudio = true
+            // Don't capture the app's own sounds (alerts, previews) as "Them".
+            streamConfig.excludesCurrentProcessAudio = true
             streamConfig.sampleRate = configuration.audioSampleRate
             streamConfig.channelCount = configuration.audioChannels
         }
@@ -67,9 +72,9 @@ public final class ScreenRecorder: NSObject, ScreenRecording {
         )
 
         stream = SCStream(filter: filter, configuration: streamConfig, delegate: nil)
-        try stream?.addStreamOutput(streamOutput!, type: .screen, sampleHandlerQueue: .global(qos: .userInteractive))
+        try stream?.addStreamOutput(streamOutput!, type: .screen, sampleHandlerQueue: videoQueue)
         if configuration.captureSystemAudio {
-            try stream?.addStreamOutput(streamOutput!, type: .audio, sampleHandlerQueue: .global(qos: .userInteractive))
+            try stream?.addStreamOutput(streamOutput!, type: .audio, sampleHandlerQueue: audioQueue)
         }
 
         try await stream?.startCapture()

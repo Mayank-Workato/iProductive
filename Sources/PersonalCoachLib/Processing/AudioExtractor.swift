@@ -21,15 +21,16 @@ public final class AudioExtractor: AudioExtracting {
         let asset = AVURLAsset(url: videoURL)
         let audioTracks = try await asset.loadTracks(withMediaType: .audio)
 
-        guard let audioTrack = audioTracks.first else {
+        guard !audioTracks.isEmpty else {
             throw AudioExtractionError.noAudioTrack
         }
 
-        // Set up reader
+        // Recordings have one track per source (system audio, then microphone). Mix all of them, otherwise the
+        // transcript only contains one side of the conversation.
         let reader = try AVAssetReader(asset: asset)
-        let readerOutput = AVAssetReaderTrackOutput(
-            track: audioTrack,
-            outputSettings: [
+        let readerOutput = AVAssetReaderAudioMixOutput(
+            audioTracks: audioTracks,
+            audioSettings: [
                 AVFormatIDKey: kAudioFormatLinearPCM,
                 AVSampleRateKey: 16000,
                 AVNumberOfChannelsKey: 1,
@@ -65,7 +66,7 @@ public final class AudioExtractor: AudioExtracting {
         }
         writer.startSession(atSourceTime: .zero)
 
-        // Copy samples
+        // Copy samples. A nil buffer means end of input *or* a read error; reader.status tells them apart.
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             writerInput.requestMediaDataWhenReady(on: DispatchQueue(label: "audio.extract")) {
                 while writerInput.isReadyForMoreMediaData {
@@ -78,6 +79,11 @@ public final class AudioExtractor: AudioExtracting {
                     }
                 }
             }
+        }
+
+        if reader.status == .failed {
+            writer.cancelWriting()
+            throw AudioExtractionError.readFailed(reader.error?.localizedDescription ?? "Reading the recording failed")
         }
 
         await writer.finishWriting()
