@@ -63,6 +63,10 @@ struct MenuBarLabel: View {
     var body: some View {
         Image(systemName: menuBarManager.iconState.symbolName)
             .accessibilityLabel(menuBarManager.iconState.accessibilityLabel)
+            .onReceive(NotificationCenter.default.publisher(for: AppDelegate.showSettingsNotification)) { _ in
+                openWindow(id: "settings")
+                NSApp.activate(ignoringOtherApps: true)
+            }
             .onReceive(coordinator.liveWindowRequests) {
                 // No app activation: the window appears without taking focus from the call.
                 openWindow(id: "live-transcript")
@@ -71,6 +75,15 @@ struct MenuBarLabel: View {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// Posted when the app is opened again while running (Finder, Spotlight, `open`). The app has no Dock icon
+    /// or window, so without this, opening it a second time shows nothing.
+    static let showSettingsNotification = Notification.Name("PersonalCoach.showSettings")
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        NotificationCenter.default.post(name: Self.showSettingsNotification, object: nil)
+        return false
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
     }
