@@ -178,6 +178,9 @@ public final class AppCoordinator: ObservableObject, MeetingDetectorDelegate {
     /// True while a recording is being started or is running.
     @MainActor public var isRecordingOrStarting: Bool { isStartingRecording || appState.isRecording }
 
+    /// Whether quitting now would cut off a recording (main thread only). Quit must call `shutdown()` first.
+    public var needsShutdownBeforeQuit: Bool { isStartingRecording || recordingCoordinator != nil }
+
     // MARK: - MeetingDetectorDelegate
 
     public func meetingDidStart(app: MeetingApp, title: String) {

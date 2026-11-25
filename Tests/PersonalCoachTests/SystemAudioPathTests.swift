@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 import CoreMedia
+import ScreenCaptureKit
 import PersonalCoachLib
 
 /// Builds a CMSampleBuffer shaped like ScreenCaptureKit system audio: 48 kHz, 2 channels, Float32, non-interleaved.
@@ -68,5 +69,45 @@ func runSystemAudioPathTests() {
             out += c.convert(pcm)
         }
         try expect(rms(Array(out.dropFirst(2_000))) > 0.1, "right-only audio came out with rms \(rms(out))")
+    }
+}
+
+private func videoSample(status: SCFrameStatus?, withImage: Bool) -> CMSampleBuffer? {
+    var sb: CMSampleBuffer?
+    var timing = CMSampleTimingInfo(duration: CMTime(value: 1, timescale: 30), presentationTimeStamp: .zero, decodeTimeStamp: .invalid)
+    if withImage {
+        var pb: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 64, 64, kCVPixelFormatType_32BGRA, nil, &pb)
+        var fd: CMVideoFormatDescription?
+        CMVideoFormatDescriptionCreateForImageBuffer(allocator: nil, imageBuffer: pb!, formatDescriptionOut: &fd)
+        CMSampleBufferCreateReadyWithImageBuffer(allocator: nil, imageBuffer: pb!, formatDescription: fd!,
+                                                 sampleTiming: &timing, sampleBufferOut: &sb)
+    } else {
+        CMSampleBufferCreate(allocator: nil, dataBuffer: nil, dataReady: true, makeDataReadyCallback: nil, refcon: nil,
+                             formatDescription: nil, sampleCount: 0, sampleTimingEntryCount: 1, sampleTimingArray: &timing,
+                             sampleSizeEntryCount: 0, sampleSizeArray: nil, sampleBufferOut: &sb)
+    }
+    guard let sb else { return nil }
+    if let status, let arr = CMSampleBufferGetSampleAttachmentsArray(sb, createIfNecessary: true),
+       CFArrayGetCount(arr) > 0 {
+        let dict = unsafeBitCast(CFArrayGetValueAtIndex(arr, 0), to: CFMutableDictionary.self)
+        CFDictionarySetValue(dict, Unmanaged.passUnretained(SCStreamFrameInfo.status.rawValue as CFString).toOpaque(),
+                             Unmanaged.passUnretained(NSNumber(value: status.rawValue)).toOpaque())
+    }
+    return sb
+}
+
+/// ScreenCaptureKit's idle frames (no image) were passed to AVAssetWriter, which then failed for good:
+/// every recording ended without its index ("moov atom not found") and could not be played or transcribed.
+func runVideoFrameFilterTests() {
+    test("ScreenRecorder: only complete frames with an image reach the writer") {
+        guard let complete = videoSample(status: .complete, withImage: true),
+              let idle = videoSample(status: .idle, withImage: false),
+              let idleWithImage = videoSample(status: .idle, withImage: true),
+              let unmarked = videoSample(status: nil, withImage: true) else { throw TestError("could not build samples") }
+        try expect(ScreenRecorder.isCompleteFrame(complete), "a complete frame must pass")
+        try expect(!ScreenRecorder.isCompleteFrame(idle), "an idle frame without an image must be dropped")
+        try expect(!ScreenRecorder.isCompleteFrame(idleWithImage), "an idle frame must be dropped")
+        try expect(!ScreenRecorder.isCompleteFrame(unmarked), "a frame without status must be dropped")
     }
 }

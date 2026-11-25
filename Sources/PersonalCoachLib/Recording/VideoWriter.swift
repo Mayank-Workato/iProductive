@@ -22,6 +22,9 @@ public final class VideoWriter: VideoWriting {
     private var systemAudioInput: AVAssetWriterInput?
     private var micAudioInput: AVAssetWriterInput?
     private var hasStartedSession = false
+    /// Reported once per input: after the first failure AVAssetWriter rejects everything, so the log stays short.
+    private var reportedFailure = Set<String>()
+    public private(set) var lastError: String?
 
     /// Serial queue to synchronize all AVAssetWriter operations.
     /// Sample appends come from ScreenCaptureKit's background queues,
@@ -97,7 +100,7 @@ public final class VideoWriter: VideoWriting {
         writerQueue.sync {
             guard isWriting, let input = videoInput, input.isReadyForMoreMediaData else { return }
             startSessionIfNeeded(with: sampleBuffer)
-            input.append(sampleBuffer)
+            if !input.append(sampleBuffer) { reportFailure("video", sampleBuffer) }
         }
     }
 
@@ -105,7 +108,7 @@ public final class VideoWriter: VideoWriting {
         writerQueue.sync {
             guard isWriting, let input = systemAudioInput, input.isReadyForMoreMediaData else { return }
             startSessionIfNeeded(with: sampleBuffer)
-            input.append(sampleBuffer)
+            if !input.append(sampleBuffer) { reportFailure("system audio", sampleBuffer) }
         }
     }
 
@@ -113,8 +116,23 @@ public final class VideoWriter: VideoWriting {
         writerQueue.sync {
             guard isWriting, let input = micAudioInput, input.isReadyForMoreMediaData else { return }
             startSessionIfNeeded(with: sampleBuffer)
-            input.append(sampleBuffer)
+            if !input.append(sampleBuffer) { reportFailure("microphone", sampleBuffer) }
         }
+    }
+
+    /// Call on `writerQueue`.
+    private func reportFailure(_ input: String, _ sample: CMSampleBuffer) {
+        guard !reportedFailure.contains(input) else { return }
+        reportedFailure.insert(input)
+        let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+        let image = CMSampleBufferGetImageBuffer(sample).map { "\(CVPixelBufferGetWidth($0))x\(CVPixelBufferGetHeight($0))" } ?? "no image"
+        let fmt = CMSampleBufferGetFormatDescription(sample).flatMap { CMAudioFormatDescriptionGetStreamBasicDescription($0)?.pointee }
+            .map { "\(Int($0.mSampleRate)) Hz, \($0.mChannelsPerFrame) ch, flags \($0.mFormatFlags)" } ?? ""
+        AppLogger.shared.log(.error, .capture, "VideoWriter: failed \(input) sample pts \(pts) session start \(sessionStart) \(image) \(fmt)")
+        let status = assetWriter?.status.rawValue ?? -1
+        let error = assetWriter?.error.map { "\($0.localizedDescription) [\(($0 as NSError).domain) \(($0 as NSError).code)] \(($0 as NSError).userInfo)" } ?? "none"
+        lastError = error
+        AppLogger.shared.log(.error, .capture, "VideoWriter: \(input) append failed (writer status \(status)): \(error)")
     }
 
     public func finishWriting() async {
@@ -138,8 +156,11 @@ public final class VideoWriter: VideoWriting {
         if hadSession {
             await writer.finishWriting()
             if writer.status == .failed {
-                let errorDesc = writer.error?.localizedDescription ?? "Unknown error"
-                print("[VideoWriter] finishWriting failed: \(errorDesc)")
+                let error = writer.error.map { "\($0.localizedDescription) [\(($0 as NSError).domain) \(($0 as NSError).code)]" } ?? "unknown"
+                lastError = error
+                AppLogger.shared.log(.error, .capture, "VideoWriter: finishWriting failed: \(error)")
+            } else {
+                AppLogger.shared.log(.info, .capture, "VideoWriter: finished, status \(writer.status.rawValue)")
             }
         } else {
             writer.cancelWriting()
@@ -151,10 +172,13 @@ public final class VideoWriter: VideoWriting {
         hasStartedSession
     }
 
+    private var sessionStart: Double = .nan
+
     private func startSessionIfNeeded(with sampleBuffer: CMSampleBuffer) {
         guard !hasStartedSession else { return }
         let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
         assetWriter?.startSession(atSourceTime: time)
+        sessionStart = time.seconds
         hasStartedSession = true
     }
 }

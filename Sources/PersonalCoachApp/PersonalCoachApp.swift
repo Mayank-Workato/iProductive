@@ -3,7 +3,11 @@ import PersonalCoachLib
 
 /// One coordinator for the app's lifetime, reachable from the app delegate (quit handling, test hooks).
 enum AppEnvironment {
-    static let coordinator = AppCoordinator()
+    static let coordinator: AppCoordinator = {
+        AppLogger.shared.addSink(FileLogSink())
+        AppLogger.shared.log(.info, .app, "PersonalCoach launched")
+        return AppCoordinator()
+    }()
 }
 
 @main
@@ -100,15 +104,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    private var readyToQuit = false
+
     /// Quitting during a recording would leave an unplayable video and a whisper-server running.
-    /// Defer the quit until the recording is finalized.
+    /// Cancel this quit, finalize the recording, then quit again. (`.terminateLater` is not used: it waits in a
+    /// nested event loop that cannot run the main queue when quit was requested from a main-queue block, so the
+    /// shutdown task never ran and the app hung.)
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let coordinator = AppEnvironment.coordinator
+        if readyToQuit || !coordinator.needsShutdownBeforeQuit { return .terminateNow }
+        AppLogger.shared.log(.info, .app, "Quit requested during a recording; finalizing first")
         Task { @MainActor in
             await coordinator.shutdown()
-            sender.reply(toApplicationShouldTerminate: true)
+            self.readyToQuit = true
+            AppLogger.shared.log(.info, .app, "Recording finalized; quitting")
+            NSApp.terminate(nil)
         }
-        return .terminateLater
+        return .terminateCancel
     }
 }
 
@@ -127,6 +139,7 @@ enum TestHooks {
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
             coordinator.toggleRecording()
             DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
+                AppLogger.shared.log(.info, .app, "Test hook: UI shows \(coordinator.appState.formattedDuration) elapsed, state \(coordinator.appState.recordingState)")
                 if quitDuring {
                     NSApplication.shared.terminate(nil)
                 } else {

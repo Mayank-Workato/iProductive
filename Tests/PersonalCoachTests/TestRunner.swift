@@ -4532,6 +4532,7 @@ struct TestMain {
         await runPhase1IntegrationIfRequested()
         await runPhase1SessionIntegrationIfRequested()
         runSystemAudioPathTests()
+        runVideoFrameFilterTests()
         await runReviewFixTests()
         await runBatchIntegrationIfRequested()
         await runPhase2Tests()

@@ -81,6 +81,16 @@ public final class ScreenRecorder: NSObject, ScreenRecording {
         isRecording = true
     }
 
+    /// ScreenCaptureKit marks each video sample with a frame status; only `.complete` frames carry an image.
+    public static func isCompleteFrame(_ sampleBuffer: CMSampleBuffer) -> Bool {
+        guard CMSampleBufferGetImageBuffer(sampleBuffer) != nil,
+              let attachments = CMSampleBufferGetSampleAttachmentsArray(sampleBuffer, createIfNecessary: false)
+                as? [[SCStreamFrameInfo: Any]],
+              let raw = attachments.first?[.status] as? Int,
+              let status = SCFrameStatus(rawValue: raw) else { return false }
+        return status == .complete
+    }
+
     public func stopCapture() async throws {
         guard isRecording else { throw RecordingError.notRecording }
         try await stream?.stopCapture()
@@ -102,8 +112,12 @@ private final class StreamOutputHandler: NSObject, SCStreamOutput {
     }
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer, of type: SCStreamOutputType) {
+        guard sampleBuffer.isValid, CMSampleBufferDataIsReady(sampleBuffer) else { return }
         switch type {
         case .screen:
+            // ScreenCaptureKit also sends idle/blank frames (no image) while the screen is unchanged. Appending one
+            // of those fails the AVAssetWriter for good, so the file never gets its index. Only complete frames pass.
+            guard ScreenRecorder.isCompleteFrame(sampleBuffer) else { return }
             onVideo(sampleBuffer)
         case .audio:
             onAudio(sampleBuffer)
@@ -111,4 +125,5 @@ private final class StreamOutputHandler: NSObject, SCStreamOutput {
             break
         }
     }
+
 }
