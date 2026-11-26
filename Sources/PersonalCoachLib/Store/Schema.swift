@@ -135,6 +135,26 @@ public enum Schema {
                 VALUES ('delete', old.rowid, COALESCE(old.subject, ''), old.body);
             INSERT INTO message_fts(rowid, subject, body) VALUES (new.rowid, COALESCE(new.subject, ''), new.body);
         END;
+        """),
+        Migration(version: 2, name: "meeting details and attendees", sql: """
+        ALTER TABLE event ADD COLUMN app_bundle_id TEXT;
+        ALTER TABLE event ADD COLUMN time_zone TEXT;
+        ALTER TABLE event ADD COLUMN scheduled_start REAL;
+        ALTER TABLE event ADD COLUMN scheduled_end REAL;
+        ALTER TABLE event ADD COLUMN calendar_event_id TEXT;
+        ALTER TABLE event ADD COLUMN location TEXT;
+        CREATE INDEX idx_event_calendar ON event(calendar_event_id) WHERE calendar_event_id IS NOT NULL;
+
+        CREATE TABLE event_attendee (
+            event_id TEXT NOT NULL REFERENCES event(id) ON DELETE CASCADE,
+            person_id TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE,
+            role TEXT NOT NULL DEFAULT 'required',
+            response TEXT NOT NULL DEFAULT 'unknown',
+            is_organizer INTEGER NOT NULL DEFAULT 0,
+            source TEXT NOT NULL DEFAULT 'calendar',
+            PRIMARY KEY (event_id, person_id)
+        );
+        CREATE INDEX idx_attendee_person ON event_attendee(person_id);
         """)
     ]
 

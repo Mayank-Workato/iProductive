@@ -1,11 +1,24 @@
 import Foundation
 import Darwin
 
+/// Tools shipped inside the app bundle (Contents/Helpers), see scripts/bundle-whisper.sh.
+public enum BundledTools {
+    public static func path(_ name: String, in bundle: Bundle = .main) -> String? {
+        let url = bundle.bundleURL.appendingPathComponent("Contents/Helpers/\(name)")
+        return FileManager.default.isExecutableFile(atPath: url.path) ? url.path : nil
+    }
+}
+
 /// Launches and supervises a local `whisper-server` (whisper.cpp) bound to 127.0.0.1 on a free port.
 /// Model: large-v3-turbo q5_0 (same accuracy as the full model at a third of the memory; Phase 1 spike).
 public final class WhisperServerProcess {
     public static let modelFileName = "ggml-large-v3-turbo-q5_0.bin"
-    public static let binaryCandidates = ["/opt/homebrew/bin/whisper-server", "/usr/local/bin/whisper-server"]
+    /// The copy bundled inside the app comes first, so other Macs need no Homebrew; Homebrew is the fallback
+    /// (development builds, or a build made without whisper-cpp installed).
+    public static var binaryCandidates: [String] {
+        [BundledTools.path("whisper-server"), "/opt/homebrew/bin/whisper-server", "/usr/local/bin/whisper-server"]
+            .compactMap { $0 }
+    }
 
     public private(set) var baseURL: URL?
     private var process: Process?

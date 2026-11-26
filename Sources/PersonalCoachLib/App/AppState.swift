@@ -12,9 +12,57 @@ public enum ProcessingStatus: String, Equatable, Sendable {
 }
 
 /// Represents which meeting app is detected
-public enum MeetingApp: String, Equatable, Sendable {
-    case teams = "Microsoft Teams"
-    case none = "None"
+/// The app a call or recording belongs to: Zoom, Amazon Chime, Google Meet in a browser, Teams, … or none.
+public struct MeetingApp: Equatable, Hashable, Sendable {
+    /// Display name, e.g. "Zoom" or "Google Meet (Google Chrome)".
+    public let name: String
+    /// Bundle identifier of the app that owns the call audio, when known.
+    public let bundleID: String?
+
+    public init(name: String, bundleID: String? = nil) {
+        self.name = name
+        self.bundleID = bundleID
+    }
+
+    /// Kept for call sites written when this was an enum.
+    public var rawValue: String { name }
+
+    public static let teams = MeetingApp(name: "Microsoft Teams", bundleID: "com.microsoft.teams2")
+    public static let none = MeetingApp(name: "None")
+    /// A recording started by hand with no call app using the microphone.
+    public static let manual = MeetingApp(name: "Manual")
+}
+
+/// What the main window shows about the meeting being recorded.
+public struct MeetingSummary: Equatable {
+    public var title: String
+    public var appName: String
+    public var scheduledStart: Date?
+    public var scheduledEnd: Date?
+    public var attendeeNames: [String]
+
+    public init(title: String, appName: String, scheduledStart: Date? = nil, scheduledEnd: Date? = nil,
+                attendeeNames: [String] = []) {
+        self.title = title
+        self.appName = appName
+        self.scheduledStart = scheduledStart
+        self.scheduledEnd = scheduledEnd
+        self.attendeeNames = attendeeNames
+    }
+
+    /// "Weekly sync · Zoom · 10:00–10:30 · Priya Shah, Daniel Lee +3"
+    public var line: String {
+        var parts = [title, appName]
+        if let s = scheduledStart, let e = scheduledEnd {
+            let f = DateFormatter(); f.dateStyle = .none; f.timeStyle = .short
+            parts.append("\(f.string(from: s))–\(f.string(from: e))")
+        }
+        if !attendeeNames.isEmpty {
+            let shown = attendeeNames.prefix(3).joined(separator: ", ")
+            parts.append(attendeeNames.count > 3 ? "\(shown) +\(attendeeNames.count - 3)" : shown)
+        }
+        return parts.joined(separator: " · ")
+    }
 }
 
 /// Represents the overall app recording state
@@ -35,6 +83,8 @@ public final class AppState: ObservableObject {
     @Published public var hasCompletedOnboarding: Bool
     /// A start was requested and capture is not running yet (Whisper and capture setup can take a moment).
     @Published public var isStartingRecording = false
+    /// The meeting being (or last) recorded: title, app, scheduled time and attendees.
+    @Published public var currentMeeting: MeetingSummary?
 
     private var durationTimer: Timer?
     private var recordingStartTime: Date?
@@ -102,7 +152,7 @@ public final class AppState: ObservableObject {
     // MARK: - Recording Lifecycle
 
     /// Call when recording starts
-    public func startRecording(app: MeetingApp = .teams) {
+    public func startRecording(app: MeetingApp = .manual) {
         // A new meeting may start while the previous one is still being processed.
         guard recordingState == .idle || recordingState == .processing else { return }
         recordingState = .recording

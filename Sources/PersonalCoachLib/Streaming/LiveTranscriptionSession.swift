@@ -35,6 +35,7 @@ public final class LiveTranscriptionSession {
     private let micLock = NSLock()
     private let systemLock = NSLock()
 
+    private let echoFilter: EchoFilter
     private let lock = NSLock()
     private var whisper: WhisperServerProcess?
     private let whisperLauncher: (() async -> WhisperServerProcess?)?
@@ -50,10 +51,13 @@ public final class LiveTranscriptionSession {
                 glossary: Glossary, emit: @escaping (StoredSegment) -> Void) {
         self.whisper = whisper
         self.whisperLauncher = whisperLauncher
-        micTranscriber = HybridTranscriber(eventID: eventID, speaker: "You", engine: micEngine,
-                                           refiner: refiner, glossary: glossary, emit: emit)
-        systemTranscriber = HybridTranscriber(eventID: eventID, speaker: "Them", engine: systemEngine,
-                                              refiner: refiner, glossary: glossary, emit: emit)
+        // Both tracks go through the echo filter: without headphones the mic also hears the other side.
+        let filter = EchoFilter(forward: emit)
+        echoFilter = filter
+        micTranscriber = HybridTranscriber(eventID: eventID, speaker: EchoFilter.mic, engine: micEngine,
+                                           refiner: refiner, glossary: glossary, emit: filter.handle)
+        systemTranscriber = HybridTranscriber(eventID: eventID, speaker: EchoFilter.system, engine: systemEngine,
+                                              refiner: refiner, glossary: glossary, emit: filter.handle)
     }
 
     /// Builds the production session: Apple engines, plus a Whisper server started in the background when the

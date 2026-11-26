@@ -85,6 +85,15 @@ fi
 # Step 7: Create PkgInfo
 echo -n "APPL????" > "$APP_BUNDLE/Contents/PkgInfo"
 
+# Step 7b: Bundle whisper.cpp so the app works on Macs without Homebrew
+echo ""
+echo "--- Bundling whisper.cpp ---"
+if [ -x "$(brew --prefix 2>/dev/null || echo /opt/homebrew)/opt/whisper-cpp/bin/whisper-server" ]; then
+    "$SCRIPT_DIR/bundle-whisper.sh" "$APP_BUNDLE"
+else
+    echo "WARNING: whisper-cpp not installed on this Mac (brew install whisper-cpp); the app will use Apple speech only."
+fi
+
 # Step 8: Code sign.
 # macOS ties Screen Recording / Microphone permission to the signature. An unsigned (ad-hoc) build gets a new
 # identity on every rebuild, so macOS asks for permission again each time. A stable certificate fixes that:
@@ -98,19 +107,39 @@ if [ -z "$SIGN_IDENTITY" ]; then
     echo "WARNING: unsigned build. macOS will ask for Screen Recording and Microphone permission again after"
     echo "         every rebuild. Create a \"$LOCAL_IDENTITY\" code-signing certificate to stop this (see README)."
 fi
+# Bundled helpers are always signed (ad-hoc at least): install_name_tool invalidates their signatures and
+# Apple Silicon will not run unsigned code. Inside-out order: libraries, helpers, then the app.
+HELPER_IDENTITY="${SIGN_IDENTITY:--}"
+echo ""
+echo "--- Code signing ---"
+if [ -n "$SIGN_IDENTITY" ] && ! codesign --force --sign "$SIGN_IDENTITY" --timestamp=none "$APP_BUNDLE/Contents/PkgInfo" 2>/dev/null; then
+    rm -f "$APP_BUNDLE/Contents/_CodeSignature" 2>/dev/null || true
+    echo "ERROR: macOS refused to sign with \"$SIGN_IDENTITY\" (usually: the login keychain is locked)."
+    echo "       Unlock the Mac (or run: security unlock-keychain ~/Library/Keychains/login.keychain-db), then build again."
+    echo "       Not signing ad hoc instead: that would change the app's identity and reset its permissions."
+    exit 1
+fi
+rm -f "$APP_BUNDLE/Contents/PkgInfo"; echo -n "APPL????" > "$APP_BUNDLE/Contents/PkgInfo"
+if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
+    for f in "$APP_BUNDLE"/Contents/Frameworks/*.dylib "$APP_BUNDLE"/Contents/Helpers/*.so; do
+        codesign --force --options runtime --timestamp=none --sign "$HELPER_IDENTITY" "$f"
+    done
+    for f in "$APP_BUNDLE"/Contents/Helpers/whisper-server "$APP_BUNDLE"/Contents/Helpers/whisper-cli; do
+        codesign --force --options runtime --timestamp=none --entitlements "$SCRIPT_DIR/helper.entitlements" \
+            --sign "$HELPER_IDENTITY" "$f"
+    done
+fi
 if [ -n "$SIGN_IDENTITY" ]; then
-    echo ""
-    echo "--- Step 3: Code signing ---"
-    codesign --deep --force --options runtime \
+    codesign --force --options runtime --timestamp=none \
         --entitlements "$PROJECT_DIR/PersonalCoachApp.entitlements" \
         --sign "$SIGN_IDENTITY" \
         "$APP_BUNDLE"
     echo "Signed with: $SIGN_IDENTITY"
-
-    # Verify
-    codesign --verify --verbose "$APP_BUNDLE"
-    echo "Signature verified."
+else
+    codesign --force --entitlements "$PROJECT_DIR/PersonalCoachApp.entitlements" --sign - "$APP_BUNDLE"
 fi
+codesign --verify --deep --strict "$APP_BUNDLE"
+echo "Signature verified."
 
 echo ""
 echo "=== Build complete ==="

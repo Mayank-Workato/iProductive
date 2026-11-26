@@ -26,6 +26,11 @@ public final class PermissionsManager: ObservableObject {
     @Published public var microphoneState: PermissionState = .unknown
     @Published public var screenRecordingState: PermissionState = .unknown
     @Published public var speechRecognitionState: PermissionState = .unknown
+    /// Optional: lets recordings pick up the meeting title and attendees from the calendar.
+    @Published public var calendarState: PermissionState = .unknown
+    /// Injectable for tests.
+    public var calendarStatus: () -> PermissionState = { EventKitCalendarProvider.accessState }
+    public var calendarRequest: () async -> PermissionState = { await EventKitCalendarProvider.requestAccess() }
 
     private let checker: PermissionChecking
     private var refreshTimer: Timer?
@@ -76,6 +81,7 @@ public final class PermissionsManager: ObservableObject {
             screenRecordingState = syncScreenState
         }
         speechRecognitionState = checker.checkSpeechRecognitionPermission()
+        calendarState = calendarStatus()
     }
 
     /// Refresh with async screen recording check (more accurate on macOS 15+)
@@ -93,6 +99,21 @@ public final class PermissionsManager: ObservableObject {
                 screenRecordingAsyncConfirmed = false
             }
             speechRecognitionState = speech
+            calendarState = calendarStatus()
+        }
+    }
+
+    /// Shows the system Calendar prompt (only the first time; afterwards it is changed in System Settings).
+    @discardableResult
+    public func requestCalendar() async -> PermissionState {
+        let state = await calendarRequest()
+        await MainActor.run { calendarState = state }
+        return state
+    }
+
+    public func openCalendarSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
+            NSWorkspace.shared.open(url)
         }
     }
 

@@ -33,6 +33,22 @@ public struct Glossary: Equatable {
         return base.appendingPathComponent("PersonalCoach/glossary.txt")
     }
 
+    /// Creates a commented starter file if there is none, so a new user can find and edit it.
+    @discardableResult
+    public static func ensureFileExists(at url: URL = Glossary.defaultURL) -> URL {
+        guard !FileManager.default.fileExists(atPath: url.path) else { return url }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let template = """
+        # PersonalCoach glossary: one term per line. Lines starting with # are ignored.
+        # Add names of customers, products and colleagues so transcripts spell them correctly.
+        # Changes apply to the next recording.
+        Workato
+
+        """
+        try? template.write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
     public static func load(from url: URL = Glossary.defaultURL) -> Glossary {
         guard let text = try? String(contentsOf: url, encoding: .utf8) else { return Glossary() }
         return Glossary(text: text)

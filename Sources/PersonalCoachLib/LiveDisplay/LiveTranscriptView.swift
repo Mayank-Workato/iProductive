@@ -6,13 +6,16 @@ public struct LiveTranscriptView: View {
     @ObservedObject var appState: AppState
     @ObservedObject var permissions: PermissionsManager
     @ObservedObject var settings: AppSettings
+    @ObservedObject var installer: ModelInstaller
     var onToggleRecording: () -> Void
     var onOpenSettings: () -> Void
     @AppStorage("live.fontSize") private var fontSize: Double = 28
+    @AppStorage("calendar.bannerDismissed") private var calendarBannerDismissed = false
 
     public init(model: LiveTranscriptModel, appState: AppState, permissions: PermissionsManager,
-                settings: AppSettings, onToggleRecording: @escaping () -> Void = {},
-                onOpenSettings: @escaping () -> Void = {}) {
+                settings: AppSettings, installer: ModelInstaller = ModelInstaller(),
+                onToggleRecording: @escaping () -> Void = {}, onOpenSettings: @escaping () -> Void = {}) {
+        self.installer = installer
         self.model = model
         self.appState = appState
         self.permissions = permissions
@@ -32,8 +35,11 @@ public struct LiveTranscriptView: View {
     public var body: some View {
         VStack(spacing: 0) {
             header
+            if let meeting = appState.currentMeeting { meetingLine(meeting) }
             if !permissions.allRequiredPermissionsGranted { permissionBanner }
+            if permissions.calendarState != .granted && !calendarBannerDismissed { calendarBanner }
             if !settings.liveTranscription { liveOffBanner }
+            if !installer.isInstalled && WhisperServerProcess.binaryPath != nil { modelBanner }
             Divider()
             transcript
         }
@@ -114,6 +120,58 @@ public struct LiveTranscriptView: View {
         if permissions.screenRecordingState != .granted { missing.append("Screen & System Audio Recording") }
         if permissions.microphoneState != .granted { missing.append("Microphone") }
         return "Recording needs " + missing.joined(separator: " and ") + " access."
+    }
+
+    private func meetingLine(_ meeting: MeetingSummary) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "calendar").foregroundColor(.secondary)
+            Text(meeting.line).font(.callout).foregroundColor(.secondary).lineLimit(1).truncationMode(.tail)
+            Spacer()
+        }
+        .padding(.horizontal, 16).padding(.bottom, 8)
+        .help(meeting.attendeeNames.joined(separator: "\n"))
+    }
+
+    private var calendarBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "calendar.badge.plus").foregroundColor(.secondary)
+            Text("Allow Calendar access to save each meeting's title, time and attendees.").font(.callout)
+            Spacer()
+            Button("Not now") { calendarBannerDismissed = true }
+            Button("Allow…") {
+                if permissions.calendarState == .unknown {
+                    Task { await permissions.requestCalendar() }
+                } else {
+                    permissions.openCalendarSettings()
+                }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(Color.gray.opacity(0.15))
+    }
+
+    private var modelBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "arrow.down.circle").foregroundColor(.secondary)
+            switch installer.state {
+            case .downloading(let p):
+                Text("Downloading the Whisper model… \(Int(p * 100))%").font(.callout)
+                ProgressView(value: p).frame(width: 160)
+                Spacer()
+                Button("Cancel") { installer.cancel() }
+            case .verifying:
+                Text("Checking the downloaded model…").font(.callout); Spacer()
+            case .failed(let why):
+                Text("Model download failed: \(why)").font(.callout).lineLimit(1); Spacer()
+                Button("Retry") { installer.install() }
+            default:
+                Text("Download the Whisper model (\(installer.sizeDescription)) for more accurate transcripts.").font(.callout)
+                Spacer()
+                Button("Download") { installer.install() }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(Color.gray.opacity(0.15))
     }
 
     private var liveOffBanner: some View {

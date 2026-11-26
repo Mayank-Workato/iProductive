@@ -96,6 +96,90 @@ public final class UnifiedStore {
         )
     }
 
+    // MARK: - Meeting details and attendees
+
+    /// Sets an event's meeting details. A nil field leaves the stored value unchanged.
+    public func setMeetingDetails(_ d: MeetingDetails, eventID: UUID) throws {
+        try db.execute("""
+            UPDATE event SET
+                app_bundle_id = COALESCE(?, app_bundle_id), time_zone = COALESCE(?, time_zone),
+                scheduled_start = COALESCE(?, scheduled_start), scheduled_end = COALESCE(?, scheduled_end),
+                calendar_event_id = COALESCE(?, calendar_event_id), location = COALESCE(?, location)
+            WHERE id = ?
+            """, [SQLValue(d.appBundleID), SQLValue(d.timeZone),
+                  SQLValue(d.scheduledStart?.timeIntervalSince1970), SQLValue(d.scheduledEnd?.timeIntervalSince1970),
+                  SQLValue(d.calendarEventID), SQLValue(d.location), .text(eventID.uuidString)])
+    }
+
+    public func meetingDetails(eventID: UUID) throws -> MeetingDetails? {
+        guard let r = try db.query("SELECT * FROM event WHERE id = ?", [.text(eventID.uuidString)]).first else { return nil }
+        return MeetingDetails(appBundleID: r.string("app_bundle_id"), timeZone: r.string("time_zone"),
+                              scheduledStart: r.date("scheduled_start"), scheduledEnd: r.date("scheduled_end"),
+                              calendarEventID: r.string("calendar_event_id"), location: r.string("location"))
+    }
+
+    /// Replaces the attendees an event has from `source`. People are matched by email (case-insensitive), or by
+    /// name when there is no email, so the same person is one row across all their meetings.
+    @discardableResult
+    public func setAttendees(_ inputs: [AttendeeInput], eventID: UUID, source: String = "calendar") throws -> [EventAttendee] {
+        try db.transaction {
+            try db.execute("DELETE FROM event_attendee WHERE event_id = ? AND source = ?",
+                           [.text(eventID.uuidString), .text(source)])
+            var seen = Set<UUID>()
+            let hasMe = try me() != nil
+            for input in inputs {
+                let email = input.email?.trimmingCharacters(in: .whitespaces).lowercased()
+                let name = input.name.trimmingCharacters(in: .whitespaces)
+                var person: Person
+                if let email, !email.isEmpty, let existing = try self.person(email: email) {
+                    person = existing
+                    if person.name.isEmpty || person.name == email, !name.isEmpty { person.name = name }
+                } else if (email ?? "").isEmpty, !name.isEmpty,
+                          let existing = try db.query("SELECT * FROM person WHERE name = ? AND email IS NULL LIMIT 1",
+                                                      [.text(name)]).first.flatMap(Self.person(from:)) {
+                    person = existing
+                } else {
+                    person = Person(name: name.isEmpty ? (email ?? "Unknown") : name,
+                                    email: (email ?? "").isEmpty ? nil : email)
+                }
+                if input.isCurrentUser && !hasMe { person.isMe = true }
+                try upsert(person)
+                guard seen.insert(person.id).inserted else { continue }
+                try db.execute("""
+                    INSERT INTO event_attendee (event_id, person_id, role, response, is_organizer, source)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(event_id, person_id) DO UPDATE SET role = excluded.role, response = excluded.response,
+                        is_organizer = excluded.is_organizer, source = excluded.source
+                    """, [.text(eventID.uuidString), .text(person.id.uuidString), .text(input.role.rawValue),
+                          .text(input.response.rawValue), SQLValue(input.isOrganizer), .text(source)])
+            }
+            return try attendees(eventID: eventID)
+        }
+    }
+
+    /// Attendees of an event, organizer first, then by name.
+    public func attendees(eventID: UUID) throws -> [EventAttendee] {
+        try db.query("""
+            SELECT p.*, a.role AS a_role, a.response AS a_response, a.is_organizer AS a_org, a.source AS a_source
+            FROM event_attendee a JOIN person p ON p.id = a.person_id
+            WHERE a.event_id = ? ORDER BY a.is_organizer DESC, p.name COLLATE NOCASE
+            """, [.text(eventID.uuidString)]).compactMap { r in
+            guard let person = Self.person(from: r) else { return nil }
+            return EventAttendee(person: person,
+                                 role: AttendeeRole(rawValue: r.string("a_role") ?? "") ?? .unknown,
+                                 response: AttendeeResponse(rawValue: r.string("a_response") ?? "") ?? .unknown,
+                                 isOrganizer: r.bool("a_org"), source: r.string("a_source") ?? "calendar")
+        }
+    }
+
+    /// Meetings a person attended, newest first.
+    public func events(attendedBy personID: UUID, limit: Int = 100) throws -> [TimelineEvent] {
+        try db.query("""
+            SELECT e.* FROM event e JOIN event_attendee a ON a.event_id = e.id
+            WHERE a.person_id = ? ORDER BY e.started_at DESC LIMIT ?
+            """, [.text(personID.uuidString), .int(Int64(limit))]).compactMap(Self.event(from:))
+    }
+
     // MARK: - People
 
     public func upsert(_ p: Person) throws {
@@ -135,6 +219,11 @@ public final class UnifiedStore {
     }
 
     // MARK: - Transcript segments
+
+    /// Removes one segment (and its full-text index row, via trigger). Used when a live line is withdrawn.
+    public func deleteSegment(id: UUID) throws {
+        try db.execute("DELETE FROM transcript_segment WHERE id = ?", [.text(id.uuidString)])
+    }
 
     /// Inserts segments, or revises existing ones with the same id (partial -> final).
     public func upsert(segments: [StoredSegment]) throws {

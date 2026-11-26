@@ -35,12 +35,12 @@ public final class WhisperTranscriber: TranscriptionServiceProtocol {
     }
 
     /// Homebrew's whisper.cpp 1.8+ installs `whisper-cli`; older builds installed `whisper-cpp`.
-    static let candidateBinaryPaths = [
+    static var candidateBinaryPaths: [String] { [BundledTools.path("whisper-cli")].compactMap { $0 } + [
         "/opt/homebrew/bin/whisper-cli",
         "/usr/local/bin/whisper-cli",
         "/opt/homebrew/bin/whisper-cpp",
         "/usr/local/bin/whisper-cpp",
-    ]
+    ] }
 
     /// Needs both the binary and a model; otherwise the pipeline moves on to its fallback transcriber.
     public var isAvailable: Bool {

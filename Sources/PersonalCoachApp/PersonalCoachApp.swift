@@ -34,6 +34,7 @@ struct PersonalCoachApp: App {
         Window("PersonalCoach", id: "live-transcript") {
             LiveTranscriptView(model: coordinator.liveTranscript, appState: coordinator.appState,
                                permissions: coordinator.permissionsManager, settings: coordinator.appSettings,
+                               installer: coordinator.setup.installer,
                                onToggleRecording: { coordinator.toggleRecording() },
                                onOpenSettings: openSettings)
         }
@@ -41,7 +42,8 @@ struct PersonalCoachApp: App {
 
         // A plain window instead of the `Settings` scene: that scene's action does not open from a menu-bar-only app.
         Window("PersonalCoach Settings", id: "settings") {
-            SettingsView(settings: coordinator.appSettings)
+            SettingsView(settings: coordinator.appSettings, setup: coordinator.setup,
+                         permissions: coordinator.permissionsManager)
         }
         .windowResizability(.contentSize)
     }

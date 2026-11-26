@@ -4,7 +4,7 @@ import Foundation
 public struct MeetingRecord: Codable, Equatable, Identifiable {
     public let id: UUID
     public let meetingApp: String
-    public let meetingTitle: String
+    public var meetingTitle: String
     public let startDate: Date
     public var endDate: Date?
     public var duration: TimeInterval?

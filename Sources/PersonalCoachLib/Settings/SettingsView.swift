@@ -3,23 +3,30 @@ import SwiftUI
 /// Main settings window with tabs
 public struct SettingsView: View {
     @ObservedObject public var settings: AppSettings
+    private let setup: SetupStatus?
+    private let permissions: PermissionsManager?
     @State private var tab: Tab = .recording
 
     enum Tab: String, CaseIterable, Identifiable {
-        case recording = "Recording", detection = "Detection", transcription = "Transcription", api = "API", general = "General"
+        case setup = "Setup", recording = "Recording", detection = "Detection", transcription = "Transcription", api = "API", general = "General"
         var id: String { rawValue }
     }
 
-    public init(settings: AppSettings) {
+    public init(settings: AppSettings, setup: SetupStatus? = nil, permissions: PermissionsManager? = nil) {
         self.settings = settings
+        self.setup = setup
+        self.permissions = permissions
+        _tab = State(initialValue: setup != nil && permissions != nil ? .setup : .recording)
     }
+
+    private var tabs: [Tab] { Tab.allCases.filter { $0 != .setup || (setup != nil && permissions != nil) } }
 
     // Tabs are a segmented control inside the content. A TabView in a plain Window puts its tabs in the
     // toolbar, where macOS 26 collapses them into a ">>" overflow menu at this width.
     public var body: some View {
         VStack(spacing: 0) {
             Picker("Section", selection: $tab) {
-                ForEach(Tab.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(tabs) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -28,6 +35,8 @@ public struct SettingsView: View {
 
             Group {
                 switch tab {
+                case .setup:
+                    if let setup, let permissions { SetupView(setup: setup, permissions: permissions) }
                 case .recording: RecordingSettingsView(settings: settings)
                 case .detection: DetectionSettingsView(settings: settings)
                 case .transcription: TranscriptionSettingsView(settings: settings)
@@ -37,7 +46,7 @@ public struct SettingsView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 560, height: 420)
+        .frame(width: 600, height: 460)
     }
 }
 
@@ -112,7 +121,24 @@ public struct DetectionSettingsView: View {
     public var body: some View {
         Form {
             Section("Auto-Detection") {
-                Toggle("Auto-detect meetings", isOn: $settings.autoDetectMeetings)
+                Toggle("Record calls automatically", isOn: $settings.autoDetectMeetings)
+                Text("Starts when an app uses the microphone and plays audio for a few seconds: Zoom, Amazon Chime, Google Meet in a browser, Teams, Slack, FaceTime and others.")
+                    .font(.caption).foregroundColor(.secondary)
+            }
+
+            Section("Apps") {
+                if settings.seenCallApps.isEmpty {
+                    Text("Apps appear here after they use the microphone.")
+                        .font(.caption).foregroundColor(.secondary)
+                } else {
+                    ForEach(settings.seenCallApps.sorted { $0.value < $1.value }, id: \.key) { id, name in
+                        Toggle(name, isOn: Binding(
+                            get: { !settings.ignoredCallAppIDs.contains(id) },
+                            set: { settings.setCallApp(id, ignored: !$0) }
+                        ))
+                        .help(id)
+                    }
+                }
             }
 
             Section("Timing") {

@@ -41,6 +41,27 @@ public final class AppSettings: ObservableObject {
         didSet { defaults.set(detectionGracePeriodSeconds, forKey: Keys.detectionGracePeriod) }
     }
 
+    /// Apps that never start a recording automatically (bundle identifiers).
+    @Published public var ignoredCallAppIDs: [String] {
+        didSet { defaults.set(ignoredCallAppIDs, forKey: Keys.ignoredCallAppIDs) }
+    }
+
+    /// Apps seen using the microphone (bundle identifier → name), listed in Settings → Detection.
+    @Published public var seenCallApps: [String: String] {
+        didSet { defaults.set(seenCallApps, forKey: Keys.seenCallApps) }
+    }
+
+    public func recordSeenCallApp(_ app: MeetingApp) {
+        guard let id = app.bundleID, seenCallApps[id] == nil else { return }
+        seenCallApps[id] = app.name
+    }
+
+    public func setCallApp(_ bundleID: String, ignored: Bool) {
+        var set = Set(ignoredCallAppIDs)
+        if ignored { set.insert(bundleID) } else { set.remove(bundleID) }
+        ignoredCallAppIDs = set.sorted()
+    }
+
     // MARK: - Transcription Settings
 
     @Published public var transcriptionEngine: TranscriptionEngine {
@@ -95,6 +116,8 @@ public final class AppSettings: ObservableObject {
         self.transcriptionEngine = TranscriptionEngine(
             rawValue: defaults.string(forKey: Keys.transcriptionEngine) ?? ""
         ) ?? .whisper
+        self.ignoredCallAppIDs = defaults.stringArray(forKey: Keys.ignoredCallAppIDs) ?? []
+        self.seenCallApps = defaults.dictionary(forKey: Keys.seenCallApps) as? [String: String] ?? [:]
         self.autoTranscribe = defaults.object(forKey: Keys.autoTranscribe) as? Bool ?? true
         self.liveTranscription = defaults.object(forKey: Keys.liveTranscription) as? Bool ?? false
         self.autoOpenLiveWindow = defaults.object(forKey: Keys.autoOpenLiveWindow) as? Bool ?? true
@@ -169,6 +192,8 @@ public final class AppSettings: ObservableObject {
         static let detectionGracePeriod = "settings.detectionGracePeriod"
         static let transcriptionEngine = "settings.transcriptionEngine"
         static let autoTranscribe = "settings.autoTranscribe"
+        static let ignoredCallAppIDs = "settings.ignoredCallAppIDs"
+        static let seenCallApps = "settings.seenCallApps"
         static let liveTranscription = "settings.liveTranscription"
         static let autoOpenLiveWindow = "settings.autoOpenLiveWindow"
         static let autoSummarize = "settings.autoSummarize"

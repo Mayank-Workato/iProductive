@@ -596,12 +596,15 @@ func runPhase1SessionIntegrationIfRequested() async {
         var latest: [UUID: StoredSegment] = [:]
         for s in out.all { latest[s.id] = s }
         let segs = latest.values.sorted { $0.startTime < $1.startTime }
+        // Both tracks carry the same script here, so the echo filter withdraws most "You" lines (empty text).
         for who in ["You", "Them"] {
             let mine = segs.filter { $0.speaker == who }
-            print("  \(who): \(mine.count) segments, all final: \(mine.allSatisfy(\.isFinal))")
-            for s in mine.prefix(4) { print(String(format: "     [%5.1f] ", s.startTime) + s.text) }
+            let kept = mine.filter { !$0.text.isEmpty }
+            print("  \(who): \(mine.count) segments (\(mine.count - kept.count) withdrawn as echo), all final: \(mine.allSatisfy(\.isFinal))")
+            for s in kept.prefix(3) { print(String(format: "     [%5.1f] ", s.startTime) + s.text) }
             try expect(!mine.isEmpty, "\(who) track produced no segments")
         }
+        try expect(!segs.filter { $0.speaker == "Them" && !$0.text.isEmpty }.isEmpty, "Them lines must survive the echo filter")
         try expect(segs.allSatisfy(\.isFinal), "every segment should end final")
         passedTests += 1; totalTests += 1
     } catch {
