@@ -10,7 +10,7 @@ import Foundation
 public final class EchoFilter {
     public var timeTolerance: TimeInterval = 2.5
     /// Share of the "You" segment's words that must appear in the "Them" segment.
-    public var minimumWordShare = 0.7
+    public var minimumWordShare = 0.6
     public static let mic = "You", system = "Them"
 
     private let lock = NSLock()
