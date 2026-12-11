@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PersonalCoach architecture</title>
+<meta name="claude:search" content="A block diagram of the PersonalCoach Mac app's planned architecture once all eleven build phases are complete. It traces call audio, calendar and messages through capture, transcription, an event bus, on-device AI and a shared database to the screens a user sees, with each block marked built, partly built or planned. Also called a system architecture map or component diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's map, calm and exact; the drawing carries the page.
+   IDEA: a printed atlas plate of the system, one chart on deep sea.
+   PICTURE: the full block diagram, left-to-right flow, the Mac's edge drawn in pink.
+   COLOUR and TYPE: deep sea ground, sky for what exists, white dashes for what is planned, signal pink only where data leaves; Hanken Grotesk.
+   LAYOUT: three strips on one axis: diagram (tallest), how a call flows, build status and swap points. */
+:root{color-scheme:dark;--bg:#0a2540;--band:#0c2c4b;--ink:#fff;--mute:rgba(255,255,255,.72);--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(255,255,255,.18)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-weight:400;font-size:26px;line-height:1.15;margin:0 0 16px}
+p.lede{color:var(--mute);max-width:70ch;margin:0 0 24px}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figure svg{display:block;width:100%;min-width:980px;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:12px;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:14px;border-radius:3px;display:inline-block}
+.sw.b{background:rgba(143,211,255,.2);border:1.5px solid var(--sky)}
+.sw.p{background:rgba(143,211,255,.08);border:1.5px dashed var(--sky)}
+.sw.n{border:1.5px dashed rgba(255,255,255,.5)}
+.sw.k{border:1.5px dashed var(--pink)}
+/* svg classes */
+.bx{stroke-width:1.5}.bx.in{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.55)}
+.bx.b{fill:rgba(143,211,255,.18);stroke:#8fd3ff}
+.bx.p{fill:rgba(143,211,255,.07);stroke:#8fd3ff;stroke-dasharray:6 3}
+.bx.n{fill:none;stroke:rgba(255,255,255,.5);stroke-dasharray:3 3}
+.bx.x{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.4)}
+.bx.pk{fill:rgba(255,92,138,.08);stroke:#ff5c8a}
+.edge{fill:none;stroke:#ff5c8a;stroke-width:1.5;stroke-dasharray:8 5}
+.t{fill:#fff;font:600 12.5px "Hanken Grotesk",sans-serif}.t.dim{fill:rgba(255,255,255,.82)}
+.s{fill:rgba(255,255,255,.68);font:400 11px "Hanken Grotesk",sans-serif}
+.hdr{fill:#8fd3ff;font:600 12px "Hanken Grotesk",sans-serif}
+.al{fill:rgba(255,255,255,.7);font:400 10.5px "Hanken Grotesk",sans-serif}
+.pkt{fill:#ff5c8a;font:600 11px "Hanken Grotesk",sans-serif}.pkt.big{font-size:12.5px}
+.ar{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3}.ar.pk{stroke:#ff5c8a;stroke-width:1.6}
+.hd{fill:rgba(255,255,255,.75)}.hdp{fill:#ff5c8a}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 40px;margin:0;padding:0;list-style:none}
+.flow li{border-top:1px solid var(--line);padding-top:12px}
+.flow b{display:block;font-weight:600;margin-bottom:2px}
+.flow .when{color:var(--sky);font-size:13px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sky);font-size:13px}
+td.ph{white-space:nowrap;font-weight:600}
+.st{white-space:nowrap;font-size:13px}.st.b{color:var(--sky)}.st.p{color:#c9e9ff}.st.n{color:var(--mute)}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute)}
+code{font-size:14px;color:#c9e9ff;overflow-wrap:anywhere}
+.band.alt{background:var(--band)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.hint{display:none;color:var(--mute);font-size:13px;margin:0 0 8px}@media(max-width:1000px){.hint{display:block}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sky)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band"><div class="wrap">
+<h1>When every phase is done, the whole pipeline still runs on your Mac</h1>
+<p class="lede">PersonalCoach after all eleven phases. Data flows left to right, from a call's audio to action items, coaching and follow-ups. Everything shares one event bus and one local database. Pink marks the only places data leaves the Mac, and only when you click.</p>
+<div class="legend"><span><i class="sw b"></i>Built</span><span><i class="sw p"></i>Partly built</span><span><i class="sw n"></i>Planned</span><span><i class="sw k"></i>Mac boundary and anything leaving it</span></div>
+<p class="hint">Scroll sideways to see the whole diagram.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 1404 760" role="img" aria-label="PersonalCoach architecture after all phases: call audio, calendar and messages flow through capture, transcription and an event bus into local AI and a shared store; only drafts and syncs you confirm leave the Mac.">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="hdp"/></marker></defs>
+<rect class="bx p" x="148" y="18" width="1104" height="38" rx="6"/>
+<text class="t" x="162" y="42">Across everything · P10</text>
+<text class="s" x="350" y="42">permissions · audit log · retention · redaction · per-source pause · encrypted store · crash recovery · notarized package</text>
+<rect class="edge" x="148" y="70" width="1104" height="650" rx="10"/>
+<text class="pkt big" x="162" y="92">Your Mac: everything inside runs locally</text>
+<text class="hdr" x="166" y="122">Inputs</text>
+<text class="hdr" x="350" y="122">Capture & context</text>
+<text class="hdr" x="554" y="122">Transcription</text>
+<text class="hdr" x="800" y="122">Local AI · on-device model</text>
+<text class="hdr" x="1014" y="122">What you see</text>
+<text class="hdr" x="740" y="122">Bus</text>
+<rect class="bx in" x="166" y="150" width="140" height="46" rx="6"/>
+<text class="t" x="176" y="169">Call apps</text>
+<text class="s" x="176" y="186">Zoom, Meet, Chime…</text>
+<rect class="bx in" x="166" y="210" width="140" height="46" rx="6"/>
+<text class="t" x="176" y="229">Microphone</text>
+<text class="s" x="176" y="246">your voice → You</text>
+<rect class="bx in" x="166" y="270" width="140" height="46" rx="6"/>
+<text class="t" x="176" y="289">System audio</text>
+<text class="s" x="176" y="306">the call → Them</text>
+<rect class="bx in" x="166" y="330" width="140" height="46" rx="6"/>
+<text class="t" x="176" y="349">macOS Calendar</text>
+<text class="s" x="176" y="366">Google, Exchange</text>
+<rect class="bx in" x="166" y="390" width="140" height="46" rx="6"/>
+<text class="t" x="176" y="409">Keyboard &amp; voice</text>
+<text class="s" x="176" y="426">hotkey, push-to-talk</text>
+<rect class="bx b" x="350" y="150" width="160" height="46" rx="6"/>
+<text class="t" x="360" y="169">Call detector</text>
+<text class="s" x="360" y="186">Core Audio · P5 · built</text>
+<rect class="bx b" x="350" y="210" width="160" height="106" rx="6"/>
+<text class="t" x="360" y="258">Recorder</text>
+<text class="s" x="360" y="275">screen + 2 tracks</text>
+<text class="s" x="360" y="290">P1 · built</text>
+<rect class="bx b" x="350" y="330" width="160" height="46" rx="6"/>
+<text class="t" x="360" y="349">Calendar match</text>
+<text class="s" x="360" y="366">title, times, attendees · P5</text>
+<rect class="bx n" x="350" y="390" width="160" height="46" rx="6"/>
+<text class="t dim" x="360" y="409">Quick capture</text>
+<text class="s" x="360" y="426">dictate into any app · P4</text>
+<rect class="bx b" x="554" y="150" width="165" height="46" rx="6"/>
+<text class="t" x="564" y="169">Speech models</text>
+<text class="s" x="564" y="186">Apple auto · Whisper once</text>
+<rect class="bx b" x="554" y="210" width="165" height="46" rx="6"/>
+<text class="t" x="564" y="229">Live text</text>
+<text class="s" x="564" y="246">Apple speech · P1 · built</text>
+<rect class="bx b" x="554" y="270" width="165" height="46" rx="6"/>
+<text class="t" x="564" y="289">Whisper refine</text>
+<text class="s" x="564" y="306">bundled in app · P1</text>
+<rect class="bx b" x="554" y="330" width="165" height="46" rx="6"/>
+<text class="t" x="564" y="349">Echo filter</text>
+<text class="s" x="564" y="366">drops speaker leakage</text>
+<rect class="bx b" x="554" y="390" width="165" height="46" rx="6"/>
+<text class="t" x="564" y="409">After-call pass</text>
+<text class="s" x="564" y="426">Whisper, whole call</text>
+<rect class="bx n" x="554" y="450" width="165" height="46" rx="6"/>
+<text class="t dim" x="564" y="469">Speaker separation</text>
+<text class="s" x="564" y="486">Them 1, Them 2 · later</text>
+<rect class="bx n" x="800" y="150" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="169">Action items</text>
+<text class="s" x="810" y="186">owner, due, source · P3</text>
+<rect class="bx n" x="800" y="210" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="229">Summary</text>
+<text class="s" x="810" y="246">local model · P3</text>
+<rect class="bx n" x="800" y="270" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="289">Coaching</text>
+<text class="s" x="810" y="306">talk ratio, pace, WSS · P8</text>
+<rect class="bx n" x="800" y="330" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="349">Cross-source</text>
+<text class="s" x="810" y="366">dedupe, commitments · P7</text>
+<rect class="bx n" x="800" y="390" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="409">Follow-up drafter</text>
+<text class="s" x="810" y="426">recaps · P9</text>
+<rect class="bx n" x="800" y="450" width="170" height="46" rx="6"/>
+<text class="t dim" x="810" y="469">Ask your history</text>
+<text class="s" x="810" y="486">local Q&amp;A · P7</text>
+<rect class="bx b" x="1014" y="150" width="200" height="46" rx="6"/>
+<text class="t" x="1024" y="169">Live window</text>
+<text class="s" x="1024" y="186">second screen · P2 · built</text>
+<rect class="bx n" x="1014" y="210" width="200" height="46" rx="6"/>
+<text class="t dim" x="1024" y="229">Action item list</text>
+<text class="s" x="1024" y="246">accept · edit · dismiss · P3</text>
+<rect class="bx n" x="1014" y="270" width="200" height="46" rx="6"/>
+<text class="t dim" x="1024" y="289">Scorecard</text>
+<text class="s" x="1024" y="306">live nudges · P8</text>
+<rect class="bx b" x="1014" y="330" width="200" height="46" rx="6"/>
+<text class="t" x="1024" y="349">Menu bar &amp; Setup</text>
+<text class="s" x="1024" y="366">permissions, models · built</text>
+<rect class="bx n" x="1014" y="390" width="200" height="46" rx="6"/>
+<text class="t dim" x="1024" y="409">Draft review</text>
+<text class="s" x="1024" y="426">nothing sent unasked · P9</text>
+<rect class="bx p" x="1014" y="450" width="200" height="46" rx="6"/>
+<text class="t" x="1024" y="469">Search &amp; history</text>
+<text class="s" x="1024" y="486">meetings, people · P7</text>
+<rect class="bx b" x="748" y="150" width="26" height="346" rx="6"/>
+<text class="t" transform="rotate(-90 766 420)" x="766" y="420">Event bus · P0</text>
+<rect class="bx b" x="350" y="620" width="864" height="74" rx="6"/>
+<text class="t" x="364" y="643">Unified store · SQLite + full-text search</text>
+<text class="s" x="364" y="662">events · people · attendees · transcript segments · messages · action items · coaching notes</text>
+<text class="s" x="364" y="680">P0 built · attendees P5 built · encryption P10 planned</text>
+<rect class="bx x" x="12" y="506" width="120" height="40" rx="6"/>
+<text class="t" x="22" y="522">Slack</text>
+<text class="s" x="22" y="539">read-only API</text>
+<rect class="bx x" x="12" y="560" width="120" height="40" rx="6"/>
+<text class="t" x="22" y="576">Gmail</text>
+<text class="s" x="22" y="593">read-only API</text>
+<rect class="bx pk" x="1272" y="383" width="120" height="46" rx="6"/><text class="t" x="1282" y="402">Email · Slack</text><text class="s" x="1282" y="419">sent by you</text>
+<rect class="bx pk" x="1272" y="443" width="120" height="46" rx="6"/><text class="t" x="1282" y="462">Jira · Tasks · Cal</text><text class="s" x="1282" y="479">synced on confirm</text>
+<text class="pkt" x="1332" y="510" text-anchor="middle">only on your click</text>
+<text class="s" x="72" y="625" text-anchor="middle">Phase 6</text>
+<rect class="bx n" x="350" y="530" width="160" height="46" rx="6"/>
+<text class="t dim" x="360" y="549">Message ingest</text>
+<text class="s" x="360" y="566">Slack · Gmail · P6</text>
+<path class="ar" d="M306,173 L350,173" marker-end="url(#h)"/>
+<text class="al" x="328" y="167" text-anchor="middle">activity</text>
+<path class="ar" d="M306,233 L350,233" marker-end="url(#h)"/>
+<text class="al" x="328" y="227" text-anchor="middle">You</text>
+<path class="ar" d="M306,293 L350,293" marker-end="url(#h)"/>
+<text class="al" x="328" y="287" text-anchor="middle">Them</text>
+<path class="ar" d="M306,353 L350,353" marker-end="url(#h)"/>
+<text class="al" x="328" y="347" text-anchor="middle">events</text>
+<path class="ar" d="M306,413 L350,413" marker-end="url(#h)"/>
+<text class="al" x="328" y="407" text-anchor="middle">keys</text>
+<path class="ar" d="M430,196 L430,210" marker-end="url(#h)"/>
+<text class="al" x="438" y="207" text-anchor="start">start / stop</text>
+<path class="ar" d="M510,233 L554,233" marker-end="url(#h)"/>
+<text class="al" x="532" y="227" text-anchor="middle">16 kHz</text>
+<path class="ar" d="M510,300 L532,300 L532,413 L554,413" marker-end="url(#h)"/>
+<text class="al" x="521" y="296" text-anchor="middle">MP4</text>
+<path class="ar" d="M510,360 L524,360 L524,620" marker-end="url(#h)"/>
+<text class="al" x="528" y="612" text-anchor="start">saves</text>
+<path class="ar" d="M132,526 L300,526 L300,546 L350,546" marker-end="url(#h)"/>
+<text class="al" x="216" y="520" text-anchor="middle">read-only</text>
+<path class="ar" d="M132,580 L300,580 L300,560 L350,560" marker-end="url(#h)"/>
+<path class="ar" d="M430,576 L430,620" marker-end="url(#h)"/>
+<text class="al" x="436" y="602" text-anchor="start">messages</text>
+<path class="ar" d="M636,256 L636,270" marker-end="url(#h)"/>
+<text class="al" x="644" y="267" text-anchor="start">each final</text>
+<path class="ar" d="M636,316 L636,330" marker-end="url(#h)"/>
+<path class="ar" d="M719,353 L748,353" marker-end="url(#h)"/>
+<path class="ar" d="M719,420 L734,420 L734,620" marker-end="url(#h)"/>
+<text class="al" transform="rotate(-90 744 606)" x="744" y="606">transcript</text>
+<path class="ar" d="M761,496 L761,620" marker-end="url(#h)"/>
+<text class="al" transform="rotate(-90 771 606)" x="771" y="606">every event</text>
+<path class="ar" d="M774,173 L800,173" marker-end="url(#h)"/>
+<path class="ar" d="M774,233 L800,233" marker-end="url(#h)"/>
+<path class="ar" d="M774,293 L800,293" marker-end="url(#h)"/>
+<path class="ar" d="M774,353 L800,353" marker-end="url(#h)"/>
+<path class="ar" d="M774,413 L800,413" marker-end="url(#h)"/>
+<path class="ar" d="M774,473 L800,473" marker-end="url(#h)"/>
+<path class="ar" d="M885,496 L885,620" marker-end="url(#h)" marker-start="url(#hs)"/>
+<text class="al" transform="rotate(-90 895 606)" x="895" y="606">items, notes</text>
+<path class="ar" d="M761,150 L761,141 L992,141 L992,166 L1014,166" marker-end="url(#h)"/>
+<text class="al" x="880" y="137" text-anchor="middle">live segments</text>
+<path class="ar" d="M970,180 L1003,180 L1003,233 L1014,233" marker-end="url(#h)"/>
+<path class="ar" d="M970,293 L1014,293" marker-end="url(#h)"/>
+<path class="ar" d="M970,413 L1014,413" marker-end="url(#h)"/>
+<path class="ar" d="M970,473 L1014,473" marker-end="url(#h)"/>
+<path class="ar" d="M1114,620 L1114,496" marker-end="url(#h)"/>
+<text class="al" transform="rotate(-90 1124 606)" x="1124" y="606">search</text>
+<path class="ar pk" d="M1214,406 L1272,406" marker-end="url(#hp)"/>
+<path class="ar pk" d="M1214,420 L1232,420 L1232,466 L1272,466" marker-end="url(#hp)"/>
+</svg>
+
+</div><figcaption>PersonalCoach's target architecture. Built today: capture, call detection in any app, live and after-call transcription, calendar attendees, the live window and the store. Planned: local AI (Phases 3, 7 and 8), quick capture (Phase 4), Slack and Gmail (Phase 6), follow-ups (Phase 9) and hardening (Phase 10).</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>How one call moves through it</h2>
+<ul class="flow">
+<li><b>Detect</b>An app uses the microphone and plays audio for 5 seconds, and recording starts, labelled with that app. The calendar event supplies the title, scheduled time and attendees.<div class="when">Built</div></li>
+<li><b>Capture</b>The screen, the call's audio ("Them") and your microphone ("You") are recorded to one file. Both audio tracks are also streamed live to transcription.<div class="when">Built</div></li>
+<li><b>Transcribe</b>Apple speech shows text within about 2 seconds. Whisper corrects each finished sentence, and the echo filter removes the speaker sound your mic picked up. After the call, Whisper transcribes the whole recording again.<div class="when">Built</div></li>
+<li><b>Understand</b>Every 30–60 seconds an on-device model reads the new transcript from the bus. It finds action items with an owner and due date, measures talk ratio, pace and WSS discovery coverage, and shows nudges during the call.<div class="when">Planned: Phases 3 and 8</div></li>
+<li><b>Connect</b>Slack and Gmail messages land in the same store. The same task said in a call, a thread and an email becomes one item, commitments are tracked in both directions, and stale ones get a reminder.<div class="when">Planned: Phases 6 and 7</div></li>
+<li><b>Act</b>You accept or edit items and review drafted recaps. Only what you send, or a sync you confirm (Jira, Tasks, Calendar), leaves the Mac.<div class="when">Planned: Phase 9</div></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div>
+<h2>Build status by phase</h2>
+<table class="stack"><thead><tr><th>Phase</th><th>Adds</th><th>Status</th></tr></thead><tbody>
+<tr><td class="ph">P0</td><td>Event bus, logger, unified SQLite store with search</td><td class="st b">Built</td></tr>
+<tr><td class="ph">P1</td><td>Live transcription: Apple speech + Whisper, two tracks</td><td class="st b">Built</td></tr>
+<tr><td class="ph">P2</td><td>Live window on a second screen</td><td class="st b">Built</td></tr>
+<tr><td class="ph">P3</td><td>Local action items and summary, accept / edit / dismiss</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P4</td><td>Global hotkey, push-to-talk dictation, notifications</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P5</td><td>Any call app, calendar title / time / attendees</td><td class="st p">Mostly built</td></tr>
+<tr><td class="ph">P6</td><td>Slack and Gmail, read-only</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P7</td><td>Dedupe, two-way commitments, reminders, search, Q&amp;A</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P8</td><td>Coaching metrics, live nudges, scorecard</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P9</td><td>Draft recaps, Jira / Tasks / Calendar sync on confirm</td><td class="st n">Planned</td></tr>
+<tr><td class="ph">P10</td><td>Retention, redaction, audit log, encryption, notarized package</td><td class="st p">Partly built</td></tr>
+</tbody></table>
+<p class="note">Partly built in P5: the call app's own audio and microphone are not yet isolated. In P10: the self-contained package, stable signing and cleanup after crashes exist; the rest does not.</p>
+</div>
+<div>
+<h2>Where parts can be swapped</h2>
+<dl>
+<dt>Live speech engine</dt><dd><code>LiveEngine</code>: replace Apple speech with another on-device model in one factory.</dd>
+<dt>Second pass</dt><dd><code>SegmentRefiner</code>: Whisper today; any model that re-reads a segment.</dd>
+<dt>After-call transcription</dt><dd><code>TranscriptionService</code>: whisper-cli, with Apple speech as the fallback.</dd>
+<dt>Local AI</dt><dd>One model service behind the summarizer contract (Apple's on-device model or an 8B model). It powers items, coaching, dedupe and Q&amp;A.</dd>
+<dt>New sources</dt><dd>An ingestor writes messages to the store and the bus. Slack and Gmail first, others later.</dd>
+</dl>
+<p class="note">What crosses the Mac's edge besides your clicks: read-only Slack and Gmail sync (P6), and a one-time Whisper model download, checked by SHA-256.</p>
+</div>
+</div></section>
+</body></html>
