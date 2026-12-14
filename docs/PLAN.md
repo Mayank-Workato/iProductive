@@ -1,69 +1,159 @@
 # PersonalCoach build plan
 
-Native macOS app, local-only. Extends the MeetingCapture codebase.
+A local-only meeting and inbox assistant for one person, on one Mac (M4 Max, 36 GB). It's being rebuilt as six cooperating apps on one macOS layer. Diagram and per-app build progress: [architecture-i-apps.html](architecture-i-apps.html) ([published page](https://claude.ai/artifact/X9RXiuxPSEZZ3q2mHaXap8)).
+
+Plan rewritten 2026-12-14 for the six-app design. The single-app plan (Phases 0–10) is in git history before this date.
+
+## Where things stand
+
+About **23% built**, weighted by rough size (inventory of 73 items on the architecture page). All of it lives in today's single Swift app, which grew out of the MeetingCapture codebase. 526 tests pass.
+
+**Verified in the real app:**
+- Call detection in any app from per-process mic and speaker activity (Zoom, Teams, Meet in a browser, Chime, Slack, Webex, FaceTime and others). Checked with Safari playing audio. Not yet seen on a real Zoom, Meet or Chime call.
+- Two audio tracks (You, Them). Live English text: Apple's partial lines, which Whisper then corrects in place. 1.0% word error rate (WER) on the test call, against 1.9% for Apple alone.
+- Echo filter, a playable recording, and a Whisper transcript after the call (0.3% WER).
+- Meetings stored with app, time zone, scheduled times and attendees (matching against macOS Calendar is built but not yet run against a real calendar).
+- Live window, menu bar, Settings and Setup. Safe quit during a recording. Orphaned helper processes cleaned up at launch.
+- Signed app with Whisper bundled. Runs on a Mac without Homebrew. Zip and [INSTALL.md](INSTALL.md).
+
+**Not verified:** permission prompts from the user's side, Teams auto-detection, switching mic devices, a second monitor, long meetings. Without headphones the mic also hears the other side; the echo filter removes most of it.
+
+Background: [PHASE1-SPIKE.md](PHASE1-SPIKE.md) (engine choice), [PHASE1-STREAMING.md](PHASE1-STREAMING.md) (live transcription design).
 
 ## Architecture
 
-```
-Capture (mic + system audio, separate tracks)
-   -> Streaming transcriber (partial/final segments, speaker = You/Them)
-   -> Event bus -> Live window (2nd screen)
-                -> Action-item extractor (local LLM, rolling)
-                -> Coaching engine
-                -> Unified SQLite store <- Slack ingest, Gmail ingest, Calendar
-```
+| App | Language | Does | Alone holds |
+|---|---|---|---|
+| iOSService | Swift | Every call into macOS: audio and screen capture, call activity, Accessibility (captions, speaker names), Apple speech, OCR, translation, hotkey, notifications | Every macOS permission |
+| iCapture | Python | Spots calls in Zoom, Teams, Meet, Chime, Slack huddles and Webex. Records You and Them. Takes a screenshot every 10 s and marks duplicates. Puts captions and names on the timeline | — |
+| iParse | Python | Detects language (EN, FR, DE), live and after-call transcription, translation both ways, screen text, dictation text. Decides how fast text reaches the screen | Whisper helper process |
+| iStore | Python | Only reader and writer of the database and media files. Search, encryption, backups | The encryption key, once unlocked |
+| iConnect | Python | MCP client for your servers: Gmail, Slack, Google Calendar, Zoom, CRM, knowledge bases. Knowledge search for iBrain. Drafts you approve | Internet access, server credentials |
+| iBrain | Python | Suggestions every 15 s (action items, reminders, nudges, answers), meeting and name matching, summaries, briefs, digests, coaching | Local AI model helper process |
+| iShow | Swift | Home app: live view during calls (original beside translation), suggestions, meetings, people, search, action items, scorecards, approvals, unlock, settings, app health | — |
 
-Stack: Swift/SwiftUI, ScreenCaptureKit, Apple Speech + whisper.cpp, SQLite (FTS5), MLX or Ollama.
-Hardware: M4 Max, 36GB. Plan for large Whisper live plus a 14B-class LLM; 32B 4-bit is possible but tight.
+- **Talking between apps:** gRPC over Unix sockets in a folder only you can read, with versioned message formats. Pub/sub streams carry live text and suggestions; calls carry everything else.
+- **Running:** one signed app bundle holds all seven. launchd keeps the background apps running with iShow closed.
+- **Models:** Whisper and the local AI model run as their own helper processes and use the GPU directly. They're not routed through iOSService, because GPU memory and work queues can't cross processes. Apple's speech, OCR and translation do go through iOSService.
+- **Time:** UTC milliseconds from the system clock, with a monotonic counter so a clock adjustment mid-call can't reorder lines.
+- **Data:** people and identities, messages, meetings, capture (audio, screenshots, segments, translations, screen text), intelligence (suggestions, action items, summaries, coaching). Derived rows record the model that made them. Full-text and vector search.
+- **What leaves the Mac:** only through iConnect: search phrases for knowledge answers, and drafts you approved.
 
-## Status
+## Decisions (as of 2026-12-14)
 
-- **Phase 0: done.** Logger, event bus, unified SQLite store (FTS5 search), legacy history import, coordinator dual-write. 445/445 tests pass.
-
-- **Phase 1: hybrid transcriber built** (see [PHASE1-STREAMING.md](PHASE1-STREAMING.md)): off by default, tested end to end on a recorded call (1.0% WER vs 1.9% Apple-only); live mic/system-audio capture not yet exercised. 475 tests pass.
-
-- **Phase 2: live window built** (`Sources/PersonalCoachLib/LiveDisplay/`): second-screen SwiftUI window (menu bar -> Live Transcript, Cmd-Shift-L), speaker colors (You blue, Them orange), dimmed italic partials revised in place, pause that freezes the screen with a "N new updates" banner, font size, clear, recording indicator with elapsed time, Settings toggle for live transcription. State rules are unit tested (486 tests); the layout was checked only via an offscreen render (`docs/live-window.png`). Not yet run in the real app, on a second monitor, or full screen; auto-opens when a recording starts (needs live transcription on; separate setting, default on; opens without taking focus from the call). Auto-open itself was only compile- and setting-tested, not seen opening.
-- **Any app, meeting details, portability (2026-11-26):**
-  - *Any call app:* detection now uses Core Audio's per-process microphone/speaker activity (macOS 14.2+), so Zoom, Amazon Chime, Google Meet in a browser, Teams, Slack, FaceTime, Webex and others start a recording. Browser and Safari helper processes are traced to their app; Siri's always-on mic and PersonalCoach itself are ignored; Settings → Detection lists apps seen with per-app switches. Recordings are labelled with the real app (no more "Microsoft Teams" for everything). Unit-tested with fake activity; the real lookup was checked with Safari playing audio. Not yet seen starting on a real Zoom/Meet/Chime call.
-  - *Echo filter:* without headphones, "You" lines that repeat a "Them" line at the same time are withdrawn (window and database).
-  - *Meeting details:* schema v2 adds app, time zone, scheduled start/end, calendar event id and meeting link to each event, and an `event_attendee` table (role, response, organizer) linked to `person` (matched by email). Attendees and the real title come from macOS Calendar (Google/Exchange accounts added there) when Calendar access is allowed; the event is matched by time and meeting link. Unit-tested, including upgrading an existing v1 database. Not yet run against a real calendar (needs the user's permission).
-  - *Other Macs:* whisper.cpp, ggml and libomp are bundled in the app (`scripts/bundle-whisper.sh`); verified transcribing the test call in 3.1 s on the GPU with Homebrew blocked. The model downloads in-app (574 MB, size and SHA-256 checked). Settings → Setup shows what a Mac has. `scripts/package.sh` makes the zip; `docs/INSTALL.md` is the guide. Apple Silicon only; live transcription needs macOS 26.
-- **Review and end-to-end check (2026-11-26):** three independent code reviews; confirmed defects fixed with regression tests (503 unit tests pass). The real app was driven end to end with a debug-only hook (`open build/PersonalCoach.app --args --pc-test-record 45`, add `--pc-test-quit-during` to quit mid-recording) while the test call played through the speakers.
-  - Verified in the real app: mic and system-audio capture, live transcript on both tracks (all segments final), recording file finalized and playable, batch transcript after the call, Whisper starts and stops with the recording, quit during a recording finalizes first, orphaned whisper-server cleaned up at launch, elapsed timer, main window opens on record. Batch Whisper on the test call: 0.3% WER.
-  - Biggest find: recordings had never been finalized (inherited from MeetingCapture). ScreenCaptureKit idle frames were appended to AVAssetWriter, which then failed; every MP4 lacked its index and post-processing silently skipped it.
-  - Not verified: permission prompts and the menu bar icon from the user's side, Teams auto-detection, mic device switching, second monitor/full screen. Known limitation: without headphones the mic also hears the other side, so their words appear under "You" too (no echo cancellation).
-  - App log: `~/Library/Logs/PersonalCoach/app.log`.
-- **Phase 1 spike: done.** See [PHASE1-SPIKE.md](PHASE1-SPIKE.md). Recommendation: Apple SpeechAnalyzer for live text, Whisper q5 turbo + vocabulary prompt for the authoritative text, ~8B local LLM.
-  Addendum: DictationTranscriber rejected (4.5% WER, 4 finals per call); Apple Foundation Models is a viable light extractor (4/5 recall, ~2 s). `WhisperTranscriber` binary lookup fixed (`whisper-cli`).
+- **Use:** personal productivity only. No consent prompts, no app review, no cloud models. Data is not exposed as an MCP server.
+- **Slack:** DMs (one-to-one and group), direct mentions, @here and @channel, and your own replies. The whole thread is kept for context.
+- **Gmail:** everything except Promotions and Social, plus mail you sent. Jira, Salesforce and Gong notifications are therefore kept: Gmail files them under Updates.
+- **Calendar, Zoom, CRM and knowledge:** through MCP servers you'll provide.
+- **Calls:** Zoom, Teams, Meet, Chime, Slack huddles, Webex. Real-time names from the call app's captions and active speaker where it shows them; Zoom names after the call.
+- **Screen:** a screenshot every 10 s of the shared screen, or the call app's window when nobody shares. A duplicate is stored as a pointer to its first copy, found by image fingerprint and screen text across the whole meeting. No video file. Password managers are never on screen in meetings, so nothing is excluded.
+- **Languages:** detected per line among English, French and German. Live text uses the best local engine. Apple's on-device translation both ways, original beside translation.
+- **Suggestions:** every 15 s, shown as they arrive. Answers draw on knowledge MCP servers through iConnect. iBrain talks only to project apps. Action items are stored locally.
+- **Dictation:** hold ⌥Space. Text is typed into the app you're in and saved as a note.
+- **Data:** kept with no expiry. Encrypted with your passphrase, plus a recovery key. Calls are recorded even before you unlock. Encrypted backups go to a local folder.
+- **Portability:** macOS only for now. Only iOSService and iShow use macOS.
 
 ## Phases
 
-| # | Phase | Done when |
-|---|---|---|
-| 0 | Foundations: event bus, logger, unified schema (Event, Message, TranscriptSegment, ActionItem, Person, CoachingNote), migrate old history | App builds, tests pass, old recordings still show |
-| 1 | Streaming transcription: protocol with partial/final segments, separate mic/system tracks, Apple Speech + whisper.cpp sliding window, batch Whisper as accuracy pass | Live text within ~2s during a Teams call |
-| 2 | Live display: second-screen SwiftUI window, speaker colors, pause, recording indicator | A real call runs with the window full-screen on the other monitor |
-| 3 | Local action-item extraction: `LocalLLMService` behind the summarizer protocol, rolling cadence, structured items (owner, due, source, confidence, status, timestamp), accept/edit/dismiss | Items appear during the call and can be corrected in one click |
-| 4 | Hotkeys and quick capture: global push-to-talk, clipboard, notifications (port of voice-to-text-mac) | Cmd+Shift+V dictation works in any app |
-| 5 | Broader detection: Zoom, Meet, Slack huddles, Calendar signal, per-app toggles | Each app starts/stops capture automatically |
-| 6 | Slack and Gmail ingestion: read-only OAuth, tokens in Keychain, unified timeline | A commitment in Slack and in email both appear in the item list |
-| 7 | Cross-source intelligence: dedupe, two-way commitments, stale reminders, FTS search, local Q&A | Same task from three sources shows as one item |
-| 8 | Coaching: talk ratio, fillers, pace, interruptions, question counts, WSS discovery coverage, live nudges, scorecard | Every call gets a scorecard |
-| 9 | Follow-ups and sync: draft recaps (never auto-sent), optional Jira/Tasks/Calendar sync with confirm | Drafts appear after each meeting; nothing leaves without a click |
-| 10 | Hardening: retention, per-source pause, redaction, audit log, encrypted store, crash recovery, signing | Runs all day without disrupting a call |
+The old single app keeps working until the switch-over in Phase 5. Phase 6 can run alongside Phases 3–5 once Phase 2 is done.
 
-Estimate: 10-14 weeks for one person; Phases 0-3 give a useful tool in 4-6 weeks.
+| # | Phase | Apps | Done when |
+|---|---|---|---|
+| 1 | Foundations | all | All seven processes start from one signed app at login and report health. A message crosses the channel in under 5 ms. Audio streams from Swift to Python with under 50 ms delay. The app installs on a Mac without Homebrew |
+| 2 | Encrypted store | iStore | Today's database imports with every row. Nothing is readable without the passphrase or recovery key. Writes work while locked. A backup restores into an empty folder. The store's behaviour from today's tests holds |
+| 3 | Capture moves out | iOSService, iCapture | On real Zoom and Meet calls: two audio tracks, a screenshot every 10 s of the shared screen or call window with duplicates marked, and captions with names stored. Only iOSService appears in Privacy settings |
+| 4 | Three languages and translation | iParse, iOSService | English WER on the test call stays at or below 1.5%. French and German WER below 8% on public test sets. Language detected per line. Translation on screen within 2 s of each final line. Screen text stored for each new screenshot. Dictation types into any app |
+| 5 | Switch-over | iShow | A real call runs entirely on the new apps, with the original beside the translation. Unlock and recovery work. The old single app is removed |
+| 6 | Mail, Slack, calendar, Zoom | iConnect, iStore | A day of Gmail and Slack matches the filter rules exactly, checked against counts in Gmail and Slack. Calendar events match meetings. Zoom names arrive after calls |
+| 7 | Live suggestions | iBrain, iShow, iConnect | On the reference calls: suggestions every 15 s, on screen within 1 s of being made. At least 4 of 5 reference action items found with the right owner. Answers name their source. Live text keeps up while the model runs |
+| 8 | Who said what | iParse, iBrain, iStore | Several remote speakers are told apart and named. One person is linked across Slack, email, calendar and captions. Meeting chat is stored with its senders |
+| 9 | Home app and cross-source intelligence | iShow, iBrain | The same task from a call, Slack and email shows as one item. Commitments in both directions, with reminders when stale. A brief before each calendar meeting. A daily digest. Search and Q&A over history |
+| 10 | Coaching | iBrain, iShow | Every call gets a scorecard: talk ratio, pace, filler words in three languages, interruptions, questions, WSS discovery coverage. Live nudges |
+| 11 | Follow-ups and hardening | all | Drafts after each meeting, created only after approval. Runs all day through long calls, mic switches and a second monitor. Crash recovery, per-source pause, redaction, export, a log of everything that left the Mac |
+
+### 1. Foundations
+- Repository: `swift/` (iOSService, iShow), `python/` (one package per app plus shared code), `proto/` (message formats). Today's Swift package stays buildable until Phase 5.
+- Local channel: gRPC on Unix sockets, versioned protobuf contracts, a per-session token between apps.
+- Python inside the bundle: a relocatable runtime with locked dependencies; every native library signed.
+- launchd agents for the background apps; health reports shown by a stub iShow.
+- Tests: pytest for the Python apps beside the Swift harness, one script runs both.
+- Logs: one file per app in one folder, never transcript or message text.
+
+### 2. Encrypted store (iStore)
+- Schema v3: today's tables plus `identity`, `source`, `thread`, `message_party`, `suggestion`, `translation`, `screen_text`, `media` (with `duplicate_of`), `summary`, `coaching_metric`. Migrations.
+- Search: FTS5 over segments, messages and screen text. A vector index with a small local embedding model.
+- Encryption: SQLCipher for the database, AES-GCM per media file. The data key is wrapped by your passphrase (Argon2id) and by a recovery key shown once at setup. While locked, new data goes into a spool sealed with a public key and is moved in after unlock.
+- Backups: an encrypted snapshot to a local folder after each meeting and daily, with a tested restore.
+- Standard functions over the channel: save, query, search, subscribe.
+- Import today's database and recordings.
+
+### 3. Capture moves out (iOSService, iCapture)
+- Spike first: finding the shared screen and reading captions and speaker names in each of the six call apps.
+- iOSService: move today's ScreenCaptureKit, AVAudioEngine, Core Audio activity, window titles, permissions and Apple speech code. Add screenshots, the Accessibility reader, Vision OCR, Translation, hotkey and typing, notifications.
+- iCapture: port call detection and its tests. Audio frames stamped with the system clock. Screenshots every 10 s, duplicate check, captions and names on the timeline. Everything stored through iStore.
+
+### 4. Three languages and translation (iParse)
+- Port the hybrid transcriber (Apple partials from iOSService, Whisper helper corrects each final line), echo filter, refinement guard, overlap trimming, after-call transcript and glossary, with today's tests.
+- Language detection per line, limited to English, French and German. Apple speech models and Whisper for French and German. A glossary per language.
+- Translation both ways through iOSService (0.5–1 s per sentence measured on this Mac). iParse sets the display pace.
+- OCR for each new, non-duplicate screenshot.
+- Dictation: hold ⌥Space; text typed into the active app and saved as a note.
+- Benchmark on public French and German test sets (downloading them needs your OK) and one real call in each language.
+
+### 5. Switch-over (iShow)
+- iShow reads from the channel and iStore. Live view only during calls, original beside translation. Passphrase unlock and recovery-key setup. Health of all apps. Menu bar, Settings and Setup ported.
+- Import anything the old app recorded since Phase 2, then remove the old app.
+
+### 6. Mail, Slack, calendar, Zoom (iConnect)
+- MCP client and a source registry (server, sign-in, allowed tools, schedule, filter). A stand-in MCP server for tests until your servers arrive.
+- Gmail, Slack and Calendar as in Decisions; Zoom participants and transcripts after calls; CRM records (Salesforce, Gong) for meeting briefs.
+- Polls every 60 s from a cursor, removes duplicates by message ID, stores server credentials encrypted in iStore.
+
+### 7. Live suggestions (iBrain)
+- Local AI model helper (llama.cpp server). Choose between 8B and 14B models by quality, speed and memory beside Whisper on the reference calls.
+- Every 15 s on the latest minutes plus retrieved context: action items with owners, reminders, coaching nudges, answers. Only new ones are sent.
+- Answers: short search phrases go through iConnect to the knowledge servers. The snippets used are kept with the suggestion.
+- Port meeting-to-calendar matching from today's matcher.
+- iShow: suggestions panel; accept, edit or dismiss action items.
+
+### 8. Who said what
+- Separate several remote speakers on the Them track with a local model.
+- Name them from captions and active-speaker labels, Zoom participant lists and calendar attendees.
+- One identity per person across Slack, email, calendar and captions.
+- Meeting chat (Zoom, Teams and others) read from the call app where it shows it, stored with the sender.
+
+### 9. Home app and cross-source intelligence
+- iShow home: meetings, people, search, action items.
+- iBrain: commitments in both directions, duplicates merged across sources, stale reminders, summaries, pre-meeting brief, daily digest, Q&A over history.
+
+### 10. Coaching
+- Per-call metrics, WSS discovery coverage, live nudges and scorecards. Filler words for each language.
+
+### 11. Follow-ups and hardening
+- Follow-up drafts in Gmail or Slack through iConnect after you approve them in iShow. The app never sends. Optional task and calendar entries, each after approval.
+- Redaction of terms you choose (for example account numbers) in stored text.
+- Long meetings, mic switching, second monitor and full screen, all-day running, crash recovery, per-source pause, export, a log of what left the Mac.
 
 ## First steps
 
-1. Phase 0 foundations.
-2. Phase 1 spike: compare Apple Speech vs whisper.cpp (large-v3-turbo) on live mic + system audio, and measure how large a local LLM can run alongside.
+1. Phase 1: repository layout, contracts and the channel. Measure the Swift-to-Python audio stream.
+2. Phase 3 spike in parallel: shared-screen detection and caption reading in Zoom, Teams, Meet, Chime, Slack huddles and Webex. This is the riskiest new capture work.
+3. Phase 2: encrypted iStore and import of today's data.
+
+## Open points
+
+- Your MCP and knowledge servers: address, sign-in, call limits, tool list. Blocks Phase 6 and knowledge answers in Phase 7; a stand-in server covers development until then.
+- Model helpers outside iOSService: drawn this way and assumed in Phase 1, not yet confirmed.
+- Backup folder: on the same disk it won't survive a disk failure or a lost Mac. An external drive or Time Machine would; files stay encrypted either way.
+- Phase 4 needs public French and German test audio downloaded, with your OK at the time.
 
 ## Risks
 
-- Live transcription accuracy/speed: dual backends plus accuracy pass.
-- Local LLM quality: structured output, confidence scores, human confirmation.
-- CPU/battery during calls: cadenced LLM calls, lighter mode.
-- Teams title detection breaking on updates: configurable rules, fixture tests.
-- Slack/Gmail app approval: personal OAuth apps first; check Workato policy before connecting work accounts.
-- Consent/legal: visible indicator, easy pause, consent banner, employer policy.
+- **Call apps differ and change:** shared-screen and caption reading break on updates. Per-app adapters with fixture tests; fall back to the call window and names after the call.
+- **GPU and memory:** Whisper, the AI model, Apple speech and translation share 36 GB with the call app. iParse has priority; iBrain skips a cycle when behind. Measured in Phase 7.
+- **Python rewrite:** regressions in the transcription pipeline. Port today's tests first; the old app stays until the switch-over.
+- **Lost keys:** forgetting both the passphrase and the recovery key loses all data by design.
+- **Seven processes:** version mismatch between apps. Versioned contracts; one bundle ships them together.
+- **MCP call volume:** polling every 60 s. Cursors and one search per poll; the interval adapts to server limits.
+- **Data leaving the Mac:** search phrases for answers. Phrases only, never transcript text, and each one logged.
+- **Recording law:** recording calls without telling participants is a criminal offence in Germany and France and needs everyone's consent in some US states. You've decided this is your call.
