@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PersonalCoach i-apps architecture</title>
+<meta name="claude:search" content="A brief architecture block diagram of the PersonalCoach Mac assistant as six apps (iCapture, iParse, iConnect, iStore, iBrain, iShow) on one macOS layer, iOSService. Labelled arrows show the live transcript and translation path, message sync from MCP servers, and the one way data leaves the Mac. Below it, a compact table of the local SQLite data model. Also called a system context or service architecture diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--band:#0c2c4b;--ink:#fff;--mute:rgba(255,255,255,.72);--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(255,255,255,.18)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.band.alt{background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-weight:400;font-size:26px;line-height:1.15;margin:0 0 16px}
+p.lede{color:var(--mute);max-width:70ch;margin:0 0 24px}
+a{color:var(--sky)}
+.scroll{overflow-x:auto}figure{margin:0}
+figure svg{display:block;width:100%;min-width:900px;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:12px;max-width:80ch}
+.hint{display:none;color:var(--mute);font-size:13px;margin:0 0 8px}@media(max-width:1000px){.hint{display:block}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:14px;border-radius:3px;display:inline-block}
+.sw.p{background:rgba(143,211,255,.08);border:1.5px dashed var(--sky)}
+.sw.n{border:1.5px dashed rgba(255,255,255,.5)}.sw.k{border:1.5px dashed var(--pink)}
+.bx{stroke-width:1.5}.bx.in{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.5)}
+.bx.p{fill:rgba(143,211,255,.08);stroke:#8fd3ff;stroke-dasharray:6 3}
+.bx.n{fill:none;stroke:rgba(255,255,255,.55);stroke-dasharray:3 3}.bx.x{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.4)}
+.chip{fill:rgba(10,37,64,.6);stroke:rgba(143,211,255,.6)}
+.edge{fill:none;stroke:#ff5c8a;stroke-width:1.5;stroke-dasharray:8 5}
+.t{fill:#fff;font:600 13px "Hanken Grotesk",sans-serif}
+.s{fill:rgba(255,255,255,.7);font:400 11.5px "Hanken Grotesk",sans-serif}.s.c{fill:#fff;font-size:11px}
+.k{fill:rgba(255,255,255,.55);font:400 10.5px "Hanken Grotesk",sans-serif}
+.tag{fill:#8fd3ff;font:600 11px "Hanken Grotesk",sans-serif}
+.al{fill:rgba(255,255,255,.75);font:400 11px "Hanken Grotesk",sans-serif}
+.pkt{fill:#ff5c8a;font:600 11px "Hanken Grotesk",sans-serif}.pkt.big{font-size:13px}
+.ar{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3}.ar.pk{stroke:#ff5c8a;stroke-width:1.6}
+.hd{fill:rgba(255,255,255,.75)}.hdp{fill:#ff5c8a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sky);font-size:13px}td.ph{white-space:nowrap;font-weight:600}
+code{font-size:14px;color:#c9e9ff;overflow-wrap:anywhere}
+ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.rules li{margin:0 0 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sky)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band"><div class="wrap">
+<h1>Six apps on one macOS layer, one way out of the Mac</h1>
+<p class="lede">Five apps hold the logic in Python. iShow, the home app, is Swift. iOSService is the only code that calls macOS and holds every permission. iConnect is the only app that reaches the internet, and the only thing it sends out is a draft you approved.</p>
+<div class="legend"><span><i class="sw p"></i>Partly built today</span><span><i class="sw n"></i>New</span><span><i class="sw k"></i>Mac boundary and what leaves it</span></div>
+<p class="hint">Scroll sideways to see the whole diagram.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 1240 820" role="img" aria-label="PersonalCoach as seven processes on one Mac. iCapture takes audio, key frames and captions from iOSService and passes them to iParse, which streams live text and translation to iShow, saves segments in iStore and sends final segments to iBrain. iBrain reads context from iStore, writes action items and sends suggestions to iShow every 15 seconds. iConnect polls Gmail, Slack, Calendar, Zoom and CRM MCP servers every 60 seconds and writes filtered messages to iStore; only drafts you approve leave the Mac. iOSService is the only code that calls macOS.">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hdp"/></marker></defs>
+<rect class="bx x" x="40" y="22" width="400" height="56" rx="7"/>
+<text class="t" x="52" y="43">MCP servers on the internet</text>
+<text class="s" x="52" y="61">Gmail · Slack · Google Calendar · Zoom · Salesforce · Gong</text>
+<rect class="edge" x="20" y="100" width="1200" height="705" rx="12"/>
+<text class="pkt big" x="1200" y="124" text-anchor="end">Your Mac</text>
+<rect class="bx n" x="40" y="175" width="230" height="160" rx="7"/>
+<text class="t" x="52" y="196">iConnect</text>
+<text class="k" x="258" y="196" text-anchor="end">Python</text>
+<text class="s" x="52" y="214">MCP client: Gmail, Slack,</text>
+<text class="s" x="52" y="229">Google Calendar, Zoom, CRM</text>
+<text class="s" x="52" y="244">polls every 60 s from a cursor</text>
+<text class="s" x="52" y="259">filters before storing</text>
+<text class="s" x="52" y="274">makes drafts you approve</text>
+<text class="tag" x="52" y="325">new</text>
+<rect class="bx p" x="340" y="175" width="240" height="160" rx="7"/>
+<text class="t" x="352" y="196">iStore</text>
+<text class="k" x="568" y="196" text-anchor="end">Python</text>
+<text class="s" x="352" y="214">only writer of the SQLite file</text>
+<text class="s" x="352" y="229">standard functions for every app</text>
+<text class="s" x="352" y="244">full-text and vector search</text>
+<text class="s" x="352" y="259">audio and key frames on disk</text>
+<text class="s" x="352" y="274">keeps everything, no expiry</text>
+<text class="tag" x="352" y="325">partly built: today's store</text>
+<rect class="bx n" x="650" y="175" width="230" height="160" rx="7"/>
+<text class="t" x="662" y="196">iBrain</text>
+<text class="k" x="868" y="196" text-anchor="end">Python</text>
+<text class="s" x="662" y="214">local models only</text>
+<text class="s" x="662" y="229">every 15 s: action items,</text>
+<text class="s" x="662" y="244">reminders, nudges, answers</text>
+<text class="s" x="662" y="259">matches meeting to calendar</text>
+<text class="s" x="662" y="274">matches names to captions</text>
+<text class="s" x="662" y="289">summaries · briefs · digests</text>
+<text class="tag" x="662" y="325">new</text>
+<rect class="bx p" x="950" y="175" width="250" height="360" rx="7"/>
+<text class="t" x="962" y="196">iShow</text>
+<text class="k" x="1188" y="196" text-anchor="end">Swift</text>
+<text class="s" x="962" y="214">home app with the full UI</text>
+<text class="s" x="962" y="229">live only during calls:</text>
+<text class="s" x="962" y="244">original beside translation</text>
+<text class="s" x="962" y="259">suggestions as they arrive</text>
+<text class="s" x="962" y="274">action items · meetings</text>
+<text class="s" x="962" y="289">people · search</text>
+<text class="s" x="962" y="304">coaching scorecards</text>
+<text class="s" x="962" y="319">approve drafts</text>
+<text class="s" x="962" y="334">settings · health of all apps</text>
+<text class="tag" x="962" y="525">partly built: today's window</text>
+<rect class="bx p" x="40" y="395" width="230" height="140" rx="7"/>
+<text class="t" x="52" y="416">iCapture</text>
+<text class="k" x="258" y="416" text-anchor="end">Python</text>
+<text class="s" x="52" y="434">spots calls: Zoom, Teams, Meet,</text>
+<text class="s" x="52" y="449">Chime, Slack huddles, Webex</text>
+<text class="s" x="52" y="464">audio You · Them, system clock</text>
+<text class="s" x="52" y="479">key frames of the whole screen</text>
+<text class="s" x="52" y="494">captions and speaker names</text>
+<text class="tag" x="52" y="525">partly built: today's recorder</text>
+<rect class="bx p" x="340" y="395" width="240" height="140" rx="7"/>
+<text class="t" x="352" y="416">iParse</text>
+<text class="k" x="568" y="416" text-anchor="end">Python</text>
+<text class="s" x="352" y="434">detects language: EN · FR · DE</text>
+<text class="s" x="352" y="449">live text: best local engine</text>
+<text class="s" x="352" y="464">FR/DE → EN: Whisper large-v3</text>
+<text class="s" x="352" y="479">EN → FR/DE: second engine</text>
+<text class="s" x="352" y="494">speakers · echo · screen text</text>
+<text class="tag" x="352" y="525">partly built: today's live text</text>
+<rect class="bx p" x="40" y="585" width="1160" height="105" rx="7"/>
+<text class="t" x="52" y="606">iOSService</text>
+<text class="k" x="1188" y="606" text-anchor="end">Swift</text>
+<text class="s" x="52" y="624">the only code that calls macOS; every app goes through it · holds every macOS permission: Microphone, Screen &amp; System Audio, Accessibility</text>
+<rect class="chip" x="52" y="637" width="118" height="24" rx="5"/><text class="s c" x="111" y="653" text-anchor="middle">Core Audio</text>
+<rect class="chip" x="178" y="637" width="118" height="24" rx="5"/><text class="s c" x="237" y="653" text-anchor="middle">ScreenCaptureKit</text>
+<rect class="chip" x="304" y="637" width="118" height="24" rx="5"/><text class="s c" x="363" y="653" text-anchor="middle">AVAudioEngine</text>
+<rect class="chip" x="430" y="637" width="118" height="24" rx="5"/><text class="s c" x="489" y="653" text-anchor="middle">Accessibility</text>
+<rect class="chip" x="556" y="637" width="118" height="24" rx="5"/><text class="s c" x="615" y="653" text-anchor="middle">Speech</text>
+<rect class="chip" x="682" y="637" width="118" height="24" rx="5"/><text class="s c" x="741" y="653" text-anchor="middle">Vision OCR</text>
+<rect class="chip" x="808" y="637" width="118" height="24" rx="5"/><text class="s c" x="867" y="653" text-anchor="middle">Translation</text>
+<rect class="chip" x="934" y="637" width="118" height="24" rx="5"/><text class="s c" x="993" y="653" text-anchor="middle">Keychain</text>
+<rect class="chip" x="1060" y="637" width="118" height="24" rx="5"/><text class="s c" x="1119" y="653" text-anchor="middle">Notifications</text>
+<text class="tag" x="52" y="680">partly built: today's capture and speech code moves here</text>
+<rect class="bx in" x="40" y="730" width="300" height="52" rx="7"/>
+<text class="t" x="52" y="751">Call apps</text>
+<text class="s" x="52" y="769">Zoom · Teams · Meet · Chime · Huddles · Webex</text>
+<path class="ar" d="M190,730 L190,690" marker-end="url(#h)"/>
+<rect class="bx in" x="380" y="730" width="180" height="52" rx="7"/>
+<text class="t" x="392" y="751">Mic &amp; speakers</text>
+<text class="s" x="392" y="769">You · Them</text>
+<path class="ar" d="M470,730 L470,690" marker-end="url(#h)"/>
+<rect class="bx in" x="600" y="730" width="180" height="52" rx="7"/>
+<text class="t" x="612" y="751">Whole screen</text>
+<text class="s" x="612" y="769">every display</text>
+<path class="ar" d="M690,730 L690,690" marker-end="url(#h)"/>
+<rect class="bx in" x="820" y="730" width="220" height="52" rx="7"/>
+<text class="t" x="832" y="751">Captions &amp; names</text>
+<text class="s" x="832" y="769">shown in the call app</text>
+<path class="ar" d="M930,730 L930,690" marker-end="url(#h)"/>
+<path class="ar" d="M90,78 L90,175" marker-end="url(#h)"/>
+<text class="al" x="98" y="140" text-anchor="start">polled every 60 s</text>
+<path class="ar pk" d="M230,175 L230,78" marker-end="url(#hp)"/>
+<text class="al pkt" x="238" y="140" text-anchor="start">drafts you approved</text>
+<path class="ar" d="M270,255 L340,255" marker-end="url(#h)"/>
+<text class="al" x="305" y="247" text-anchor="middle">filtered</text>
+<text class="al" x="305" y="272" text-anchor="middle">messages</text>
+<path class="ar" d="M580,255 L650,255" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="615" y="247" text-anchor="middle">context</text>
+<text class="al" x="615" y="272" text-anchor="middle">items</text>
+<path class="ar" d="M880,255 L950,255" marker-end="url(#h)"/>
+<text class="al" x="915" y="247" text-anchor="middle">every 15 s</text>
+<path class="ar" d="M460,175 L460,158 L1075,158 L1075,175" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="770" y="151" text-anchor="middle">history · search · edits · approvals</text>
+<path class="ar" d="M270,450 L340,450" marker-end="url(#h)"/>
+<text class="al" x="305" y="442" text-anchor="middle">audio +</text>
+<text class="al" x="305" y="467" text-anchor="middle">key frames</text>
+<path class="ar" d="M580,500 L950,500" marker-end="url(#h)"/>
+<text class="al" x="765" y="492" text-anchor="middle">live text + translation, paced by iParse</text>
+<path class="ar" d="M580,420 L765,420 L765,335" marker-end="url(#h)"/>
+<text class="al" x="773" y="380" text-anchor="start">final segments</text>
+<path class="ar" d="M460,395 L460,335" marker-end="url(#h)"/>
+<text class="al" x="468" y="370" text-anchor="start">segments · translations · screen text</text>
+<path class="ar" d="M155,585 L155,535" marker-end="url(#h)"/>
+<text class="al" x="163" y="565" text-anchor="start">audio · frames · captions</text>
+<path class="ar" d="M460,535 L460,585" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="468" y="565" text-anchor="start">Apple speech · OCR · translation</text>
+</svg>
+</div><figcaption>The apps talk over a local channel on this Mac (proposed: gRPC over Unix sockets, with versioned message formats). launchd keeps them running with iShow closed. Every timestamp comes from the system clock. Models (Whisper, translation, the AI model) are downloaded once and checked. Earlier pages: <a href="https://claude.ai/artifact/PH8aS6PfngDs6Xtpwy1ch2">target architecture</a>, <a href="https://claude.ai/artifact/A4CwknkDeU6ZMvTxkzVNfr">first split proposal</a>.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>What iStore keeps</h2>
+<table class="stack"><thead><tr><th>Group</th><th>Tables</th><th>What it answers</th></tr></thead><tbody>
+<tr><td class="ph">People</td><td><code>person</code>, <code>identity</code> (email, Slack ID, Zoom name, caption name)</td><td>One person across mail, Slack, calendar and call captions</td></tr>
+<tr><td class="ph">Messages</td><td><code>source</code> (with sync cursor), <code>thread</code>, <code>message</code>, <code>message_party</code> (from, to, cc, mention)</td><td>Your DMs, mentions and replies; mail to you and from you, with Gmail's category</td></tr>
+<tr><td class="ph">Meetings</td><td><code>meeting</code>, <code>meeting_participant</code></td><td>Which call, which calendar event, who was invited and who spoke</td></tr>
+<tr><td class="ph">Capture</td><td><code>media</code> (audio, key frame), <code>segment</code>, <code>translation</code>, <code>screen_text</code></td><td>What was said, in which language, by whom; what was on screen</td></tr>
+<tr><td class="ph">Intelligence</td><td><code>suggestion</code>, <code>action_item</code>, <code>summary</code>, <code>coaching_metric</code></td><td>What you owe, what you're owed, what was suggested and what you did with it</td></tr>
+</tbody></table>
+<ul class="rules">
+<li>Times are UTC milliseconds from the system clock, with the meeting's time zone kept beside them.</li>
+<li>Derived rows (text, translations, items) record the model that made them and link back to the raw row. Nothing overwrites raw data.</li>
+<li>Full-text search covers segments, messages and screen text. A vector index over the same text feeds iBrain's answers.</li>
+</ul>
+</div></section>
+</body></html>
