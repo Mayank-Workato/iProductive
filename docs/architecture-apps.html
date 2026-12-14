@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PersonalCoach as cooperating apps</title>
+<meta name="claude:search" content="An architecture diagram of the PersonalCoach Mac app split into six cooperating processes in one install, connected through a central hub service. Each box shows what the process does, which permissions or data it alone holds, and when it is split out, with a table of the apps, how they communicate and the order of the split. Also called a process architecture or service decomposition diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's map, calm and exact; companion to the target-architecture page.
+   IDEA: the same atlas plate, now showing the territory divided into separate processes around one hub.
+   PICTURE: one install box inside the Mac, six process blocks wired to Coach Core, outside services below.
+   COLOUR and TYPE: deep sea ground, sky for what exists, white dashes for what is planned, signal pink only where data leaves; Hanken Grotesk.
+   LAYOUT: three strips on one axis: diagram (tallest), the six apps, how they talk and the split order. */
+:root{color-scheme:dark;--bg:#0a2540;--band:#0c2c4b;--ink:#fff;--mute:rgba(255,255,255,.72);--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(255,255,255,.18)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.band.alt{background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-weight:400;font-size:26px;line-height:1.15;margin:0 0 16px}
+p.lede{color:var(--mute);max-width:70ch;margin:0 0 24px}
+a{color:var(--sky)}
+.scroll{overflow-x:auto}figure{margin:0}
+figure svg{display:block;width:100%;min-width:900px;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:12px;max-width:80ch}
+.hint{display:none;color:var(--mute);font-size:13px;margin:0 0 8px}@media(max-width:1000px){.hint{display:block}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:14px;border-radius:3px;display:inline-block}
+.sw.b{background:rgba(143,211,255,.2);border:1.5px solid var(--sky)}.sw.p{background:rgba(143,211,255,.08);border:1.5px dashed var(--sky)}
+.sw.n{border:1.5px dashed rgba(255,255,255,.5)}.sw.k{border:1.5px dashed var(--pink)}
+.bx{stroke-width:1.5}.bx.in{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.5)}
+.bx.b{fill:rgba(143,211,255,.18);stroke:#8fd3ff}.bx.p{fill:rgba(143,211,255,.08);stroke:#8fd3ff;stroke-dasharray:6 3}
+.bx.n{fill:none;stroke:rgba(255,255,255,.55);stroke-dasharray:3 3}.bx.x{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.4)}
+.bx.pk{fill:rgba(255,92,138,.08);stroke:#ff5c8a}.bx.kit{fill:rgba(143,211,255,.06);stroke:rgba(143,211,255,.55)}
+.bundle{fill:rgba(255,255,255,.02);stroke:rgba(143,211,255,.45);stroke-width:1.2}
+.chip{fill:rgba(10,37,64,.6);stroke:rgba(143,211,255,.6)}
+.edge{fill:none;stroke:#ff5c8a;stroke-width:1.5;stroke-dasharray:8 5}
+.t{fill:#fff;font:600 13px "Hanken Grotesk",sans-serif}
+.s{fill:rgba(255,255,255,.7);font:400 11.5px "Hanken Grotesk",sans-serif}.s.c{fill:#fff;font-size:11px}
+.k{fill:rgba(255,255,255,.55);font:400 10.5px "Hanken Grotesk",sans-serif}
+.tag{fill:#8fd3ff;font:600 11px "Hanken Grotesk",sans-serif}
+.hdr{fill:#8fd3ff;font:600 12px "Hanken Grotesk",sans-serif}
+.al{fill:rgba(255,255,255,.75);font:400 11px "Hanken Grotesk",sans-serif}
+.pkt{fill:#ff5c8a;font:600 11px "Hanken Grotesk",sans-serif}.pkt.big{font-size:13px}
+.ar{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3}.ar.pk{stroke:#ff5c8a;stroke-width:1.6}
+.hd{fill:rgba(255,255,255,.75)}.hdp{fill:#ff5c8a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sky);font-size:13px}td.ph{white-space:nowrap;font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute)}
+ol{margin:0;padding-left:1.2em}ol li{margin:0 0 12px}ol b{font-weight:600}
+ul.costs{margin:0;padding-left:1.1em;color:var(--mute)}ul.costs li{margin:0 0 8px}
+code{font-size:14px;color:#c9e9ff;overflow-wrap:anywhere}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sky)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band"><div class="wrap">
+<h1>Six apps, one install, one hub that owns the data</h1>
+<p class="lede">PersonalCoach split into cooperating processes. Each one holds only the permissions or data it needs. They talk only through Coach Core, the single writer of the database. Only Inbox Sync reaches the internet, and only the Coach app sends anything out, when you click.</p>
+<div class="legend"><span><i class="sw b"></i>Built</span><span><i class="sw p"></i>Partly built</span><span><i class="sw n"></i>Planned</span><span><i class="sw k"></i>Mac boundary and anything leaving it</span></div>
+<p class="hint">Scroll sideways to see the whole diagram.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 1240 850" role="img" aria-label="PersonalCoach split into six cooperating apps in one install: Recorder, Live Display, Quick Capture, Inbox Sync, Coach Brain and the Coach app all talk through Coach Core, which alone writes the database; only Inbox Sync reaches the internet and only the Coach app sends anything out, on your click.">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hdp"/></marker></defs>
+<rect class="edge" x="20" y="20" width="1200" height="720" rx="12"/>
+<text class="pkt big" x="38" y="44">Your Mac</text>
+<rect class="bundle" x="195" y="58" width="1005" height="662" rx="10"/>
+<text class="hdr" x="213" y="80">PersonalCoach.app · one install, six processes</text>
+<rect class="bx kit" x="213" y="92" width="969" height="40" rx="6"/>
+<text class="t" x="227" y="117">PersonalCoachKit</text>
+<text class="s" x="345" y="117">shared Swift package compiled into every app: models · AppEvent · Core client · database schema</text>
+<text class="hdr" x="38" y="160">On this Mac</text>
+<rect class="bx in" x="38" y="172" width="140" height="44" rx="7"/>
+<text class="t" x="50" y="193">Keyboard</text>
+<text class="s" x="50" y="211">hotkey, voice</text>
+<rect class="bx in" x="38" y="256" width="140" height="44" rx="7"/>
+<text class="t" x="50" y="277">Call apps</text>
+<text class="s" x="50" y="295">Zoom, Meet, Chime…</text>
+<rect class="bx in" x="38" y="312" width="140" height="44" rx="7"/>
+<text class="t" x="50" y="333">Mic &amp; call audio</text>
+<text class="s" x="50" y="351">You · Them</text>
+<rect class="bx in" x="38" y="368" width="140" height="44" rx="7"/>
+<text class="t" x="50" y="389">macOS Calendar</text>
+<text class="s" x="50" y="407">events, attendees</text>
+<rect class="bx n" x="215" y="160" width="230" height="74" rx="7"/>
+<text class="t" x="227" y="181">Quick Capture</text>
+<text class="k" x="433" y="181" text-anchor="end">menu bar</text>
+<text class="s" x="227" y="199">push-to-talk dictation</text>
+<text class="tag" x="227" y="224">split: P4 · optional</text>
+<rect class="bx b" x="215" y="250" width="230" height="160" rx="7"/>
+<text class="t" x="227" y="271">Recorder</text>
+<text class="k" x="433" y="271" text-anchor="end">menu bar</text>
+<text class="s" x="227" y="289">detects calls in any app</text>
+<text class="s" x="227" y="304">records, transcribes live</text>
+<text class="s" x="227" y="319">holds: mic · screen &amp; audio ·</text>
+<text class="s" x="227" y="334">speech · calendar</text>
+<text class="s" x="227" y="349">no internet</text>
+<text class="tag" x="227" y="400">built today, with Live Display</text>
+<rect class="bx n" x="215" y="520" width="230" height="104" rx="7"/>
+<text class="t" x="227" y="541">Inbox Sync</text>
+<text class="k" x="433" y="541" text-anchor="end">background</text>
+<text class="s" x="227" y="559">Slack · Gmail, read-only</text>
+<text class="s" x="227" y="574">holds: OAuth tokens · internet</text>
+<text class="s" x="227" y="589">no mic, no screen</text>
+<text class="tag" x="227" y="614">split: P6</text>
+<rect class="bx p" x="545" y="270" width="250" height="190" rx="7"/>
+<text class="t" x="557" y="291">Coach Core · the hub</text>
+<text class="k" x="783" y="291" text-anchor="end">background</text>
+<text class="s" x="557" y="309">only writer of the database</text>
+<text class="s" x="557" y="324">event bus across processes</text>
+<text class="s" x="557" y="339">search · live stream</text>
+<text class="s" x="557" y="354">talks to everyone over XPC</text>
+<text class="tag" x="557" y="450">today a library; a service later</text>
+<rect class="bx b" x="900" y="160" width="270" height="74" rx="7"/>
+<text class="t" x="912" y="181">Live Display</text>
+<text class="k" x="1158" y="181" text-anchor="end">window</text>
+<text class="s" x="912" y="199">second screen · nudges later</text>
+<text class="tag" x="912" y="224">built today, inside Recorder</text>
+<rect class="bx n" x="900" y="270" width="270" height="170" rx="7"/>
+<text class="t" x="912" y="291">Coach</text>
+<text class="k" x="1158" y="291" text-anchor="end">main app</text>
+<text class="s" x="912" y="309">action items: accept · edit · dismiss</text>
+<text class="s" x="912" y="324">meeting history · people · search</text>
+<text class="s" x="912" y="339">scorecards · draft review</text>
+<text class="s" x="912" y="354">settings and setup</text>
+<text class="s" x="912" y="369">holds: the send buttons</text>
+<text class="tag" x="912" y="430">split: when Core is a service</text>
+<rect class="bx n" x="545" y="540" width="250" height="110" rx="7"/>
+<text class="t" x="557" y="561">Coach Brain</text>
+<text class="k" x="783" y="561" text-anchor="end">background</text>
+<text class="s" x="557" y="579">local AI: items, summaries,</text>
+<text class="s" x="557" y="594">coaching, dedupe, Q&amp;A</text>
+<text class="s" x="557" y="609">holds: AI model (~10 GB RAM)</text>
+<text class="s" x="557" y="624">pauses during calls if needed</text>
+<text class="tag" x="557" y="640">split: P3, from day one</text>
+<rect class="chip" x="559" y="398" width="72" height="26" rx="5"/><text class="s c" x="595" y="415" text-anchor="middle">SQLite store</text>
+<rect class="chip" x="638" y="398" width="72" height="26" rx="5"/><text class="s c" x="674" y="415" text-anchor="middle">Event bus</text>
+<rect class="chip" x="717" y="398" width="72" height="26" rx="5"/><text class="s c" x="753" y="415" text-anchor="middle">Search</text>
+<rect class="bx x" x="215" y="772" width="230" height="48" rx="7"/>
+<text class="t" x="227" y="793">Slack · Gmail APIs</text>
+<text class="s" x="227" y="811">read-only</text>
+<rect class="bx x" x="545" y="772" width="250" height="48" rx="7"/>
+<text class="t" x="557" y="793">Model files</text>
+<text class="s" x="557" y="811">Whisper, AI model · once</text>
+<rect class="bx pk" x="900" y="772" width="128" height="48" rx="7"/><text class="t" x="912" y="793">Email · Slack</text><text class="s" x="912" y="810">sent by you</text>
+<rect class="bx pk" x="1042" y="772" width="128" height="48" rx="7"/><text class="t" x="1054" y="793">Jira · Tasks · Cal</text><text class="s" x="1054" y="810">synced on confirm</text>
+<path class="ar" d="M178,194 L215,194" marker-end="url(#h)"/>
+<path class="ar" d="M178,278 L215,278" marker-end="url(#h)"/>
+<path class="ar" d="M178,334 L215,334" marker-end="url(#h)"/>
+<path class="ar" d="M178,390 L215,390" marker-end="url(#h)"/>
+<path class="ar" d="M445,330 L545,330" marker-end="url(#h)"/>
+<text class="al" x="495" y="322" text-anchor="middle">segments</text><text class="al" x="495" y="346" text-anchor="middle">&amp; meetings</text>
+<path class="ar" d="M445,196 L620,196 L620,270" marker-end="url(#h)"/>
+<text class="al" x="532" y="190" text-anchor="middle">notes, optional</text>
+<path class="ar" d="M445,572 L500,572 L500,430 L545,430" marker-end="url(#h)"/>
+<text class="al" x="505" y="500" text-anchor="start">messages</text>
+<path class="ar" d="M795,290 L850,290 L850,196 L900,196" marker-end="url(#h)"/>
+<text class="al" x="857" y="250" text-anchor="start">live stream</text>
+<path class="ar" d="M795,355 L900,355" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="848" y="347" text-anchor="middle">data, search</text>
+<path class="ar" d="M670,460 L670,540" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="678" y="505" text-anchor="start">transcripts in · items out</text>
+<path class="ar" d="M330,772 L330,624" marker-end="url(#h)"/>
+<text class="al" x="338" y="700" text-anchor="start">read-only, OAuth</text>
+<path class="ar" d="M670,772 L670,650" marker-end="url(#h)"/>
+<text class="al" x="678" y="712" text-anchor="start">downloaded once, checked</text>
+<path class="ar pk" d="M965,440 L965,772" marker-end="url(#hp)"/>
+<text class="al pkt" x="973" y="600" text-anchor="start">only on your click</text>
+<path class="ar pk" d="M1105,440 L1105,772" marker-end="url(#hp)"/>
+</svg>
+
+</div><figcaption>Every app talks to Coach Core over XPC, a private macOS channel between processes. Other apps may also read the SQLite file directly, read-only; Core is the only process that writes to it. Recorder keeps all the permission-heavy work, so you're asked for each permission once. Companion page: <a href="https://claude.ai/artifact/PH8aS6PfngDs6Xtpwy1ch2">target architecture after all phases</a>.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>The six apps and the hub</h2>
+<table class="stack"><thead><tr><th>App</th><th>Kind</th><th>Holds (and only it)</th><th>Talks to</th><th>Split when</th></tr></thead><tbody>
+<tr><td class="ph">Coach Core</td><td>Background service</td><td>The database (only writer), the event bus, search</td><td>Everyone, over XPC</td><td>Library today; a service when a second process needs data</td></tr>
+<tr><td class="ph">Recorder</td><td>Menu bar app</td><td>Mic, Screen &amp; System Audio, Speech and Calendar permissions. No internet.</td><td>Sends segments and meetings to Core</td><td>Built (with Live Display)</td></tr>
+<tr><td class="ph">Live Display</td><td>Window, second screen</td><td>Nothing</td><td>Reads Core's live stream</td><td>Built, inside Recorder today</td></tr>
+<tr><td class="ph">Coach Brain</td><td>Background worker</td><td>The local AI model (~10 GB of memory)</td><td>Reads transcripts and messages; writes items and notes</td><td>Phase 3, separate from day one</td></tr>
+<tr><td class="ph">Inbox Sync</td><td>Background service</td><td>OAuth tokens and internet access. No mic or screen.</td><td>Writes messages to Core</td><td>Phase 6</td></tr>
+<tr><td class="ph">Coach</td><td>Main window app</td><td>The buttons that send anything out</td><td>Reads, writes and searches through Core</td><td>When Core becomes a service</td></tr>
+<tr><td class="ph">Quick Capture</td><td>Menu bar app, optional</td><td>Its own microphone permission</td><td>Can save notes to Core; works alone too</td><td>Phase 4</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div>
+<h2>How they talk</h2>
+<dl>
+<dt>One shared package</dt><dd><code>PersonalCoachKit</code> holds the contracts every app compiles in: models (<code>StoredSegment</code>, <code>ActionItem</code>, <code>Person</code>), <code>AppEvent</code>, the Core client and the database schema.</dd>
+<dt>Writes and events go through Core</dt><dd>Apps call Core over XPC to publish events, subscribe to the live stream, save data and search. Core is the only writer, so SQLite never sees two writers at once.</dd>
+<dt>Fast reads go direct</dt><dd>The Coach app and Live Display may open the database read-only (SQLite's WAL mode allows readers alongside the writer).</dd>
+<dt>What carries over from today</dt><dd>The in-memory event bus, the swap points (<code>LiveEngine</code>, <code>SegmentRefiner</code>, <code>TranscriptionService</code>, the summarizer) and the single store are already the seams. Only the bus needs a cross-process transport.</dd>
+</dl>
+</div>
+<div>
+<h2>Split in this order</h2>
+<ol>
+<li><b>Now:</b> Recorder and Live Display stay together. They need low latency and share permissions. Core stays a library inside them.</li>
+<li><b>Phase 3:</b> Coach Brain starts as its own background worker. It's the heaviest and riskiest part, and a crash there can't stop a recording.</li>
+<li><b>Phase 6:</b> Inbox Sync starts as its own service, so tokens and internet access never share a process with the mic or screen.</li>
+<li><b>When a second process needs the data:</b> Core becomes a background service, and the main window moves into the Coach app.</li>
+</ol>
+<h2 style="margin-top:28px">What the split costs</h2>
+<ul class="costs">
+<li>macOS grants permissions per app identity: spreading the mic, screen or calendar across helpers means more prompts. They stay in Recorder.</li>
+<li>Interfaces between processes need versioning; debugging crosses process lines.</li>
+<li>Every helper must be signed, and the same Developer ID is needed across all of them for notarization.</li>
+</ul>
+</div>
+</div></section>
+</body></html>
