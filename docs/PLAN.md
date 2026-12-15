@@ -117,6 +117,15 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - Dictation: hold ⌥Space; text typed into the active app and saved as a note.
 - Benchmark on public French and German test sets (downloading them needs your OK) and one real call in each language.
 
+**Status (2026-12-15):** built and tested (48 Python tests); measured on the English test call and on a synthetic call that mixes the three languages. Not yet run on a real call or on public French and German sets.
+- English test call (112 s, `pc-python iparse bench`): Apple alone 1.9% WER, live with Whisper's corrections 1.0% (target 1.5%), after the call 0.3%. Whisper's correction lands 0.9 s (p50) and 1.8 s (p95) after Apple's line.
+- Synthetic call, 8 lines in English, French and German spoken by macOS voices (`spikes/phase4/make_mixed.py`): language right on 8 of 8 lines; WER 4.8% overall (English 5.9%, French 6.5%, German 0%). Synthetic voices are easier than people, so this checks the switching, not real accuracy.
+- Apple's French and German speech models are not installed on this Mac, so Whisper writes those lines and Apple's English engine supplies the timing. Translation shows 0.5 s (p50) after a line; the slowest, 2.6 s, are French and German lines waiting for Whisper. Installing Apple's models (Setup, or `pc-python iparse install-speech fr-FR`) lets those lines be shown and translated at once. Translation models for a call's language pairs load when the call starts.
+- Whisper follows the previous line in its prompt: a French line after an English one came back translated into English. Lines Whisper hears in another language are now decoded again without the previous line.
+- iOSService additions, checked on this Mac: Vision OCR read 3 of 3 test lines in 0.4 s; all six translation pairs are installed (fr→en about 0.8 s cold, 0.25 s warm); ⌥Space hotkey; typing into the active app (needs the Accessibility permission, not yet granted to iOSService).
+- Whisper is now bundled with the new app (`build/next`, 62 MB, signed with the local certificate) and starts from it.
+- Not yet verified: dictation and screen text on a real screen, both need iOSService's permissions; French and German WER on public test sets (download needs your OK).
+
 ### 5. Switch-over (iShow)
 - iShow reads from the channel and iStore. Live view only during calls, original beside translation. Passphrase unlock and recovery-key setup. Health of all apps. Menu bar, Settings and Setup ported.
 - Import anything the old app recorded since Phase 2, then remove the old app.
@@ -163,6 +172,7 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - Model helpers outside iOSService: drawn this way and assumed in Phase 1, not yet confirmed.
 - Backup folder: on the same disk it won't survive a disk failure or a lost Mac. An external drive or Time Machine would; files stay encrypted either way.
 - Phase 4 needs public French and German test audio downloaded, with your OK at the time.
+- Apple's French and German speech models (a download from Apple, started from Setup or `pc-python iparse install-speech`): until then Whisper writes French and German lines a second or two later.
 
 ## Risks
 

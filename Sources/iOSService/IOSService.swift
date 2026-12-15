@@ -9,6 +9,8 @@ final class IOSService: @unchecked Sendable {
     private let tone = ToneGenerator()
     private let activity = ActivityMonitor()
     private let audio = AudioCapture()
+    private lazy var speech = SpeechHub(audio: audio)
+    private let input = InputServices()
 
     init(server: PCServer, paths: PCPaths) {
         self.server = server
@@ -25,6 +27,9 @@ final class IOSService: @unchecked Sendable {
         ScreenAccess.register(server)
         AXReader.register(server)
         SystemServices.register(server)
+        speech.register(server)
+        TextServices.register(server)
+        input.register(server)
         server.handle("test.echo") { body, payload in (["got": body], payload) }
         server.handle("test.tone.start") { [self] body, _ in
             let track = body["track"] as? String ?? "mic"
@@ -55,7 +60,7 @@ final class IOSService: @unchecked Sendable {
     func shutdown() {
         tone.stop()
         let done = DispatchSemaphore(value: 0)
-        Task { await audio.stop(); done.signal() }
+        Task { await speech.stopAll(); await audio.stop(); done.signal() }
         _ = done.wait(timeout: .now() + 2)
     }
 }

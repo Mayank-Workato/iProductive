@@ -52,6 +52,19 @@ printf 'APPL????' > "$H/PkgInfo"
 
 clang -O2 -Wall -Werror -mmacosx-version-min=14.0 -o "$C/MacOS/pc-python" "$PKG/pc-python.c"
 
+echo "--- Whisper helper (iParse runs it)"
+# bundle-whisper.sh rebuilds Helpers/ and Frameworks/ from Homebrew's whisper-cpp (a build-time need only), so
+# it runs on a staging bundle and its output is copied in beside iOSService.app.
+STAGE="$ROOT/build/next/whisper-stage.app"
+rm -rf "$STAGE"
+mkdir -p "$STAGE/Contents"
+"$ROOT/scripts/bundle-whisper.sh" "$STAGE" >/dev/null
+mkdir -p "$C/Frameworks" "$C/Resources/licenses"
+cp "$STAGE/Contents/Helpers/whisper-server" "$STAGE/Contents/Helpers/"libggml-*.so "$C/Helpers/"
+cp "$STAGE/Contents/Frameworks/"*.dylib "$C/Frameworks/"
+cp "$STAGE/Contents/Resources/licenses/"* "$C/Resources/licenses/"
+rm -rf "$STAGE"
+
 echo "--- Python runtime"
 PYR="$C/Resources/python"
 mkdir -p "$PYR/bin" "$PYR/lib"
@@ -118,9 +131,14 @@ for app in istore icapture iparse ibrain iconnect; do
 done
 
 echo "--- Signing (inside out) with \"$IDENTITY\""
-sign() { codesign --force --options runtime --timestamp=none --sign "$IDENTITY" "$@" >/dev/null; }
+sign() {  # quiet unless it fails
+    local out
+    out="$(codesign --force --options runtime --timestamp=none --sign "$IDENTITY" "$@" 2>&1)" || { echo "$out" >&2; return 1; }
+}
 # Extension modules and libraries first.
-find "$PYR" "$A" \( -name '*.so' -o -name '*.dylib' \) -type f -print0 | while IFS= read -r -d '' f; do sign "$f"; done
+find "$PYR" "$A" "$C/Frameworks" "$C/Helpers" -maxdepth 6 \( -name '*.so' -o -name '*.dylib' \) -type f -print0 |
+    while IFS= read -r -d '' f; do sign "$f"; done
+sign --identifier com.personalcoach.whisper-server --entitlements "$ROOT/scripts/helper.entitlements" "$C/Helpers/whisper-server"
 sign --identifier com.personalcoach.python --entitlements "$PKG/python.entitlements" "$PYR/bin/python3.14"
 sign --identifier com.personalcoach.pc-python "$C/MacOS/pc-python"
 sign --entitlements "$PKG/iOSService.entitlements" "$C/Helpers/iOSService.app"

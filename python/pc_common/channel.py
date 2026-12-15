@@ -283,7 +283,9 @@ class Client:
         return self._connected.is_set()
 
     async def connect(self, timeout: float | None = 5.0) -> "Client":
-        if self._task is None:
+        if self._task is None or self._task.done():
+            # A one-shot client whose last attempt failed tries again.
+            self._closing = False
             self._task = asyncio.get_running_loop().create_task(self._run())
         try:
             await asyncio.wait_for(self._connected.wait(), timeout)
@@ -352,9 +354,13 @@ class Client:
         elif kind == "evt":
             sub = self._subs.get(hid)
             if sub:
-                r = sub[2](header.get("body") or {}, payload)
-                if inspect.isawaitable(r):
-                    await r
+                # A failing callback must not take the connection down with it.
+                try:
+                    r = sub[2](header.get("body") or {}, payload)
+                    if inspect.isawaitable(r):
+                        await r
+                except Exception:  # noqa: BLE001
+                    logging.getLogger("pc.channel").exception("subscriber for %s failed", sub[0])
 
     async def request(self, method: str, body: dict | None = None, payload: bytes = b"", timeout: float = 10.0) -> tuple[dict, bytes]:
         if not self._connected.is_set():
