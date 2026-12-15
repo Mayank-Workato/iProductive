@@ -32,7 +32,7 @@ Background: [PHASE1-SPIKE.md](PHASE1-SPIKE.md) (engine choice), [PHASE1-STREAMIN
 | iBrain | Python | Suggestions every 15 s (action items, reminders, nudges, answers), meeting and name matching, summaries, briefs, digests, coaching | Local AI model helper process |
 | iShow | Swift | Home app: live view during calls (original beside translation), suggestions, meetings, people, search, action items, scorecards, approvals, unlock, settings, app health | — |
 
-- **Talking between apps:** gRPC over Unix sockets in a folder only you can read, with versioned message formats. Pub/sub streams carry live text and suggestions; calls carry everything else.
+- **Talking between apps:** a small framed protocol (JSON header plus binary payload) over Unix sockets in a folder only you can read; each connection's user is checked. Requests and answers for calls, subscriptions for live streams such as audio, text and suggestions. Contract: [contracts/README.md](../contracts/README.md).
 - **Running:** one signed app bundle holds all seven. launchd keeps the background apps running with iShow closed.
 - **Models:** Whisper and the local AI model run as their own helper processes and use the GPU directly. They're not routed through iOSService, because GPU memory and work queues can't cross processes. Apple's speech, OCR and translation do go through iOSService.
 - **Time:** UTC milliseconds from the system clock, with a monotonic counter so a clock adjustment mid-call can't reorder lines.
@@ -72,12 +72,17 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 | 11 | Follow-ups and hardening | all | Drafts after each meeting, created only after approval. Runs all day through long calls, mic switches and a second monitor. Crash recovery, per-source pause, redaction, export, a log of everything that left the Mac |
 
 ### 1. Foundations
-- Repository: `swift/` (iOSService, iShow), `python/` (one package per app plus shared code), `proto/` (message formats). Today's Swift package stays buildable until Phase 5.
-- Local channel: gRPC on Unix sockets, versioned protobuf contracts, a per-session token between apps.
-- Python inside the bundle: a relocatable runtime with locked dependencies; every native library signed.
-- launchd agents for the background apps; health reports shown by a stub iShow.
-- Tests: pytest for the Python apps beside the Swift harness, one script runs both.
+- Repository: `Sources/PCChannel`, `Sources/iOSService`, `Sources/iShow` (Swift, in the existing package), `python/` (one package per app plus `pc_common`), `contracts/` (channel contract and shared test frames), `packaging/` and `scripts/bundle-next.sh`. Today's app stays buildable until Phase 5.
+- Local channel: framed JSON plus binary payload on Unix sockets (not gRPC: no code generator or extra runtime on either side, and binary audio needs no encoding). Socket folder mode 0700, sockets 0600, peer user checked. Lossy topics drop the oldest events for a slow reader.
+- Python inside the bundle: CPython 3.14.10 (python-build-standalone), `cryptography` 50.0.2, SQLite3 Multiple Ciphers 2.7.1 compiled into `pysqlite3`; every native file signed with the local certificate.
+- launchd agents for the background apps, registered by iShow with `SMAppService`; health shown by a stub iShow.
+- Tests: Python `unittest` (`python/run_tests.py`) beside the Swift harness.
 - Logs: one file per app in one folder, never transcript or message text.
+
+**Status (2026-12-15):** built and measured, except the login check.
+- Channel round trip p95: 0.14 ms Swift↔Swift, 0.13 ms Python→Swift (target 5 ms). Audio Swift→Python delay p95 0.5–0.8 ms (target 50 ms).
+- `build/next/PersonalCoach.app` (55 MB) runs all six services with `/opt/homebrew` and `/usr/local` blocked by a sandbox profile; the encrypted-SQLite and crypto self-check passes there.
+- Not yet checked: starting at login. It needs you to open the new app, click **Start at login** and allow it in Login Items.
 
 ### 2. Encrypted store (iStore)
 - Schema v3: today's tables plus `identity`, `source`, `thread`, `message_party`, `suggestion`, `translation`, `screen_text`, `media` (with `duplicate_of`), `summary`, `coaching_metric`. Migrations.

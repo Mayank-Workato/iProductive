@@ -12,6 +12,7 @@ let package = Package(
             name: "PersonalCoachLib",
             targets: ["PersonalCoachLib"]
         ),
+        .library(name: "PCChannel", targets: ["PCChannel"]),
     ],
     targets: [
         .target(
@@ -24,6 +25,27 @@ let package = Package(
                 .linkedFramework("Speech"),
             ]
         ),
+        .target(
+            name: "PCChannel",
+            path: "Sources/PCChannel"
+        ),
+        .executableTarget(
+            name: "iOSService",
+            dependencies: ["PCChannel", "PersonalCoachLib"],
+            path: "Sources/iOSService",
+            linkerSettings: [
+                .linkedFramework("AppKit"),
+                .linkedFramework("AVFoundation"),
+                .linkedFramework("ScreenCaptureKit"),
+                .linkedFramework("Speech"),
+            ]
+        ),
+        .executableTarget(
+            name: "iShow",
+            dependencies: ["PCChannel"],
+            path: "Sources/iShow",
+            linkerSettings: [.linkedFramework("ServiceManagement")]
+        ),
         .executableTarget(
             name: "PersonalCoachApp",
             dependencies: ["PersonalCoachLib"],
@@ -31,7 +53,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "PersonalCoachTests",
-            dependencies: ["PersonalCoachLib"],
+            dependencies: ["PersonalCoachLib", "PCChannel"],
             path: "Tests/PersonalCoachTests",
             linkerSettings: [
                 .linkedFramework("AppKit"),

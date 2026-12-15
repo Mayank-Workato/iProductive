@@ -4546,6 +4546,7 @@ struct TestMain {
         await runPhase2Tests()
         runPhase2AutoOpenTests()
         await runPhase2SnapshotIfRequested()
+        runChannelTests()
 
         print("\n================================================")
         print("Results: \(passedTests)/\(totalTests) passed")

@@ -13,3 +13,11 @@ spikes/phase1/.build/
 spikes/phase1/audio/parts/
 spikes/phase1/audio/*.wav
 spikes/phase1/audio/parts/
+
+# Python build inputs and environments
+/.vendor/
+/.venv/
+__pycache__/
+*.pyc
+/python/vendor/
+/build/next/
