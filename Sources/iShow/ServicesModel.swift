@@ -1,4 +1,5 @@
 import Foundation
+import iShowKit
 import PCChannel
 import ServiceManagement
 import SwiftUI
@@ -34,13 +35,12 @@ final class ServicesModel: ObservableObject {
     @Published private(set) var rows: [Row] = PCPaths.apps.map { Row(app: $0) }
     @Published private(set) var note: String?
 
-    private let paths = PCPaths()
     private let clients: [String: PCClient]
     private var timer: Timer?
 
-    init() {
+    init(hub: Hub) {
         var c: [String: PCClient] = [:]
-        for app in PCPaths.apps { c[app] = PCClient(app: app, paths: paths) }
+        for app in PCPaths.apps { c[app] = hub.client(app) }
         clients = c
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refresh() }
@@ -49,7 +49,8 @@ final class ServicesModel: ObservableObject {
     }
 
     var allUp: Bool { rows.allSatisfy { $0.status != "down" } }
-    var needsApproval: Bool { rows.contains { $0.agent == "needs approval" } }
+    var needsApproval: Bool { rows.contains { $0.agent == "needs approval" } || appAtLogin == "needs approval" }
+    var allAtLogin: Bool { rows.allSatisfy { $0.agent == "yes" } && appAtLogin == "yes" }
 
     var summary: String {
         let up = rows.filter { $0.status != "down" }.count
@@ -57,6 +58,7 @@ final class ServicesModel: ObservableObject {
     }
 
     func refresh() {
+        appAtLogin = Self.describe(SMAppService.mainApp.status)
         for (i, row) in rows.enumerated() {
             rows[i].agent = Self.describe(Self.agent(row.app).status)
             guard let client = clients[row.app] else { continue }
@@ -104,11 +106,16 @@ final class ServicesModel: ObservableObject {
         }
     }
 
+    /// iShow itself, so the menu bar and the live window are there when a call starts.
+    @Published private(set) var appAtLogin = ServicesModel.describe(SMAppService.mainApp.status)
+
+    /// Only ever run from the person's button press.
     func registerAgents() {
         var failures: [String] = []
         for app in PCPaths.apps {
             do { try Self.agent(app).register() } catch { failures.append("\(app): \(error.localizedDescription)") }
         }
+        do { try SMAppService.mainApp.register() } catch { failures.append("iShow: \(error.localizedDescription)") }
         note = failures.isEmpty ? "Registered. macOS may ask you to allow them in Login Items."
                                 : failures.joined(separator: "\n")
         refresh()
@@ -116,6 +123,7 @@ final class ServicesModel: ObservableObject {
 
     func unregisterAgents() {
         for app in PCPaths.apps { try? Self.agent(app).unregister() }
+        try? SMAppService.mainApp.unregister()
         note = "Removed from login; running services stop."
         refresh()
     }

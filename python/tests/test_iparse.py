@@ -478,7 +478,7 @@ class TranslationTests(unittest.TestCase):
             return ios
         ios = asyncio.run(go())
         self.assertEqual([c[0] for c in ios.calls], ["translate"])        # cached: one request
-        self.assertEqual([b["stage"] for t, b in self.published], ["live_final"])
+        self.assertEqual([(b["stage"], b["final"]) for t, b in self.published], [("live_final", False), ("final", True)])
         self.assertEqual([(t, r["text"]) for t, r in self.stored], [("translation", "[en] Nous devons finaliser le contrat.")])
 
     def test_warm_up_loads_each_call_pair_and_notes_missing_ones_once(self):

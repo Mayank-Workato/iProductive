@@ -163,8 +163,9 @@ class SegmentTranslations:
             self.shown[seg.id] = (seg.text, target)
             if seg.stage == "live_final" or (seg.final and seg.engine == "apple"):
                 self.delays.append(time.monotonic() - t0)
-            self.tr.publish("translation", {"event_id": self.event_id, "segment_id": seg.id, "source": seg.language,
-                                            "target": target, "text": text, "stage": seg.stage, "final": seg.final})
+        # Also when Whisper agreed with Apple (store_only): the same text, now marked final for the live window.
+        self.tr.publish("translation", {"event_id": self.event_id, "segment_id": seg.id, "source": seg.language,
+                                        "target": target, "text": text, "stage": seg.stage, "final": seg.final})
         if seg.final:
             await self.store_put("translation", [{
                 "id": str(uuid.uuid5(NS, f"{seg.id}>{target}")), "segment_id": seg.id,

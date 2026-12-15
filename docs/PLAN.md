@@ -6,17 +6,17 @@ Plan rewritten 2026-12-14 for the six-app design. The single-app plan (Phases 0‚
 
 ## Where things stand
 
-About **23% built**, weighted by rough size (inventory of 73 items on the architecture page). All of it lives in today's single Swift app, which grew out of the MeetingCapture codebase. 526 tests pass.
+About **58% built**, weighted by rough size (inventory of 74 items on the architecture page). Phases 1 to 5 are built: the six apps run from one signed bundle, `build/next/PersonalCoach.app`. 535 Swift and 105 Python tests pass. The old single app is still the one in use until you switch over (Phase 5, steps below).
 
-**Verified in the real app:**
-- Call detection in any app from per-process mic and speaker activity (Zoom, Teams, Meet in a browser, Chime, Slack, Webex, FaceTime and others). Checked with Safari playing audio. Not yet seen on a real Zoom, Meet or Chime call.
-- Two audio tracks (You, Them). Live English text: Apple's partial lines, which Whisper then corrects in place. 1.0% word error rate (WER) on the test call, against 1.9% for Apple alone.
-- Echo filter, a playable recording, and a Whisper transcript after the call (0.3% WER).
-- Meetings stored with app, time zone, scheduled times and attendees (matching against macOS Calendar is built but not yet run against a real calendar).
-- Live window, menu bar, Settings and Setup. Safe quit during a recording. Orphaned helper processes cleaned up at launch.
-- Signed app with Whisper bundled. Runs on a Mac without Homebrew. Zip and [INSTALL.md](INSTALL.md).
+**Measured on this Mac with recorded audio:**
+- Live English text 1.0% WER on the test call (Apple alone 1.9%), 0.3% after the call. Whisper's correction lands 0.9 s (p50) after Apple's line.
+- A call mixing English, French and German (synthetic voices): language right on 8 of 8 lines, 4.8% WER, translation shown 0.5 s (p50) after a line.
+- iShow on the new apps, end to end on a test folder: the setup window opens while the store is new, the live window opens when a call starts and shows each line with its translation beside it.
+- Channel round trip 0.13 ms p95; audio from Swift to Python 0.6 ms p95. Encrypted store: Argon2id passphrase check about 0.5 s; today's data imported in a dry run.
 
-**Not verified:** permission prompts from the user's side, Teams auto-detection, switching mic devices, a second monitor, long meetings. Without headphones the mic also hears the other side; the echo filter removes most of it.
+**Not yet verified:** anything on a real call with the new apps, because iOSService doesn't have its macOS permissions yet (microphone, screen recording, speech, Accessibility, calendar); starting at login; French and German on real speech. From the old app, still unverified: Teams auto-detection, switching mic devices, a second monitor, long meetings.
+
+**Your steps to switch over:** quit the old app (both would record the same call), open `build/next/PersonalCoach.app`, set your passphrase and save the recovery key, press **Start at login** and allow it in Login Items, give iOSService its permissions in Setup, and import the old app's data in Setup. Optionally download Apple's French and German speech models in Setup. After a real call works, quit and delete the old app.
 
 Background: [PHASE1-SPIKE.md](PHASE1-SPIKE.md) (engine choice), [PHASE1-STREAMING.md](PHASE1-STREAMING.md) (live transcription design).
 
@@ -129,6 +129,16 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 ### 5. Switch-over (iShow)
 - iShow reads from the channel and iStore. Live view only during calls, original beside translation. Passphrase unlock and recovery-key setup. Health of all apps. Menu bar, Settings and Setup ported.
 - Import anything the old app recorded since Phase 2, then remove the old app.
+
+**Status (2026-12-15):** built and tested (5 Swift tests for the live lines; an end-to-end run on a test folder); not yet run on your real data or a real call.
+- Menu bar: call state, store state, services; start and stop recording; unlock or lock; Settings, Setup, Services.
+- Live window: opens by itself when a call starts without taking focus, stays above other windows (a pin turns that off), shows over full-screen calls. Each line with time, speaker and language; its translation beside it, grey until final. Banners for a locked store and iParse notices. Picks up a call already running when iShow starts.
+- Encryption: first-run passphrase (twice), the recovery key shown once with copy (clipboard cleared after a minute) and save-to-file, and a check before it closes; unlock; forgotten passphrase reset with the recovery key; change passphrase; new recovery key; lock.
+- Settings: languages (translate into, mirroring, first guess, dictation), second transcript after the call, glossary, live-window behaviour, recording start and stop times, backups (folder, back up now).
+- Setup: encryption, start at login, each permission with an Ask button, Whisper, Apple speech per language with a Download button, translation pairs, import of the old app's data.
+- Dictation panel: a small panel at the bottom of the screen while ‚å•Space is held; it never takes focus.
+- `iShow --snapshot DIR` draws every window with sample data, light and dark, without any permission.
+- Left for you: setting the passphrase (this creates your real store), login items, permissions, the import, a real call, then removing the old app.
 
 ### 6. Mail, Slack, calendar, Zoom (iConnect)
 - MCP client and a source registry (server, sign-in, allowed tools, schedule, filter). A stand-in MCP server for tests until your servers arrive.

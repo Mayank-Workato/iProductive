@@ -29,6 +29,11 @@ let package = Package(
             name: "PCChannel",
             path: "Sources/PCChannel"
         ),
+        .target(
+            name: "iShowKit",
+            dependencies: ["PCChannel"],
+            path: "Sources/iShowKit"
+        ),
         .executableTarget(
             name: "iOSService",
             dependencies: ["PCChannel", "PersonalCoachLib"],
@@ -45,9 +50,9 @@ let package = Package(
         ),
         .executableTarget(
             name: "iShow",
-            dependencies: ["PCChannel"],
+            dependencies: ["PCChannel", "iShowKit"],
             path: "Sources/iShow",
-            linkerSettings: [.linkedFramework("ServiceManagement")]
+            linkerSettings: [.linkedFramework("ServiceManagement"), .linkedFramework("AppKit")]
         ),
         .executableTarget(
             name: "PersonalCoachApp",
@@ -56,7 +61,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "PersonalCoachTests",
-            dependencies: ["PersonalCoachLib", "PCChannel"],
+            dependencies: ["PersonalCoachLib", "PCChannel", "iShowKit"],
             path: "Tests/PersonalCoachTests",
             linkerSettings: [
                 .linkedFramework("AppKit"),

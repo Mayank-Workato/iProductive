@@ -65,8 +65,9 @@ class CallPipeline:
         except ChannelError as e:
             if e.code == "not_installed":
                 self.svc.missing_speech.add(lang)
-                self.svc.notice("speech_missing", f"Apple speech for {locale} is not installed; "
-                                f"Whisper writes those lines (pc-python iparse install-speech {locale})")
+                name = {"en": "English", "fr": "French", "de": "German"}.get(lang, locale)
+                self.svc.notice("speech_missing", f"Apple's {name} speech model is not downloaded, so Whisper writes "
+                                f"{name} lines a moment later. Download it in Setup › Speech.")
             else:
                 self.notes.append(f"speech {track}: {e.code} {e.message[:100]}")
             if fallback and lang != "en":

@@ -134,3 +134,13 @@ after-call pass, which readers prefer when present.
 `ax.dump {pid?}`. Topics `call {state: started|ended, event_id, app, title, ...}`,
 `screenshot {event_id, media_id, duplicate_of, text, wall_ms}`, `caption {id, event_id,
 speaker_name, text, wall_ms}`.
+
+## iShow (client only)
+
+iShow serves nothing; it reads. Topics: `icapture` `call`; `iparse` `transcript`, `translation`,
+`dictation`, `parse.notice`; `istore` `store.state`. Calls: `store.status/setup/unlock/lock/
+change_passphrase/reset_passphrase/new_recovery_key/backup/backup_dir/import_legacy`, `store.query`
+(lines of a call already running when iShow starts), `icapture` `call.status/start/stop/settings.set`,
+`iparse` `settings.get/set` and `parse.status`, `iosservice` `permissions.status/request`,
+`speech.locales/install` (only from the Setup button) and `translate.status`. Passphrases and
+recovery keys pass through once and are not kept.
