@@ -85,3 +85,23 @@ the columns it is given. Binary column values are written `{"$b64": "..."}`. Whi
 plus the bytes). Only `~/Documents/MeetingRecordings` and `~/Library/Application Support/
 PersonalCoach` are served: they exist so iStore can import today's recordings without its own
 macOS permission.
+
+## iOSService capture (Phase 3)
+
+Each Swift file in `Sources/iOSService` starts with the list of its methods and topics.
+- `activity` topic, `activity.now`: apps using the microphone or speakers, once a second.
+- `capture.start {tracks}`, `capture.stop`, `capture.status`; topics `audio` (above) and `audio.aac`
+  (`{track, seq, start_ms, packets, last?}`, payload: AAC-LC ADTS frames, 16 kHz mono, 32 kbit/s;
+  appended in order they form a playable `.aac` file).
+- `screen.windows {pid?}`, `screen.capture {window_id | display_id, max_side, format, quality}`
+  (payload: the image; body has a 256-bit `dhash`, `mean` and `spread`).
+- `ax.trusted {prompt?}`, `ax.texts {pid, max_nodes, max_depth, window_title, web}`.
+- `permissions.status`, `permissions.request {kind}`, `calendar.events {from_ms, to_ms}`,
+  `notify {title, body}`.
+
+## iCapture (`icapture`)
+
+`call.status`, `call.start {title?}`, `call.stop`, `settings.set {debounce, grace, ignored}`,
+`ax.dump {pid?}`. Topics `call {state: started|ended, event_id, app, title, ...}`,
+`screenshot {event_id, media_id, duplicate_of, text, wall_ms}`, `caption {id, event_id,
+speaker_name, text, wall_ms}`.

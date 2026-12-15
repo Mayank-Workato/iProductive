@@ -38,6 +38,9 @@ let package = Package(
                 .linkedFramework("AVFoundation"),
                 .linkedFramework("ScreenCaptureKit"),
                 .linkedFramework("Speech"),
+                .linkedFramework("EventKit"),
+                .linkedFramework("UserNotifications"),
+                .linkedFramework("ApplicationServices"),
             ]
         ),
         .executableTarget(

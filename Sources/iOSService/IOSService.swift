@@ -7,6 +7,8 @@ final class IOSService: @unchecked Sendable {
     let paths: PCPaths
     private var retained: [AnyObject] = []
     private let tone = ToneGenerator()
+    private let activity = ActivityMonitor()
+    private let audio = AudioCapture()
 
     init(server: PCServer, paths: PCPaths) {
         self.server = server
@@ -18,6 +20,11 @@ final class IOSService: @unchecked Sendable {
     func register() {
         server.status = { ("ok", [:]) }
         FileAccess.register(server)
+        activity.register(server)
+        audio.register(server)
+        ScreenAccess.register(server)
+        AXReader.register(server)
+        SystemServices.register(server)
         server.handle("test.echo") { body, payload in (["got": body], payload) }
         server.handle("test.tone.start") { [self] body, _ in
             let track = body["track"] as? String ?? "mic"
@@ -28,6 +35,17 @@ final class IOSService: @unchecked Sendable {
             }
             return (["started": true], Data())
         }
+        // A sine wave through the AAC encoder, to check the encoder without a microphone.
+        server.handle("test.aac") { body, _ in
+            let seconds = (body["seconds"] as? NSNumber)?.doubleValue ?? 1
+            let n = Int(seconds * 16_000)
+            let samples = (0..<n).map { Float(sin(Double($0) * 2 * .pi * 440 / 16_000) * 0.3) }
+            let enc = AACEncoder()
+            var packets: [Data] = []
+            for i in stride(from: 0, to: n, by: 1600) { packets += enc.encode(Array(samples[i..<min(n, i + 1600)])) }
+            packets += enc.flush()
+            return (["packets": packets.count], packets.joined())
+        }
         server.handle("test.tone.stop") { [self] _, _ in
             tone.stop()
             return ([:], Data())
@@ -36,6 +54,9 @@ final class IOSService: @unchecked Sendable {
 
     func shutdown() {
         tone.stop()
+        let done = DispatchSemaphore(value: 0)
+        Task { await audio.stop(); done.signal() }
+        _ = done.wait(timeout: .now() + 2)
     }
 }
 

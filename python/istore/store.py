@@ -336,7 +336,9 @@ class Store:
             self.db.execute("ROLLBACK")
             raise
         for p in media_paths:
-            (self.media_dir / p).unlink(missing_ok=True)
+            # Repeated screenshots point at their first copy's file; keep it while any row uses it.
+            if self.db.execute("SELECT 1 FROM media WHERE path = ? LIMIT 1", (p,)).fetchone() is None:
+                (self.media_dir / p).unlink(missing_ok=True)
         if notify:
             self._notify(table, "delete", list(ids))
         return {"deleted": n}

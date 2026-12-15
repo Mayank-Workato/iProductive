@@ -103,6 +103,12 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - iOSService: move today's ScreenCaptureKit, AVAudioEngine, Core Audio activity, window titles, permissions and Apple speech code. Add screenshots, the Accessibility reader, Vision OCR, Translation, hotkey and typing, notifications.
 - iCapture: port call detection and its tests. Audio frames stamped with the system clock. Screenshots every 10 s, duplicate check, captions and names on the timeline. Everything stored through iStore.
 
+**Status (2026-12-15):** built and tested with a stand-in iOSService; not yet run on a real call.
+- iOSService: call activity, both audio tracks (16 kHz for speech engines, AAC at 32 kbit/s for storage, about 14 MB per track per hour), windows and screenshots with a 256-bit fingerprint, Accessibility text reader (also switches on Chrome's web content for Meet), permissions, calendar, notifications.
+- iCapture: detector ported with its tests; calendar match and attendees; each track streamed into an encrypted media file; screenshot target (call window, or your display while you share); repeats found by fingerprint, and by screen text once OCR exists (Phase 4); captions parsed into (speaker, text) rows that update as they grow. A simulated call while the store was locked stored everything after unlock.
+- Not yet verified: everything that needs macOS permissions and real calls. The sharing-toolbar titles and caption areas per app are first guesses; `pc-python icapture ax-dump` during a real call with captions on gives the data to fix them.
+- Attendees need the store unlocked; a call recorded while locked keeps its calendar event id so they can be added later (not built yet).
+
 ### 4. Three languages and translation (iParse)
 - Port the hybrid transcriber (Apple partials from iOSService, Whisper helper corrects each final line), echo filter, refinement guard, overlap trimming, after-call transcript and glossary, with today's tests.
 - Language detection per line, limited to English, French and German. Apple speech models and Whisper for French and German. A glossary per language.

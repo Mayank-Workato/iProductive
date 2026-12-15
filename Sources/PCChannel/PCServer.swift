@@ -155,7 +155,10 @@ public final class PCServer: @unchecked Sendable {
                 } catch let e as PCChannelError {
                     conn.send(header: PCCodec.header("err", id: id, body: ["code": e.code, "message": e.message]))
                 } catch {
-                    conn.send(header: PCCodec.header("err", id: id, body: ["code": "internal", "message": "\(type(of: error))"]))
+                    // System errors carry a readable reason (for example a missing permission); never data.
+                    let ns = error as NSError
+                    let message = "\(ns.domain) \(ns.code): \(ns.localizedDescription)"
+                    conn.send(header: PCCodec.header("err", id: id, body: ["code": "internal", "message": message]))
                 }
             }
         case "sub":
