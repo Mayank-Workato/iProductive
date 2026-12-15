@@ -43,7 +43,8 @@ Header fields:
 
 - **Request:** client sends `req{id, method, body}`; server answers `res{id, body}` or
   `err{id, body: {code, message}}`. Codes: `unknown_method`, `bad_request`, `unavailable`,
-  `locked`, `internal`.
+  `locked`, `internal`; iStore adds `not_set_up`, `wrong_secret` and `corrupt`; iOSService's
+  file reads add `forbidden` and `not_found`.
 - **Subscribe:** client sends `sub{id, topic, body}` (body may filter); server answers `res{id}`,
   then sends `evt{id, topic, body}` with an optional payload for every event. `unsub{id}` stops it.
 - **Lossy topics** (audio, screenshots for preview): when a subscriber falls more than 2 MiB
@@ -52,7 +53,7 @@ Header fields:
 ## Every app answers
 
 `health.ping` → `{app, version, pid, started_ms, status, details}`, where `status` is `ok`,
-`degraded`, `locked` or `not_built`.
+`degraded`, `locked`, `new` (iStore before setup) or `not_built`.
 
 ## Time
 
@@ -64,3 +65,23 @@ samples.
 
 `body: {track: "mic"|"system", seq, start_ms, mono_ns, sample_rate: 16000, channels: 1,
 format: "f32le", frames}`; payload: `frames` little-endian float32 samples.
+
+## iStore (`istore`)
+
+The full list of methods and topics is in the docstring of `python/istore/service.py`. In short:
+`store.status/setup/unlock/lock`, passphrase and recovery-key changes, `store.put/delete/get/query/
+count/search`, `store.set_attendees`, `media.put` (one payload) or `media.begin/append/finish`
+(streamed), `media.read`, `store.backup`, `store.import_legacy`. Topics `store.changed
+{table, op, ids}` and `store.state {state}`.
+
+Rows are JSON objects keyed by column name (see `python/istore/schema.py`). `store.put` updates only
+the columns it is given. Binary column values are written `{"$b64": "..."}`. While locked,
+`store.put`, `store.delete` and media writes succeed and return `spooled: true`; reads fail with
+`locked`.
+
+## iOSService file reads
+
+`files.list {folder}` and `files.read {path, offset, length}` (8 MiB at most, answer `{eof, size}`
+plus the bytes). Only `~/Documents/MeetingRecordings` and `~/Library/Application Support/
+PersonalCoach` are served: they exist so iStore can import today's recordings without its own
+macOS permission.

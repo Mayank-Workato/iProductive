@@ -17,6 +17,7 @@ final class IOSService: @unchecked Sendable {
 
     func register() {
         server.status = { ("ok", [:]) }
+        FileAccess.register(server)
         server.handle("test.echo") { body, payload in (["got": body], payload) }
         server.handle("test.tone.start") { [self] body, _ in
             let track = body["track"] as? String ?? "mic"

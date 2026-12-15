@@ -92,6 +92,12 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - Standard functions over the channel: save, query, search, subscribe.
 - Import today's database and recordings.
 
+**Status (2026-12-15):** built and tested (27 tests), except the embedding model (Phase 7 picks it; the `embedding` table is ready).
+- Encryption: SQLCipher 4 format through SQLite3 Multiple Ciphers; media files in 1 MiB AES-GCM chunks, so playback can seek. Passphrase cost: Argon2id with 1 GiB, about 0.5 s.
+- Dry run on today's real data into a throwaway store: all 6 meetings and 7 transcript lines, and all 12 recording files (222 MB) byte for byte; backup and restore checked. Your real store is created when you set your passphrase (Phase 5, in iShow).
+- Recordings under `~/Documents` are read through iOSService (`files.read`), so iStore needs no macOS permission of its own.
+- Backups: default folder `~/Library/Application Support/PersonalCoach/backups` (same disk) until you pick another; the newest 30 snapshots are kept, media files once.
+
 ### 3. Capture moves out (iOSService, iCapture)
 - Spike first: finding the shared screen and reading captions and speaker names in each of the six call apps.
 - iOSService: move today's ScreenCaptureKit, AVAudioEngine, Core Audio activity, window titles, permissions and Apple speech code. Add screenshots, the Accessibility reader, Vision OCR, Translation, hotkey and typing, notifications.
