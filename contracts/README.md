@@ -72,9 +72,23 @@ the next one; `index / 16000` is the same clock as the `speech` topic's `start` 
 
 The full list of methods and topics is in the docstring of `python/istore/service.py`. In short:
 `store.status/setup/unlock/lock`, passphrase and recovery-key changes, `store.put/delete/get/query/
-count/search`, `store.set_attendees`, `media.put` (one payload) or `media.begin/append/finish`
-(streamed), `media.read`, `store.backup`, `store.import_legacy`. Topics `store.changed
-{table, op, ids}` and `store.state {state}`.
+count/search`, `store.set_attendees/attendees`, `store.vector_search {vector, kinds?, limit?}` (cosine over
+stored embeddings, Accelerate), `store.unembedded`, `store.merge_people`, `store.people {query?, ids?}` (with
+meeting, item and message counts), `store.redact_existing {confirm: true}`, `store.export {dest}`,
+`media.put` (one payload) or `media.begin/append/finish` (streamed), `media.read`, `store.backup`,
+`store.import_legacy`. Topics `store.changed {table, op, ids}` and `store.state {state}`.
+
+`store.query` `where` values are equal-to, a list (one of), or a range object: `{">": x}`, `{">=": x}`,
+`{"<": x}`, `{"<=": x}`, `{"!=": x}`, `{"like": "%x%"}`, `{"not_null": true}` (several keys combine).
+
+Privacy (schema 5 and 6): rows of `redaction {pattern, is_regex, replacement}` are applied on every
+`store.put` to the text columns listed in `python/istore/privacy.py` (messages, transcript lines, notes,
+summaries, items, suggestions, drafts...), so a redacted word is never stored and never leaves the Mac.
+An invalid or empty-matching expression is refused. `store.redact_existing` rewrites text stored earlier and
+cannot be undone; without `confirm: true` it fails with `bad_request`. `store.export {dest}` writes a new
+folder (0700) inside `dest`, one JSON Lines file per table (0600) plus a manifest; `credential`, `embedding`,
+`meta` and binary values (recordings) are left out. The export is not encrypted. `outbound` rows record
+everything that left the Mac; `draft` rows hold drafts (`detail_json`: reply target, channel, start/end).
 
 Rows are JSON objects keyed by column name (see `python/istore/schema.py`). `store.put` updates only
 the columns it is given. Binary column values are written `{"$b64": "..."}`. While locked,
@@ -135,6 +149,71 @@ after-call pass, which readers prefer when present.
 `screenshot {event_id, media_id, duplicate_of, text, wall_ms}`, `caption {id, event_id,
 speaker_name, text, wall_ms}`.
 
+## iConnect (`iconnect`)
+
+The only app that reaches the internet. Methods are listed in `python/iconnect/service.py`:
+`connect.servers`, `connect.add {url, name?, role?}`, `connect.update`, `connect.set_key {id, url}`,
+`connect.remove`, `connect.sign_in {id}` → `{url}` for the browser, `connect.cancel_sign_in`,
+`connect.sign_out`, `connect.check`, `connect.tools`, `connect.call {id, tool, arguments}`,
+`connect.sync {id?}`, `connect.search {query, limit?, app?}` (knowledge servers), `connect.outbound
+{limit?, since?}`, `connect.draft {draft_id}`, and `settings.get/set`. Topic `connect.server {id, name, url, auth, status, message, tools, allowed_tools,
+key_names, ...}` on every change; it never carries a token or key.
+
+- Servers are `source` rows (kind `mcp`); secrets are `credential` rows (schema 4), so both are
+  encrypted with the store and readable only while it is unlocked.
+- Auth: `oauth` (MCP authorization: protected-resource metadata, sign-in server metadata, dynamic
+  client registration unless a client id is set, PKCE S256, `resource` parameter; the browser
+  returns to `http://127.0.0.1:47823/callback`), `query` (key parameters in the address, kept as
+  secrets and added to each request), `none`, or `auto` until the first check finds out.
+- Status: `ready`, `needs_sign_in`, `needs_key`, `signing_in`, `signed_out`, `error`, `locked`,
+  `disabled`, `checking`. Only `needs_sign_in` and `needs_key` ask the person for anything: no saved
+  tokens or key, or the server or sign-in server refused them (an access token that expires is
+  refreshed without asking). A locked store gives `locked`; a server that cannot be reached gives
+  `error` and keeps its tokens.
+- `connect.call` runs reading tools only (`get_`, `list_`, `search_`, `read_` … names without a
+  writing word); a server's `allow_tools` adds others. Errors: `sign_in_needed`, `forbidden`,
+  `not_found`, `locked`, `unavailable`.
+- `connect.sync {id}` reads one server now (timeout 180 s) and answers `{new, requests, error, seconds}`.
+  Otherwise each ready server with a `role` (`slack`, `gmail`, `calendar`, `zoom`) is read on its own
+  schedule (Slack and Gmail every 60 s, Calendar and Zoom every 300 s), within a request budget per
+  run, from the cursor saved in `source.cursor`. A server's last run shows in `connect.server` as
+  `sync {at, new, requests, error}`. A rate limit pauses that server for 5 minutes.
+- What is read: Slack direct and group messages, messages that mention me, `@here`, `@channel` or
+  `@everyone`, my own messages, and the whole thread around any of these; Gmail except Promotions and
+  Social, sent mail included; Calendar from a day ago to 14 days ahead with attendees (stored as
+  `calendar` events; recorded meetings are linked to them); Zoom participants and transcript after
+  a call (`set_attendees` source `zoom`, caption rows kind `zoom_transcript`). Rows are keyed by the
+  service's own ids, so reading twice adds nothing.
+- `connect.search` sends only the search phrase, after the redaction rules, to servers with role
+  `knowledge`, and logs it in `outbound` (kind `search`).
+- `connect.draft {draft_id}` acts only on a `draft` row with status `approved` (set by iBrain when you click
+  approve in iShow); anything else is `forbidden`. It uses draft tools only, whatever `allow_tools` says:
+  for email and Slack a name with `draft` and none of send, post, schedule, forward, delete, trash,
+  publish, invite, share, update, remove (`create_draft`, `create_reply_draft`, `create_message_draft`);
+  for calendar `create_event` / `create_default_event*` with any attendee argument removed. A tool in
+  `deny_tools` is never used. The call is logged in `outbound` (kind `draft` or `calendar`) before it is
+  made; the draft row becomes `created` (with `external_id`, `source_id`) or `failed` (with `error`).
+  Nothing is ever sent: the draft waits in Gmail or Slack for you.
+- `python/run.py iconnect standin [--tools slack|gmail|calendar|knowledge]` runs a stand-in MCP server with
+  its own sign-in server for tests.
+
+## iBrain (`ibrain`)
+
+Talks only to project apps and its own llama-server helpers on 127.0.0.1 (chat: Qwen3.5-9B by default,
+Gemma-4-12B optional; embeddings: EmbeddingGemma 2). Methods are listed in `python/ibrain/service.py`:
+- During calls: `brain.suggestions`, `brain.act {id, action}`, `brain.cycle`; topics `brain.suggestion`,
+  `brain.cycle`. Rule-based coaching nudges (long monologue, talk share) need no model.
+- Memory: `brain.search {query}`, `brain.ask {question}`, `brain.index`, `brain.models`.
+- Home: `brain.home`, `brain.meetings`, `brain.meeting {id}`, `brain.people`, `brain.person {id}`,
+  `brain.items {status?}`, `brain.item {id, action: accept|done|dismiss|reopen|edit}`.
+- Writing: `brain.summarize {event_id}`, `brain.brief {event_id}`, `brain.digest {day?}`.
+- Coaching: `brain.coaching {event_id}`, `brain.coach {event_id}`, `brain.trends`.
+- Drafts: `brain.drafts {status?}`, `brain.propose {kind: follow_up|reply|calendar, event_id|message_id|item_id}`,
+  `brain.draft {id, action: edit|approve|retry|discard, ...}`. Proposals are rows with status `proposed`;
+  only `approve` (your click in iShow) hands one to `connect.draft`.
+- Topic `brain.changed {what: items|notes|brief|digest|coaching|drafts, id?}` tells iShow to reload.
+- Action item status: `suggested` → `open` → `done`, or `dismissed`.
+
 ## iShow (client only)
 
 iShow serves nothing; it reads. Topics: `icapture` `call`; `iparse` `transcript`, `translation`,
@@ -142,5 +221,10 @@ iShow serves nothing; it reads. Topics: `icapture` `call`; `iparse` `transcript`
 change_passphrase/reset_passphrase/new_recovery_key/backup/backup_dir/import_legacy`, `store.query`
 (lines of a call already running when iShow starts), `icapture` `call.status/start/stop/settings.set`,
 `iparse` `settings.get/set` and `parse.status`, `iosservice` `permissions.status/request`,
-`speech.locales/install` (only from the Setup button) and `translate.status`. Passphrases and
-recovery keys pass through once and are not kept.
+`speech.locales/install` (only from the Setup button) and `translate.status`, `iconnect`
+`connect.*` and topic `connect.server`, `ibrain` `brain.*` and topics `brain.suggestion`, `brain.changed`,
+and for Settings › Privacy `store.query/put/delete` on `redaction`, `store.redact_existing` (after a
+confirmation dialog), `store.export` (after a folder picker and an unencrypted-copy warning) and
+`connect.outbound`. Approving a draft is always a click in Home › Drafts. Passphrases, recovery keys and server keys pass through once
+and are not kept. The sign-in window opens by itself only for a server in `needs_sign_in` or
+`needs_key` that it has not asked about this launch; sign-in addresses open in the default browser.

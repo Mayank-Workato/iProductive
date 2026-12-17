@@ -21,3 +21,6 @@ __pycache__/
 *.pyc
 /python/vendor/
 /build/next/
+
+# Build output (the old app files tracked before this rule stay tracked until the switch-over)
+/build/

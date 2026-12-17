@@ -10,6 +10,7 @@ Topics
     call {state: started|ended, event_id, app, title, started_ms, ...}
     screenshot {event_id, media_id, duplicate_of, text, wall_ms}
     caption {id, event_id, speaker_name, text, wall_ms, ...}
+    chat {id, event_id, sender_name, body, sent_at, is_from_me}   meeting chat, each message once
 
 Command line: pc-python icapture ax-dump [--pid N] [--out file.json]
 """

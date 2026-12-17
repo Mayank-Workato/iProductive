@@ -18,6 +18,15 @@ Methods (body fields; see contracts/README.md for the frame format)
     store.count {table, where?}                    -> count
     store.search {text, limit?, kinds?}            -> hits
     store.set_attendees {event_id, attendees, source?} / store.attendees {event_id}
+    store.vector_search {model, vector, limit?, kinds?} -> hits [{owner_kind, owner_id, score}]
+    store.merge_people {keep, merge: [ids]}         -> merged, person  (every reference moves to keep)
+    store.redact_existing {confirm: true}          -> changed {table: rows}  (applies redaction rules to stored
+                                                      text; cannot be undone)
+    store.export {dest}                            -> folder, tables  (decrypted JSON Lines in a new folder)
+    store.people {query?, limit?, ids?}            -> people with meetings, last/next meeting, open_items,
+                                                      messages, last_message_at
+    store.unembedded {kind, model, limit?}          -> rows without an embedding from model (message, note,
+                                                       summary, action_item, event)
     media.put {row} + payload                      -> row
     media.begin {row} / media.append {upload} + payload / media.finish {upload} / media.abort {upload}
     media.read {id, offset?, length?}              -> payload
@@ -93,6 +102,9 @@ class IStoreService(Service):
             "store.put": self.m_put, "store.delete": self.m_delete, "store.get": self.m_get,
             "store.query": self.m_query, "store.count": self.m_count, "store.search": self.m_search,
             "store.set_attendees": self.m_set_attendees, "store.attendees": self.m_attendees,
+            "store.vector_search": self.m_vector_search, "store.unembedded": self.m_unembedded,
+            "store.merge_people": self.m_merge_people, "store.people": self.m_people,
+            "store.redact_existing": self.m_redact_existing, "store.export": self.m_export,
             "media.put": self.m_media_put, "media.begin": self.m_media_begin, "media.append": self.m_media_append,
             "media.finish": self.m_media_finish, "media.abort": self.m_media_abort, "media.read": self.m_media_read,
             "store.backup": self.m_backup, "store.backup_dir": self.m_backup_dir,
@@ -222,6 +234,17 @@ class IStoreService(Service):
         return {"hits": await self.run_store(self.store.search, body["text"], body.get("limit", 50),
                                              body.get("kinds"))}
 
+    async def m_vector_search(self, body, payload):
+        return {"hits": await self.run_store(self.store.vector_search, body["model"], body["vector"],
+                                             body.get("limit", 20), body.get("kinds"))}
+
+    async def m_unembedded(self, body, payload):
+        return {"rows": await self.run_store(self.store.unembedded, body["kind"], body["model"],
+                                             body.get("limit", 50))}
+
+    async def m_merge_people(self, body, payload):
+        return await self.run_store(self.store.merge_people, body["keep"], list(body.get("merge") or []))
+
     async def m_set_attendees(self, body, payload):
         rows = await self.run_store(self.store.set_attendees, body["event_id"], body["attendees"],
                                     body.get("source", "calendar"))
@@ -229,6 +252,18 @@ class IStoreService(Service):
 
     async def m_attendees(self, body, payload):
         return {"attendees": await self.run_store(self.store.attendees, body["event_id"])}
+
+    async def m_redact_existing(self, body, payload):
+        if body.get("confirm") is not True:
+            raise ChannelError("bad_request", "rewriting stored text cannot be undone; send confirm: true")
+        return await self.run_store(self.store.redact_existing)
+
+    async def m_export(self, body, payload):
+        return await self.run_store(self.store.export, str(body.get("dest") or ""))
+
+    async def m_people(self, body, payload):
+        return {"people": await self.run_store(self.store.people, body.get("query"), body.get("limit", 200),
+                                               body.get("ids"))}
 
     # ------------------------------------------------------------ media
 

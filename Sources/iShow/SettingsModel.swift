@@ -15,6 +15,18 @@ final class SettingsModel: ObservableObject {
     // iCapture
     @Published var debounce = 3.0
     @Published var grace = 20.0
+    // iBrain
+    @Published var model = "qwen3.5-9b"
+    @Published var liveSuggestions = true
+    @Published var knowledgeAnswers = true
+    @Published var interval = 15.0
+    @Published var insights = true
+    @Published var digestHour = 7
+    @Published var coaching = true
+    @Published var wss = true
+    @Published var drafts = true
+    @Published private(set) var models: [(key: String, name: String, installed: Bool, gb: Double)] = []
+    @Published private(set) var brainLoaded = false
     // iShow
     @Published var openLiveOnCall: Bool { didSet { defaults.set(openLiveOnCall, forKey: "openLiveOnCall") } }
     @Published var liveOnTop: Bool { didSet { defaults.set(liveOnTop, forKey: "liveOnTop"); onLiveOnTop?(liveOnTop) } }
@@ -49,10 +61,44 @@ final class SettingsModel: ObservableObject {
             debounce = d.num("debounce") ?? debounce
             grace = d.num("grace") ?? grace
         }
+        if let b = try? await hub.call("ibrain", "settings.get", timeout: 5),
+           let m = try? await hub.call("ibrain", "brain.models", timeout: 5) {
+            model = b.str("model") ?? model
+            liveSuggestions = (b["live"] as? NSNumber)?.boolValue ?? liveSuggestions
+            knowledgeAnswers = (b["knowledge"] as? NSNumber)?.boolValue ?? knowledgeAnswers
+            interval = b.num("interval_s") ?? interval
+            insights = (b["insights"] as? NSNumber)?.boolValue ?? insights
+            digestHour = b.int("digest_hour") ?? digestHour
+            coaching = (b["coaching"] as? NSNumber)?.boolValue ?? coaching
+            wss = (b["wss"] as? NSNumber)?.boolValue ?? wss
+            drafts = (b["drafts"] as? NSNumber)?.boolValue ?? drafts
+            models = (m["chat"] as? [[String: Any]] ?? []).compactMap {
+                guard let k = $0.str("key") else { return nil }
+                return (k, $0.str("name") ?? k, $0.bool("installed"), ($0.num("bytes") ?? 0) / 1e9)
+            }
+            brainLoaded = true
+        }
+    }
+
+    func saveBrain() async {
+        do {
+            _ = try await hub.call("ibrain", "settings.set", [
+                "model": model, "live": liveSuggestions, "knowledge": knowledgeAnswers, "interval_s": interval,
+                "insights": insights, "digest_hour": digestHour, "coaching": coaching, "wss": wss,
+                "drafts": drafts],
+                timeout: 5)
+            message = nil
+        } catch {
+            message = describe(error)
+        }
     }
 
     /// Sample state for `iShow --snapshot`.
-    func preview() { loaded = true }
+    func preview() {
+        loaded = true
+        brainLoaded = true
+        models = [("qwen3.5-9b", "Qwen3.5 9B", true, 5.7), ("gemma-4-12b", "Gemma 4 12B", false, 7.1)]
+    }
 
     func saveParse() async {
         do {

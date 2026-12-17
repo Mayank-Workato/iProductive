@@ -59,6 +59,8 @@ public func describe(_ error: Error) -> String {
         case "locked": return "The store is locked."
         case "not_installed": return e.message.isEmpty ? "Not downloaded on this Mac." : e.message
         case "forbidden": return e.message.isEmpty ? "macOS has not given permission for this." : e.message
+        case "sign_in_needed": return e.message.isEmpty ? "This server needs a sign-in." : e.message
+        case "exists": return "That server is already added."
         default: return e.message.isEmpty ? e.code : e.message
         }
     }

@@ -53,17 +53,17 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <section class="band"><div class="wrap">
 <h1>Six apps on one macOS layer, one way out of the Mac</h1>
 <p class="lede">Five apps hold the logic in Python. iShow, the home app, is Swift. iOSService is the only code that calls macOS and holds every permission. iConnect is the only app that reaches the internet: it brings in mail, Slack, calendar and knowledge, and sends out only search phrases and drafts you approved.</p>
-<div class="legend"><span><i class="sw p"></i>Partly built today</span><span><i class="sw n"></i>New</span><span><i class="sw k"></i>Mac boundary and what leaves it</span></div>
+<div class="legend"><span><i class="sw p"></i>Built; real calls and sign-ins still to come</span><span><i class="sw k"></i>Mac boundary and what leaves it</span></div>
 <p class="hint">Scroll sideways to see the whole diagram.</p>
 <figure><div class="scroll">
 <svg viewBox="0 0 1240 860" role="img" aria-label="PersonalCoach as six apps on one Mac over iOSService. iCapture takes audio, screenshots and captions from iOSService and passes them to iParse, which streams live text and translation to iShow, saves segments in iStore and sends final segments to iBrain. iBrain reads context from iStore, asks iConnect for knowledge, writes action items and sends suggestions to iShow every 15 seconds. iConnect polls your MCP servers every 60 seconds and writes filtered messages to iStore; only search phrases and drafts you approved leave the Mac. iOSService is the only code that calls macOS.">
 <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hdp"/></marker></defs>
 <rect class="bx x" x="40" y="22" width="440" height="56" rx="7"/>
-<text class="t" x="52" y="43">Your MCP servers (you'll provide them)</text>
-<text class="s" x="52" y="61">Gmail · Slack · Google Calendar · Zoom · CRM · knowledge bases</text>
+<text class="t" x="52" y="43">Your MCP servers</text>
+<text class="s" x="52" y="61">Gmail · Slack · Google Calendar (given) · Zoom · CRM · knowledge</text>
 <rect class="edge" x="20" y="100" width="1200" height="740" rx="12"/>
 <text class="pkt big" x="1200" y="124" text-anchor="end">Your Mac</text>
-<rect class="bx n" x="40" y="175" width="230" height="165" rx="7"/>
+<rect class="bx p" x="40" y="175" width="230" height="165" rx="7"/>
 <text class="t" x="52" y="196">iConnect</text>
 <text class="k" x="258" y="196" text-anchor="end">Python</text>
 <text class="s" x="52" y="214">MCP client for your servers</text>
@@ -72,7 +72,7 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <text class="s" x="52" y="259">polls every 60 s from a cursor</text>
 <text class="s" x="52" y="274">knowledge search for iBrain</text>
 <text class="s" x="52" y="289">drafts you approve</text>
-<text class="tag" x="52" y="330">new</text>
+<text class="tag" x="52" y="330">71% built</text>
 <rect class="bx p" x="340" y="175" width="240" height="165" rx="7"/>
 <text class="t" x="352" y="196">iStore</text>
 <text class="k" x="568" y="196" text-anchor="end">Python</text>
@@ -81,18 +81,18 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <text class="s" x="352" y="244">full-text and vector search</text>
 <text class="s" x="352" y="259">encrypted: passphrase + recovery</text>
 <text class="s" x="352" y="274">encrypted local backups</text>
-<text class="s" x="352" y="289">keeps everything, no expiry</text>
-<text class="tag" x="352" y="330">74% built</text>
-<rect class="bx n" x="650" y="175" width="230" height="165" rx="7"/>
+<text class="s" x="352" y="289">redaction rules · export</text>
+<text class="tag" x="352" y="330">100% built</text>
+<rect class="bx p" x="650" y="175" width="230" height="165" rx="7"/>
 <text class="t" x="662" y="196">iBrain</text>
 <text class="k" x="868" y="196" text-anchor="end">Python</text>
-<text class="s" x="662" y="214">local AI model, own helper</text>
+<text class="s" x="662" y="214">Qwen3.5-9B on llama.cpp, own helper</text>
 <text class="s" x="662" y="229">every 15 s: action items,</text>
 <text class="s" x="662" y="244">reminders, nudges, answers</text>
 <text class="s" x="662" y="259">answers from knowledge search</text>
 <text class="s" x="662" y="274">matches meetings and names</text>
-<text class="s" x="662" y="289">summaries · briefs · digests</text>
-<text class="tag" x="662" y="330">3% built</text>
+<text class="s" x="662" y="289">notes · briefs · digest · coaching</text>
+<text class="tag" x="662" y="330">89% built</text>
 <rect class="bx p" x="950" y="175" width="250" height="390" rx="7"/>
 <text class="t" x="962" y="196">iShow</text>
 <text class="k" x="1188" y="196" text-anchor="end">Swift</text>
@@ -106,7 +106,7 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <text class="s" x="962" y="319">approve drafts</text>
 <text class="s" x="962" y="334">unlock with your passphrase</text>
 <text class="s" x="962" y="349">settings · health of all apps</text>
-<text class="tag" x="962" y="555">54% built</text>
+<text class="tag" x="962" y="555">96% built</text>
 <rect class="bx p" x="40" y="425" width="230" height="140" rx="7"/>
 <text class="t" x="52" y="446">iCapture</text>
 <text class="k" x="258" y="446" text-anchor="end">Python</text>
@@ -115,7 +115,7 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <text class="s" x="52" y="494">audio You · Them, system clock</text>
 <text class="s" x="52" y="509">screenshot every 10 s</text>
 <text class="s" x="52" y="524">duplicates marked</text>
-<text class="tag" x="52" y="555">73% built</text>
+<text class="tag" x="52" y="555">75% built</text>
 <rect class="bx p" x="340" y="425" width="240" height="140" rx="7"/>
 <text class="t" x="352" y="446">iParse</text>
 <text class="k" x="568" y="446" text-anchor="end">Python</text>
@@ -124,7 +124,7 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <text class="s" x="352" y="494">translation both ways: Apple</text>
 <text class="s" x="352" y="509">dictation text</text>
 <text class="s" x="352" y="524">speakers · echo · screen text</text>
-<text class="tag" x="352" y="555">79% built</text>
+<text class="tag" x="352" y="555">91% built</text>
 <rect class="bx p" x="40" y="615" width="1160" height="105" rx="7"/>
 <text class="t" x="52" y="636">iOSService</text>
 <text class="k" x="1188" y="636" text-anchor="end">Swift</text>
@@ -138,7 +138,7 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 <rect class="chip" x="808" y="667" width="118" height="24" rx="5"/><text class="s c" x="867" y="683" text-anchor="middle">Translation</text>
 <rect class="chip" x="934" y="667" width="118" height="24" rx="5"/><text class="s c" x="993" y="683" text-anchor="middle">Hotkey</text>
 <rect class="chip" x="1060" y="667" width="118" height="24" rx="5"/><text class="s c" x="1119" y="683" text-anchor="middle">Notifications</text>
-<text class="tag" x="52" y="710">80% built: capture, speech, OCR, translation, hotkey and typing</text>
+<text class="tag" x="52" y="710">81% built: capture, speech, OCR, translation, hotkey and typing</text>
 <rect class="bx in" x="40" y="765" width="290" height="52" rx="7"/>
 <text class="t" x="52" y="786">Call apps</text>
 <text class="s" x="52" y="804">Zoom · Teams · Meet · Chime · Huddles · Webex</text>
@@ -193,24 +193,25 @@ ul.rules{margin:18px 0 0;padding-left:1.1em;color:var(--mute);max-width:80ch}ul.
 </div></section>
 
 <section class="band alt"><div class="wrap">
-<h2>About 58% built: the six apps run, and live calls work in three languages</h2>
-<p class="lede">Phases 1 to 5 are built: the local channel, the encrypted store, capture in iOSService and iCapture, live text in English, French and German with translation beside it, dictation, and iShow with unlock and setup. 535 Swift and 105 Python tests pass. Real calls with the new apps, Slack and Gmail, the AI and the full home app are still to come.</p>
-<div class="bars"><div class="bar total"><span class="bn">All of it</span><span class="track"><i style="width:58%"></i></span><b>58%</b></div><div class="bar"><span class="bn">iOSService</span><span class="track"><i style="width:80%"></i></span><b>80%</b></div><div class="bar"><span class="bn">iCapture</span><span class="track"><i style="width:73%"></i></span><b>73%</b></div><div class="bar"><span class="bn">iParse</span><span class="track"><i style="width:79%"></i></span><b>79%</b></div><div class="bar"><span class="bn">iStore</span><span class="track"><i style="width:74%"></i></span><b>74%</b></div><div class="bar"><span class="bn">iConnect</span><span class="track"><i style="width:0%"></i></span><b>0%</b></div><div class="bar"><span class="bn">iBrain</span><span class="track"><i style="width:3%"></i></span><b>3%</b></div><div class="bar"><span class="bn">iShow</span><span class="track"><i style="width:54%"></i></span><b>54%</b></div><div class="bar"><span class="bn">Platform</span><span class="track"><i style="width:88%"></i></span><b>88%</b></div></div><table class="stack"><thead><tr><th>App</th><th>Built and working today</th><th>Left to build</th></tr></thead><tbody><tr><td class="ph">iOSService</td><td>Mic and system audio capture (not yet tried on a real call) · Per-app call activity and window titles (not yet tried on a real call) · Apple live speech · Permission checks and prompts (not yet tried on a real call) · Screenshots of a window or shared screen (not yet tried on a real call) · Captions and active speaker from six call apps (partly) · Vision OCR · Translation · Dictation hotkey and typing into any app (not yet tried on a real call) · Notifications (not yet tried on a real call) · Service API for the Python apps</td><td></td></tr><tr><td class="ph">iCapture</td><td>Call detection in all six apps, auto start and stop (not yet tried on a real call) · You and Them audio tracks with timestamps (not yet tried on a real call) · Screenshot every 10 s (not yet tried on a real call) · Finding the shared screen (partly) · Marking duplicate screenshots · Captions and names on the timeline (partly) · Rewritten in Python</td><td></td></tr><tr><td class="ph">iParse</td><td>Live English text, Apple + Whisper, revised in place · Echo filter · After-call Whisper transcript · Glossary per language · Language detection EN · FR · DE · French and German transcription, quality-checked (partly) · Translation both ways · Screen text from screenshots · Dictation text (not yet tried on a real call) · Rewritten in Python</td><td>Separating several remote speakers</td></tr><tr><td class="ph">iStore</td><td>Schema, migrations, full-text search · Meetings, attendees, people, segments · Message, action item and coaching tables, not yet used (partly) · Suggestions, translations, screen text, summaries (partly) · Encryption with passphrase and recovery key · Encrypted local backups · API for the other apps · Rewritten in Python</td><td>One person across sources · Vector search</td></tr><tr><td class="ph">iConnect</td><td>Nothing yet</td><td>MCP client and source registry · Gmail sync and filter · Slack sync: DMs, mentions, @here, @channel · Google Calendar sync · Zoom participants and transcripts · Knowledge search for iBrain · Drafts after you approve · Stand-in MCP server for tests</td></tr><tr><td class="ph">iBrain</td><td>Meeting-to-calendar matching, built for macOS Calendar (partly)</td><td>Local AI model in a helper process · Suggestions every 15 s · Answers from knowledge search · Action items, owners, commitments both ways, dedupe · Matching names to captions · Summaries, briefs, digests · Coaching metrics and WSS coverage</td></tr><tr><td class="ph">iShow</td><td>Live transcript window · Menu bar, record and stop · Settings and setup · Original beside translation · Passphrase unlock and recovery (not yet tried on a real call) · Health of all apps · Reading from iStore and the local channel</td><td>Suggestions as they arrive · Home: meetings, people, search, action items · Coaching scorecards · Approve drafts</td></tr><tr><td class="ph">Platform</td><td>Signed app with bundled Whisper and Python · 535 Swift tests · Local channel between apps · launchd keeps apps running (not yet tried on a real call) · Bundled, signed Python runtime · 105 Python tests · French and German quality benchmark (partly)</td><td>Installer zip for the new app</td></tr></tbody></table>
-<p class="note">Weighted by rough size: small 1, medium 2, large 3. Built and tested counts in full, built but not yet tried on a real call three quarters, partly built half. Tests use stand-ins for call apps and recorded audio; what needs macOS permissions on a real call is marked.</p>
+<h2>About 87% built: all eleven phases, waiting on a real call and your sign-ins</h2>
+<p class="lede">Every phase is built and tested on test folders with stand-ins: the six apps, live text in three languages with translation, Slack, Gmail, Calendar and Zoom reading, live suggestions from a local model, who said what, the Home window with notes, briefs, digest and search, coaching with WSS coverage, and drafts you approve. 546 Swift and 174 Python tests pass. What is left needs you: the passphrase, macOS permissions, a sign-in to each server, and a real call. Speaker separation is installed and tells three test voices apart.</p>
+<div class="bars"><div class="bar total"><span class="bn">All of it</span><span class="track"><i style="width:87%"></i></span><b>87%</b></div><div class="bar"><span class="bn">iOSService</span><span class="track"><i style="width:81%"></i></span><b>81%</b></div><div class="bar"><span class="bn">iCapture</span><span class="track"><i style="width:75%"></i></span><b>75%</b></div><div class="bar"><span class="bn">iParse</span><span class="track"><i style="width:91%"></i></span><b>91%</b></div><div class="bar"><span class="bn">iStore</span><span class="track"><i style="width:100%"></i></span><b>100%</b></div><div class="bar"><span class="bn">iConnect</span><span class="track"><i style="width:71%"></i></span><b>71%</b></div><div class="bar"><span class="bn">iBrain</span><span class="track"><i style="width:89%"></i></span><b>89%</b></div><div class="bar"><span class="bn">iShow</span><span class="track"><i style="width:96%"></i></span><b>96%</b></div><div class="bar"><span class="bn">Platform</span><span class="track"><i style="width:86%"></i></span><b>86%</b></div></div><table class="stack"><thead><tr><th>App</th><th>Built and working today</th><th>Left to build</th></tr></thead><tbody><tr><td class="ph">iOSService</td><td>Mic and system audio capture (not yet tried on a real call) · Per-app call activity and window titles (not yet tried on a real call) · Apple live speech · Permission checks and prompts (not yet tried on a real call) · Screenshots of a window or shared screen (not yet tried on a real call) · Captions and active speaker from six call apps (partly) · Vision OCR · Translation · Dictation hotkey and typing into any app (not yet tried on a real call) · Notifications (not yet tried on a real call) · Service API for the Python apps</td><td></td></tr><tr><td class="ph">iCapture</td><td>Call detection in all six apps, auto start and stop (not yet tried on a real call) · You and Them audio tracks with timestamps (not yet tried on a real call) · Screenshot every 10 s (not yet tried on a real call) · Finding the shared screen (partly) · Marking duplicate screenshots · Captions and names on the timeline (partly) · Meeting chat with its senders (not yet tried on a real call) · Rewritten in Python</td><td></td></tr><tr><td class="ph">iParse</td><td>Live English text, Apple + Whisper, revised in place · Echo filter · After-call Whisper transcript · Glossary per language · Language detection EN · FR · DE · French and German transcription, quality-checked (partly) · Translation both ways · Screen text from screenshots · Dictation text (not yet tried on a real call) · Rewritten in Python</td><td></td></tr><tr><td class="ph">iStore</td><td>Schema, migrations, full-text search · Meetings, attendees, people, segments · Messages, action items, coaching, drafts · Suggestions, translations, screen text, summaries · Encryption with passphrase and recovery key · Encrypted local backups · API for the other apps · One person across sources · Vector search · Redaction rules and export · Rewritten in Python</td><td></td></tr><tr><td class="ph">iConnect</td><td>MCP client and sign-ins (OAuth, keys) (not yet tried with your servers) · Gmail reading and filter (not yet tried with your servers) · Slack reading: DMs, mentions, @here, @channel (not yet tried with your servers) · Google Calendar reading (not yet tried with your servers) · Zoom participants and transcripts (not yet tried with your servers) · Knowledge search for iBrain (not yet tried with your servers) · Drafts after you approve (not yet tried with your servers) · Log of what left the Mac · Stand-in MCP servers for tests</td><td>CRM records for briefs (Salesforce, Gong)</td></tr><tr><td class="ph">iBrain</td><td>Local AI model in a helper process · Suggestions every 15 s (not yet tried on a real call) · Answers from history and knowledge search (not yet tried on a real call) · Action items, owners, commitments both ways, dedupe · Naming speakers from captions and attendees (not yet tried on a real call) · Separating several remote speakers (not yet tried on a real call) · Meeting-to-calendar matching (not yet tried on a real call) · Summaries, briefs, digests · Coaching metrics and WSS coverage · Follow-up, reply and calendar drafts</td><td></td></tr><tr><td class="ph">iShow</td><td>Live transcript window · Menu bar, record and stop · Settings and setup · Original beside translation · Passphrase unlock and recovery (not yet tried on a real call) · Health of all apps · Reading from iStore and the local channel · Suggestions as they arrive (not yet tried on a real call) · Home: today, meetings, people, items, search · Coaching scorecards and trends · Approve drafts · Privacy: redaction, export, outbound log · Server sign-in window</td><td></td></tr><tr><td class="ph">Platform</td><td>Signed app with bundled Whisper, model runner and Python · 546 Swift tests · Local channel between apps · launchd keeps apps running (not yet tried on a real call) · Bundled, signed Python runtime · 174 Python tests · French and German quality benchmark (partly) · Model benchmark beside Whisper</td><td>Installer zip for the new app</td></tr></tbody></table>
+<p class="note">From the build inventory in <code>docs/inventory.json</code> (82 items, recounted Dec 16). Weighted by rough size: small 1, medium 2, large 3. Built and tested counts in full, built but not yet tried on a real call or with your servers three quarters, partly built half. Tests use stand-ins for call apps and recorded audio; what needs macOS permissions on a real call is marked.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>What iStore keeps</h2>
 <table class="stack"><thead><tr><th>Group</th><th>Tables</th><th>What it answers</th></tr></thead><tbody>
 <tr><td class="ph">People</td><td><code>person</code>, <code>identity</code> (email, Slack ID, Zoom name, caption name)</td><td>One person across mail, Slack, calendar and call captions</td></tr>
-<tr><td class="ph">Messages</td><td><code>source</code> (with sync cursor), <code>thread</code>, <code>message</code>, <code>message_party</code> (from, to, cc, mention)</td><td>Your DMs, direct mentions, @here and @channel, and your replies; all mail except Promotions and Social, plus mail you sent</td></tr>
-<tr><td class="ph">Meetings</td><td><code>meeting</code>, <code>meeting_participant</code></td><td>Which call, which calendar event, who was invited and who spoke</td></tr>
-<tr><td class="ph">Capture</td><td><code>media</code> (audio, screenshot; a duplicate points to the first copy), <code>segment</code>, <code>translation</code>, <code>screen_text</code></td><td>What was said, in which language, by whom; what was shown in the meeting</td></tr>
-<tr><td class="ph">Intelligence</td><td><code>suggestion</code>, <code>action_item</code>, <code>summary</code>, <code>coaching_metric</code></td><td>What you owe, what you're owed, what was suggested and what you did with it</td></tr>
+<tr><td class="ph">Messages</td><td><code>source</code> (with sync cursor), <code>credential</code>, <code>thread</code>, <code>message</code>, <code>message_party</code> (from, to, cc, mention)</td><td>Your DMs, direct mentions, @here and @channel, and your replies; all mail except Promotions and Social, plus mail you sent</td></tr>
+<tr><td class="ph">Meetings</td><td><code>event</code> (recorded meetings and calendar events), <code>event_attendee</code></td><td>Which call, which calendar event, who was invited and who spoke</td></tr>
+<tr><td class="ph">Capture</td><td><code>media</code> (audio, screenshot; a duplicate points to the first copy), <code>transcript_segment</code>, <code>translation</code>, <code>screen_text</code>, <code>caption</code></td><td>What was said, in which language, by whom; what was shown in the meeting</td></tr>
+<tr><td class="ph">Intelligence</td><td><code>suggestion</code>, <code>action_item</code>, <code>summary</code>, <code>coaching_metric</code>, <code>coaching_note</code>, <code>embedding</code></td><td>What you owe, what you're owed, what was suggested and what you did with it; how the call went</td></tr>
+<tr><td class="ph">Out and privacy</td><td><code>draft</code>, <code>outbound</code>, <code>redaction</code></td><td>Drafts waiting for your approval, everything that left the Mac, and the words never to keep</td></tr>
 </tbody></table>
 <ul class="rules">
 <li>Times are UTC milliseconds from the system clock, with the meeting's time zone kept beside them.</li>
-<li>Derived rows (text, translations, items) record the model that made them and link back to the raw row. Nothing overwrites raw data.</li>
+<li>Derived rows (text, translations, items) record the model that made them and link back to the raw row. Nothing overwrites raw data, except redaction you confirm.</li>
 <li>Full-text search covers segments, messages and screen text. A vector index over the same text feeds iBrain's answers.</li>
 <li>Everything is encrypted: the database as a whole, and each audio and screenshot file on its own. Your passphrase or the recovery key opens it. New data is sealed with a public key, so a call can be recorded before you unlock. Encrypted backups go to a local folder.</li>
 </ul>

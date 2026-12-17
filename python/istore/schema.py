@@ -384,6 +384,65 @@ CREATE TRIGGER note_au AFTER UPDATE OF text ON note BEGIN
     INSERT INTO note_fts(rowid, text) VALUES (new.rowid, new.text);
 END;
 """),
+    (4, "server credentials", """
+-- Secrets for one source, read and written only by iConnect: OAuth tokens and the client it signed in
+-- with, or the key parameters of a server address. Never searched, never shown.
+CREATE TABLE credential (
+    source_id TEXT PRIMARY KEY REFERENCES source(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    data_json TEXT NOT NULL,
+    updated_at REAL NOT NULL
+);
+"""),
+    (5, "drafts, redaction and what left the Mac", """
+-- Every request that carried your words off the Mac: knowledge searches, drafts and tool calls other apps
+-- asked iConnect for. Reading Slack, Gmail and Calendar is not listed (it sends no text of yours).
+CREATE TABLE outbound (
+    id TEXT PRIMARY KEY,
+    at REAL NOT NULL,
+    app TEXT NOT NULL,
+    source_id TEXT,
+    kind TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    detail_json TEXT
+);
+CREATE INDEX idx_outbound_at ON outbound(at);
+
+-- Follow-ups iBrain proposes. Nothing is created at a service until you approve it in iShow; even then it
+-- becomes a draft there (an email or Slack draft), never a sent message.
+CREATE TABLE draft (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'proposed',
+    event_id TEXT REFERENCES event(id) ON DELETE SET NULL,
+    thread_id TEXT REFERENCES thread(id) ON DELETE SET NULL,
+    action_item_id TEXT REFERENCES action_item(id) ON DELETE SET NULL,
+    recipients_json TEXT,
+    subject TEXT,
+    body TEXT NOT NULL,
+    source_id TEXT,
+    external_id TEXT,
+    error TEXT,
+    model TEXT,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL
+);
+CREATE INDEX idx_draft_status ON draft(status, created_at);
+
+-- Terms replaced in stored text and in anything sent out (for example account numbers).
+CREATE TABLE redaction (
+    id TEXT PRIMARY KEY,
+    pattern TEXT NOT NULL,
+    is_regex INTEGER NOT NULL DEFAULT 0,
+    replacement TEXT NOT NULL DEFAULT '[redacted]',
+    created_at REAL NOT NULL
+);
+"""),
+    (6, "draft details", """
+-- What a draft needs besides its text: a calendar entry's start and end, a Slack channel, the message replied to.
+ALTER TABLE draft ADD COLUMN detail_json TEXT;
+ALTER TABLE draft ADD COLUMN approved_at REAL;
+"""),
 ]
 
 LATEST = MIGRATIONS[-1][0]
@@ -392,7 +451,8 @@ LATEST = MIGRATIONS[-1][0]
 WRITABLE = (
     "person", "identity", "event", "event_attendee", "transcript_segment", "message", "thread",
     "message_party", "action_item", "coaching_note", "media", "screen_text", "caption", "translation",
-    "suggestion", "summary", "coaching_metric", "note", "embedding", "source",
+    "suggestion", "summary", "coaching_metric", "note", "embedding", "source", "credential",
+    "outbound", "draft", "redaction",
 )
 
 

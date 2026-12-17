@@ -6,17 +6,19 @@ Plan rewritten 2026-12-14 for the six-app design. The single-app plan (Phases 0�
 
 ## Where things stand
 
-About **58% built**, weighted by rough size (inventory of 74 items on the architecture page). Phases 1 to 5 are built: the six apps run from one signed bundle, `build/next/PersonalCoach.app`. 535 Swift and 105 Python tests pass. The old single app is still the one in use until you switch over (Phase 5, steps below).
+All eleven phases are built and tested on test folders; what is left needs you (a passphrase, permissions, sign-ins and a real call). The six apps run from one signed bundle, `build/next/PersonalCoach.app`, which now also carries the local model runner. Phase 6 waits on a real sign-in to your Slack, Gmail and Calendar servers. Phase 8's speaker separation is installed (Dec 16) and waits only on a real call. The old single app is still the one in use until you switch over (Phase 5, steps below).
 
 **Measured on this Mac with recorded audio:**
 - Live English text 1.0% WER on the test call (Apple alone 1.9%), 0.3% after the call. Whisper's correction lands 0.9 s (p50) after Apple's line.
 - A call mixing English, French and German (synthetic voices): language right on 8 of 8 lines, 4.8% WER, translation shown 0.5 s (p50) after a line.
 - iShow on the new apps, end to end on a test folder: the setup window opens while the store is new, the live window opens when a call starts and shows each line with its translation beside it.
+- iConnect against a stand-in MCP server with its own sign-in server, as real processes on a test folder: the sign-in window opens by itself for a server without tokens, shows it connected after the browser sign-in, and does not open again when iShow or iConnect restart.
+- Local model on the reference call, with Whisper decoding beside it (Dec 15): Qwen3.5-9B found 6 of 6 expected action items, 0 bad JSON answers, 7.7 s per 15 s cycle (p50, worst 11.9 s), 16 tokens/s, 6.4 GB. Gemma-4-12B also 6 of 6, but 9.2 s (worst 23.9 s, longer than a cycle) and 7.7 GB. Qwen3.5-9B stays the default; Gemma can be chosen in Settings › Assistant. Whisper slowed from 1.24 s to 1.34 s per chunk beside Gemma.
 - Channel round trip 0.13 ms p95; audio from Swift to Python 0.6 ms p95. Encrypted store: Argon2id passphrase check about 0.5 s; today's data imported in a dry run.
 
 **Not yet verified:** anything on a real call with the new apps, because iOSService doesn't have its macOS permissions yet (microphone, screen recording, speech, Accessibility, calendar); starting at login; French and German on real speech. From the old app, still unverified: Teams auto-detection, switching mic devices, a second monitor, long meetings.
 
-**Your steps to switch over:** quit the old app (both would record the same call), open `build/next/PersonalCoach.app`, set your passphrase and save the recovery key, press **Start at login** and allow it in Login Items, give iOSService its permissions in Setup, and import the old app's data in Setup. Optionally download Apple's French and German speech models in Setup. After a real call works, quit and delete the old app.
+**Your steps to switch over:** quit the old app (both would record the same call), open `build/next/PersonalCoach.app`, set your passphrase and save the recovery key, press **Start at login** and allow it in Login Items, give iOSService its permissions in Setup, and import the old app's data in Setup. Sign in to Slack, Gmail and Google Calendar when the sign-in window asks (once; it asks again only if a sign-in stops working). Optionally download Apple's French and German speech models in Setup. After a real call works, quit and delete the old app.
 
 Background: [PHASE1-SPIKE.md](PHASE1-SPIKE.md) (engine choice), [PHASE1-STREAMING.md](PHASE1-STREAMING.md) (live transcription design).
 
@@ -145,6 +147,18 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - Gmail, Slack and Calendar as in Decisions; Zoom participants and transcripts after calls; CRM records (Salesforce, Gong) for meeting briefs.
 - Polls every 60 s from a cursor, removes duplicates by message ID, stores server credentials encrypted in iStore.
 
+**Built so far (Dec 15):** the connection layer.
+- MCP client over Streamable HTTP (JSON or event-stream answers, sessions, paged tool lists). Two ways to sign in: OAuth with a browser sign-in (MCP authorization: metadata discovery, registration with the sign-in server unless a client id is set, PKCE, refresh tokens), or a key in the server address. https only.
+- Servers in iStore's `source` table, secrets in a new `credential` table (schema 4), so both are encrypted. Your Slack, Gmail and Google Calendar servers are added on the first unlock, waiting for a sign-in; nothing is sent to them before you sign in.
+- A sign-in is asked for only when iConnect has no usable one: none saved, or refused by the server or its sign-in server. Expired access tokens are refreshed without asking; a locked store or an unreachable server never asks.
+- iShow: a sign-in window that opens by itself for just those servers (without taking focus during a call), a menu item while any need it, and Settings › Connections to add, check, sign out or remove servers.
+- Only reading tools can be called (get, list, search, read…). Drafts come in Phase 11.
+- Stand-in server: `python/run.py iconnect standin`.
+
+**Reading (Dec 15):** Slack, Gmail, Calendar and Zoom readers in iConnect, run on each server's schedule from a saved cursor and by the rules in Decisions. Messages, threads, people and identities go to iStore; calendar events carry attendees and are linked to recorded meetings; Zoom adds participants and its transcript after a call. Settings › Connections shows when each server was last read and has Read now. Tested against stand-ins shaped like the Workato Slack, Gmail and Calendar tools.
+
+**Done when (not yet):** one real sign-in to each of your three servers, then a day of reading that matches what Slack, Gmail and Calendar show. Their sign-in servers allow registration, but whether they accept PersonalCoach with a `127.0.0.1` return address shows only on the first sign-in; if not, a client id from whoever runs them goes in Settings › Connections. The readers find tools by name, so a server whose tool names or answers differ from the stand-ins needs a small change. CRM (Salesforce, Gong) waits for those servers.
+
 ### 7. Live suggestions (iBrain)
 - Local AI model helper (llama.cpp server). Choose between 8B and 14B models by quality, speed and memory beside Whisper on the reference calls.
 - Every 15 s on the latest minutes plus retrieved context: action items with owners, reminders, coaching nudges, answers. Only new ones are sent.
@@ -152,23 +166,40 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - Port meeting-to-calendar matching from today's matcher.
 - iShow: suggestions panel; accept, edit or dismiss action items.
 
+**Built (Dec 15):** llama-server (llama.cpp b12977, Metal) started by iBrain on 127.0.0.1 and stopped after 10 idle minutes; answers constrained to a JSON schema. Chat models Qwen3.5-9B (default) and Gemma-4-12B, embeddings EmbeddingGemma 2, all in `~/Library/Application Support/PersonalCoach/models`. Every 15 s during a call: action items with owners and due dates, reminders, coaching nudges and questions it can answer, each only once (same meaning found by embedding similarity). Answers come from your history (vector search in iStore) and from knowledge servers through `connect.search` (the phrase only, logged). Memory search and Q&A over meetings, messages and notes. Model comparison: `pc-python ibrain bench`.
+
 ### 8. Who said what
 - Separate several remote speakers on the Them track with a local model.
 - Name them from captions and active-speaker labels, Zoom participant lists and calendar attendees.
 - One identity per person across Slack, email, calendar and captions.
 - Meeting chat (Zoom, Teams and others) read from the call app where it shows it, stored with the sender.
 
+**Built (Dec 15):** after each call, lines on the Them track are named from captions, then from voices (speaker separation, when installed), then from the only other attendee. Names are linked to people; people seen through Slack, Gmail, Calendar, captions and Zoom are merged when it is safe (same full name and no conflicting email or Slack id, or an address made from the name). Voiceprints recognise a voice in the next call. Meeting chat is read through Accessibility and stored with its senders.
+
+**Installed (Dec 16):** speaker separation from three files you downloaded (sherpa-onnx 2.0.4 with onnxruntime, pyannote segmentation 3.0, 3D-Speaker CAM++). `scripts/vendor-speakers.sh` checks each against a pinned SHA-256, unpacks the wheels into `python/vendor` without running anything from them, strips the build machines' library search paths, signs the libraries with the local certificate, and puts only the two model files (and the segmentation licence) in `~/Library/Application Support/PersonalCoach/models/speakers`. The bundle carries it (`Contents/Resources/app/vendor/sherpa_onnx`, 35 MB). Tested with three macOS system voices in a 47 s conversation: every line went to the right voice, with or without the number of people given, in about 1.6 s. A voice was recognised in a later recording. After a call with captions on only one line per person, every line was named; in a second call with no captions, every line was named by voiceprint (`tests/test_who_said_what.py`, `RealVoiceTests`). Not yet tried on a real call, where voices are closer and audio is compressed.
+
 ### 9. Home app and cross-source intelligence
 - iShow home: meetings, people, search, action items.
 - iBrain: commitments in both directions, duplicates merged across sources, stale reminders, summaries, pre-meeting brief, daily digest, Q&A over history.
 
+**Built (Dec 15):** meeting notes after each call (summary, decisions, open questions; long calls in parts), with action items as suggestions you accept or dismiss. Commitments found in Slack and Gmail every 30 minutes, both directions. The same task from a call, Slack and email is one item (same owner and same meaning). A brief for each calendar meeting 3 hours ahead from earlier meetings, open items and recent messages with those people. A digest each morning after 7:00 with a notification. iShow's Home window: Today, Meetings (notes, items, brief, coaching, transcript, chat), People, Action Items, Drafts, Coaching, Search & Ask.
+
 ### 10. Coaching
 - Per-call metrics, WSS discovery coverage, live nudges and scorecards. Filler words for each language.
+
+**Built (Dec 15):** after every call: talk ratio, pace, filler words (English, French, German), questions and open questions, longest monologue, interruptions both ways. After customer calls (anyone outside your email domain): which of 20 WSS areas were covered (Value Framework, the four Value Drivers, CUP of MEDDPICC), each with a quote that must appear in the transcript, and the 7 dimensions of the WSS Manager Coaching Rubric (levels 1–5) with strengths and what to try next. During a call, rule-based nudges (a monologue over 90 s, over 80% of the talking in 5 minutes) without the model. Trends over recent calls in Home › Coaching.
 
 ### 11. Follow-ups and hardening
 - Follow-up drafts in Gmail or Slack through iConnect after you approve them in iShow. The app never sends. Optional task and calendar entries, each after approval.
 - Redaction of terms you choose (for example account numbers) in stored text.
 - Long meetings, mic switching, second monitor and full screen, all-day running, crash recovery, per-source pause, export, a log of what left the Mac.
+
+**Built (Dec 15):**
+- Drafts: a follow-up email proposed after each customer call (to the attendees outside your company, from the notes), a reply to a message waiting for you (Gmail in the thread, Slack in place or in the thread), and a calendar entry for an action item (on your calendar only, no invitations). They wait in Home › Drafts, where you edit, approve or discard them. Only your approval hands one to iConnect, which creates a Gmail or Slack draft or a calendar entry with draft tools only (never send, post, schedule, forward or invite) and logs it first. You send drafts yourself.
+- Redaction rules (words, phrases or expressions) applied to every text stored from then on, and to text stored earlier only after you confirm (it cannot be undone). Export of a decrypted copy, after a warning. The log of everything that left the Mac. All in Settings › Privacy.
+- Hardening notes: [SECURITY.md](SECURITY.md).
+
+**Not yet verified:** all-day running, long meetings, mic switching and a second monitor need real calls on the new apps.
 
 ## First steps
 
@@ -178,7 +209,9 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 
 ## Open points
 
-- Your MCP and knowledge servers: address, sign-in, call limits, tool list. Blocks Phase 6 and knowledge answers in Phase 7; a stand-in server covers development until then.
+- Your MCP servers: Slack, Gmail and Google Calendar given (Workato, OAuth sign-in). Still open: whether their sign-in accepts PersonalCoach's registration (first sign-in tells), their call limits, a Zoom server, and the knowledge servers for Phase 7. Drafts need `create_draft` / `create_reply_draft` (Gmail), `create_message_draft` (Slack) and `create_default_event` (Calendar) on those servers; the stand-ins assume those names.
+- Speaker separation on real calls (Phase 8): the voice threshold (0.6) and clustering threshold (0.5) are tuned on test voices only; check them on your first calls with several remote people.
+- onnxruntime (inside the sherpa-onnx wheel, MIT) ships without its licence text; add it to `Resources/licenses` before the app is shared with anyone.
 - Model helpers outside iOSService: drawn this way and assumed in Phase 1, not yet confirmed.
 - Backup folder: on the same disk it won't survive a disk failure or a lost Mac. An external drive or Time Machine would; files stay encrypted either way.
 - Phase 4 needs public French and German test audio downloaded, with your OK at the time.
@@ -192,5 +225,5 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - **Lost keys:** forgetting both the passphrase and the recovery key loses all data by design.
 - **Seven processes:** version mismatch between apps. Versioned contracts; one bundle ships them together.
 - **MCP call volume:** polling every 60 s. Cursors and one search per poll; the interval adapts to server limits.
-- **Data leaving the Mac:** search phrases for answers. Phrases only, never transcript text, and each one logged.
+- **Data leaving the Mac:** search phrases for answers, and drafts you approve. Phrases only, never transcript text; drafts only after your click; each one logged and redacted first.
 - **Recording law:** recording calls without telling participants is a criminal offence in Germany and France and needs everyone's consent in some US states. You've decided this is your call.

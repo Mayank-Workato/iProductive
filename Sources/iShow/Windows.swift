@@ -6,7 +6,7 @@ import SwiftUI
 /// unlock window at launch) without taking focus from the call.
 @MainActor
 final class Windows: NSObject, NSWindowDelegate {
-    enum Kind: String, CaseIterable { case live, unlock, settings, setup, services }
+    enum Kind: String, CaseIterable { case home, live, unlock, settings, setup, services, signIn }
 
     private unowned let app: AppState
     private var windows: [Kind: NSWindow] = [:]
@@ -63,6 +63,9 @@ final class Windows: NSObject, NSWindowDelegate {
             w.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
             w.setFrameAutosaveName("PersonalCoach.live")
             if !w.setFrameUsingName("PersonalCoach.live") { placeLive(w) }
+        } else if kind == .home {
+            w.setFrameAutosaveName("PersonalCoach.home")
+            if !w.setFrameUsingName("PersonalCoach.home") { w.center() }
         } else {
             w.center()
         }
@@ -71,22 +74,26 @@ final class Windows: NSObject, NSWindowDelegate {
 
     private func placeLive(_ w: NSWindow) {
         guard let screen = NSScreen.main?.visibleFrame else { return }
-        let size = NSSize(width: min(820, screen.width * 0.5), height: min(520, screen.height * 0.6))
+        let size = NSSize(width: min(1080, screen.width * 0.6), height: min(560, screen.height * 0.6))
         w.setFrame(NSRect(x: screen.maxX - size.width - 20, y: screen.minY + 20, width: size.width, height: size.height),
                    display: false)
     }
 
     func content(_ kind: Kind) -> (AnyView, String, NSSize, Bool) {
         switch kind {
+        case .home:
+            return (AnyView(HomeView(model: app.home, store: app.store, unlock: { [weak self] in self?.show(.unlock) })),
+                    "PersonalCoach", NSSize(width: 1040, height: 680), true)
         case .live:
             return (AnyView(LiveView(live: app.live, store: app.store, settings: app.settings,
-                                     unlock: { [weak self] in self?.show(.unlock) })),
-                    "PersonalCoach — Live", NSSize(width: 820, height: 520), true)
+                                     suggestions: app.suggestions, unlock: { [weak self] in self?.show(.unlock) })),
+                    "PersonalCoach — Live", NSSize(width: 1080, height: 560), true)
         case .unlock:
             return (AnyView(UnlockView(store: app.store, done: { [weak self] in self?.close(.unlock) })),
                     "PersonalCoach", NSSize(width: 460, height: 320), false)
         case .settings:
-            return (AnyView(SettingsView(settings: app.settings, store: app.store)),
+            return (AnyView(SettingsView(settings: app.settings, store: app.store, connections: app.connections,
+                                             privacy: app.privacy)),
                     "PersonalCoach Settings", NSSize(width: 600, height: 520), false)
         case .setup:
             return (AnyView(SetupView(setup: app.setup, store: app.store, services: app.services,
@@ -94,6 +101,9 @@ final class Windows: NSObject, NSWindowDelegate {
                     "PersonalCoach Setup", NSSize(width: 620, height: 760), false)
         case .services:
             return (AnyView(ServicesView(model: app.services)), "PersonalCoach Services", NSSize(width: 620, height: 300), false)
+        case .signIn:
+            return (AnyView(SignInView(model: app.connections, close: { [weak self] in self?.close(.signIn) })),
+                    "PersonalCoach — Sign In", NSSize(width: 540, height: 580), false)
         }
     }
 

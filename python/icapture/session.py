@@ -14,6 +14,7 @@ from pc_common.clock import now_ms
 
 from . import calendar, screens
 from .captions import CaptionTracker, caption_area, parse_lines
+from .chat import ChatTracker, chat_area, is_me, parse_messages
 from .detector import Call
 
 log = logging.getLogger("pc.icapture")
@@ -42,7 +43,8 @@ class CallSession:
         self.finder = screens.DuplicateFinder()
         self.paths: dict[str, str] = {}
         self.captions = CaptionTracker()
-        self.counts = {"screenshots": 0, "duplicates": 0, "blank": 0, "captions": 0, "audio_packets": 0}
+        self.chat = ChatTracker()
+        self.counts = {"screenshots": 0, "duplicates": 0, "blank": 0, "captions": 0, "chat": 0, "audio_packets": 0}
         self.notes: list[str] = []
         self._uploads: dict[str, str] = {}
         self._queues: dict[str, asyncio.Queue] = {}
@@ -234,6 +236,24 @@ class CallSession:
             for r in rows:
                 self.publish("caption", r)
         self.counts["captions"] = len(self.captions.rows)
+        await self.read_chat(nodes)
+        return len(rows)
+
+    async def read_chat(self, nodes: list[dict]) -> int:
+        """Meeting chat from the same Accessibility read; each message stored once, with its sender."""
+        new = self.chat.update(parse_messages(chat_area(nodes, self.call.bundle_id)))
+        if not new:
+            return 0
+        now = time.time()
+        rows = [{"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"chat:{self.event_id}:{key}")), "event_id": self.event_id,
+                 "source": "meeting_chat", "external_id": f"{self.event_id}:{key}", "sender_name": sender,
+                 "body": text, "sent_at": now, "is_from_me": int(is_me(sender)),
+                 "metadata_json": json.dumps({"app": self.call.app_name, "time_shown": when})}
+                for key, sender, when, text in new]
+        await self.put("message", rows)
+        for r in rows:
+            self.publish("chat", {k: r[k] for k in ("id", "event_id", "sender_name", "body", "sent_at", "is_from_me")})
+        self.counts["chat"] += len(rows)
         return len(rows)
 
     # ------------------------------------------------------------ stop

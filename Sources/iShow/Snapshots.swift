@@ -39,10 +39,26 @@ enum Snapshots {
             try? renderPNG(DictationHUD(state: d).padding(10), size: NSSize(width: 440, height: 64),
                            to: dir.appendingPathComponent("dictation-\(i).png"))
         }
+        app.connections.preview(signInWindow: false)
+        try? renderPNG(ConnectionsTab(model: app.connections), size: NSSize(width: 600, height: 520),
+                       to: dir.appendingPathComponent("settings-connections.png"))
+        app.connections.preview(signInWindow: true)
+        app.privacy.preview()
+        app.store.preview(state: "unlocked", spool: 0)
+        try? renderPNG(PrivacyTab(model: app.privacy, store: app.store), size: NSSize(width: 600, height: 620),
+                       to: dir.appendingPathComponent("settings-privacy.png"))
         app.live.preview(call: nil, lines: [])
-        try? renderPNG(LiveView(live: app.live, store: app.store, settings: app.settings),
-                       size: NSSize(width: 820, height: 360), to: dir.appendingPathComponent("live-idle.png"))
-        print("wrote \(written.count + 6) pictures to \(dir.path)")
+        app.suggestions.preview(eventID: "none")
+        try? renderPNG(LiveView(live: app.live, store: app.store, settings: app.settings, suggestions: app.suggestions),
+                       size: NSSize(width: 1080, height: 360), to: dir.appendingPathComponent("live-idle.png"))
+        // The Home window's other sections.
+        for s in [HomeModel.Section.meetings, .people, .items, .drafts, .coaching, .search] {
+            app.home.preview(section: s)
+            try? renderPNG(HomeView(model: app.home, store: app.store),
+                           size: NSSize(width: 1040, height: s == .meetings ? 1500 : (s == .drafts ? 900 : 680)),
+                           to: dir.appendingPathComponent("home-\(s.rawValue).png"))
+        }
+        print("wrote \(written.count + 14) pictures to \(dir.path)")
     }
 
     /// Sample state: a call mixing English, French and German, with translations.
@@ -80,6 +96,9 @@ enum Snapshots {
                                    + "(Setup › Speech › Download)"])
         app.setup.preview()
         app.settings.preview()
+        app.connections.preview()
+        app.suggestions.preview(eventID: "sample")
+        app.home.preview()
     }
 
     /// While running: pictures of the open windows every 2 s, for checking a live call end to end.

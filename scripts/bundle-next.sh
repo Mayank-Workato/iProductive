@@ -6,8 +6,13 @@ set -euo pipefail
 #   Contents/MacOS/iShow                      the home app (main executable)
 #   Contents/MacOS/pc-python                  starts a Python app: pc-python <app>
 #   Contents/Helpers/iOSService.app           every macOS call; holds every permission
+#   Contents/Helpers/whisper-server           Whisper (iParse runs it)
+#   Contents/Helpers/llama/llama-server       the local model runner (iBrain runs it; models stay in
+#                                             ~/Library/Application Support/PersonalCoach/models)
 #   Contents/Resources/python/                CPython runtime (no Homebrew needed)
 #   Contents/Resources/app/                   istore, icapture, iparse, ibrain, iconnect + vendor
+#                                             (vendor/sherpa_onnx: speaker separation, when
+#                                             scripts/vendor-speakers.sh has installed it)
 #   Contents/Library/LaunchAgents/*.plist     one agent per service, registered by iShow
 #
 # Usage: scripts/bundle-next.sh [--release]
@@ -65,6 +70,13 @@ cp "$STAGE/Contents/Frameworks/"*.dylib "$C/Frameworks/"
 cp "$STAGE/Contents/Resources/licenses/"* "$C/Resources/licenses/"
 rm -rf "$STAGE"
 
+echo "--- Model runner (iBrain runs it)"
+LLAMA="$ROOT/.vendor/llama.cpp/runtime"
+[ -x "$LLAMA/llama-server" ] || { echo "missing $LLAMA/llama-server (scripts/vendor-llama.sh)"; exit 1; }
+mkdir -p "$C/Helpers/llama"
+cp "$LLAMA/llama-server" "$LLAMA/"*.dylib "$C/Helpers/llama/"
+cp "$LLAMA/LICENSE" "$C/Resources/licenses/llama.cpp-LICENSE"
+
 echo "--- Python runtime"
 PYR="$C/Resources/python"
 mkdir -p "$PYR/bin" "$PYR/lib"
@@ -84,6 +96,12 @@ mkdir -p "$A"
 rsync -a --exclude '__pycache__' --exclude 'tests' --exclude 'devstack.py' --exclude 'run_tests.py' \
     "$ROOT/python/" "$A/"
 "$PYR/bin/python3" -I -m compileall -q -j 0 "$A" >/dev/null
+if [ -d "$A/vendor/sherpa_onnx" ]; then
+    cp "$ROOT"/python/vendor/sherpa_onnx-*.dist-info/licenses/LICENSE "$C/Resources/licenses/sherpa-onnx-LICENSE"
+    echo "  speaker separation included (its models stay in ~/Library/Application Support/PersonalCoach/models/speakers)"
+else
+    echo "  speaker separation not installed (scripts/vendor-speakers.sh): lines are named from captions only"
+fi
 
 echo "--- Launch agents"
 agent() {  # label program [arg]
@@ -139,6 +157,7 @@ sign() {  # quiet unless it fails
 find "$PYR" "$A" "$C/Frameworks" "$C/Helpers" -maxdepth 6 \( -name '*.so' -o -name '*.dylib' \) -type f -print0 |
     while IFS= read -r -d '' f; do sign "$f"; done
 sign --identifier com.personalcoach.whisper-server --entitlements "$ROOT/scripts/helper.entitlements" "$C/Helpers/whisper-server"
+sign --identifier com.personalcoach.llama-server --entitlements "$ROOT/scripts/helper.entitlements" "$C/Helpers/llama/llama-server"
 sign --identifier com.personalcoach.python --entitlements "$PKG/python.entitlements" "$PYR/bin/python3.14"
 sign --identifier com.personalcoach.pc-python "$C/MacOS/pc-python"
 sign --entitlements "$PKG/iOSService.entitlements" "$C/Helpers/iOSService.app"

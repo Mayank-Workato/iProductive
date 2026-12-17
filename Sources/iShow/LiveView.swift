@@ -6,21 +6,33 @@ struct LiveView: View {
     @ObservedObject var live: LiveModel
     @ObservedObject var store: StoreModel
     @ObservedObject var settings: SettingsModel
+    @ObservedObject var suggestions: SuggestionsModel
     var unlock: () -> Void = {}
     @State private var follow = true
+    @AppStorage("PersonalCoach.showSuggestions") private var showSuggestions = true
 
     var body: some View {
         VStack(spacing: 0) {
             header
             banners
             Divider()
-            if live.transcript.lines.isEmpty {
-                empty
-            } else {
-                lines
+            HStack(spacing: 0) {
+                Group {
+                    if live.transcript.lines.isEmpty {
+                        empty
+                    } else {
+                        lines
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                if showSuggestions {
+                    Divider()
+                    SuggestionsPanel(model: suggestions)
+                }
             }
         }
         .frame(minWidth: 520, minHeight: 260)
+        .task(id: live.shown?.eventID) { await suggestions.load(eventID: live.shown?.eventID) }
     }
 
     // MARK: Header
@@ -50,6 +62,15 @@ struct LiveView: View {
             }
             Toggle(isOn: $follow) { Image(systemName: "arrow.down.to.line") }
                 .toggleStyle(.button).help("Follow new lines")
+            Toggle(isOn: $showSuggestions) {
+                Image(systemName: "sidebar.right")
+                    .overlay(alignment: .topTrailing) {
+                        if !showSuggestions && suggestions.list.newCount > 0 {
+                            Circle().fill(Color.accentColor).frame(width: 6, height: 6).offset(x: 3, y: -3)
+                        }
+                    }
+            }
+            .toggleStyle(.button).help("Show suggestions")
             Toggle(isOn: $settings.liveOnTop) { Image(systemName: "pin") }
                 .toggleStyle(.button).help("Keep this window above other windows")
             if live.isRecording {

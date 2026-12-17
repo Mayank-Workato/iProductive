@@ -12,9 +12,10 @@ struct IShowApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(app: app, live: app.live, store: app.store, services: app.services)
+            MenuContent(app: app, live: app.live, store: app.store, services: app.services,
+                        connections: app.connections)
         } label: {
-            MenuIcon(live: app.live, store: app.store, services: app.services)
+            MenuIcon(live: app.live, store: app.store, services: app.services, connections: app.connections)
         }
     }
 }
@@ -42,6 +43,10 @@ final class AppState: ObservableObject {
     let live: LiveModel
     let settings: SettingsModel
     let setup: SetupModel
+    let connections: ConnectionsModel
+    let suggestions: SuggestionsModel
+    let home: HomeModel
+    let privacy: PrivacyModel
     private(set) lazy var windows = Windows(app: self)
     private var askedToUnlock = false
 
@@ -56,6 +61,10 @@ final class AppState: ObservableObject {
         live = LiveModel(hub: hub)
         settings = SettingsModel(hub: hub)
         setup = SetupModel(hub: hub)
+        connections = ConnectionsModel(hub: hub)
+        suggestions = SuggestionsModel(hub: hub)
+        home = HomeModel(hub: hub)
+        privacy = PrivacyModel(hub: hub)
     }
 
     func start() {
@@ -74,6 +83,12 @@ final class AppState: ObservableObject {
             self.askedToUnlock = true
             self.windows.show(.unlock, activate: state == "new" || self.live.call == nil)
         }
+        // Only when iConnect has no usable sign-in or key for a server; never takes focus from a call.
+        connections.openBrowser = snapshots == nil
+        connections.onNeedsPerson = { [weak self] in
+            guard let self else { return }
+            self.windows.show(.signIn, activate: self.live.call == nil)
+        }
         // A call already running when iShow started.
         if let call = live.call { live.onCallStarted?(call) }
         if let dir = snapshots {
@@ -87,6 +102,7 @@ struct MenuIcon: View {
     @ObservedObject var live: LiveModel
     @ObservedObject var store: StoreModel
     @ObservedObject var services: ServicesModel
+    @ObservedObject var connections: ConnectionsModel
 
     var body: some View {
         if live.isRecording {
@@ -95,6 +111,8 @@ struct MenuIcon: View {
             Image(systemName: "exclamationmark.triangle")
         } else if store.state == "locked" || store.state == "new" {
             Image(systemName: "lock.circle")
+        } else if !connections.needing.isEmpty {
+            Image(systemName: "person.crop.circle.badge.exclamationmark")
         } else {
             Image(systemName: "waveform.circle")
         }
@@ -106,6 +124,7 @@ struct MenuContent: View {
     @ObservedObject var live: LiveModel
     @ObservedObject var store: StoreModel
     @ObservedObject var services: ServicesModel
+    @ObservedObject var connections: ConnectionsModel
 
     var body: some View {
         if let call = live.call {
@@ -116,6 +135,8 @@ struct MenuContent: View {
         Text(store.summary)
         Text(services.summary)
         Divider()
+        Button("Open PersonalCoach") { app.windows.show(.home) }
+            .keyboardShortcut("o")
         Button("Show Live Window") { app.windows.show(.live) }
             .keyboardShortcut("l")
         if live.isRecording {
@@ -129,6 +150,12 @@ struct MenuContent: View {
         case "locked": Button("Unlock…") { app.windows.show(.unlock) }
         case "unlocked": Button("Lock") { Task { await store.lock() } }
         default: EmptyView()
+        }
+        let needing = connections.needing.count
+        if needing > 0 {
+            Button(needing == 1 ? "Sign In to \(connections.needing[0].name)…" : "Sign In to \(needing) Servers…") {
+                app.windows.show(.signIn)
+            }
         }
         Button("Settings…") { app.windows.show(.settings) }
             .keyboardShortcut(",")

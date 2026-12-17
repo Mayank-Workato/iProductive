@@ -17,12 +17,14 @@ import re
 import shutil
 import time
 import uuid
+from array import array
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
 from pysqlite3 import dbapi2 as sqlite
 
-from . import crypto, schema
+from . import crypto, privacy, schema
+from .vectors import VectorIndex, dot, floats, normalised
 from .crypto import Keyring, MediaReader, MediaWriter, Unlocked, WrongSecret
 
 log = logging.getLogger("pc.istore")
@@ -102,6 +104,8 @@ class Store:
         self.keys: Unlocked | None = None
         self.db: sqlite.Connection | None = None
         self._columns: dict[str, dict[str, dict]] = {}
+        self._vectors: dict[str, VectorIndex] = {}
+        self._rules: list | None = None   # redaction rules, loaded on first use
         self._spool_seq = 0
         self.listeners: list[Callable[[str, str, list], None]] = []
         for d in (self.root, self.media_dir, self.spool_dir):
@@ -148,6 +152,8 @@ class Store:
         self.db = None
         self.keys = None
         self._columns.clear()
+        self._vectors.clear()
+        self._rules = None
 
     def change_passphrase(self, new_passphrase: str) -> None:
         self._need_unlocked()
@@ -236,6 +242,15 @@ class Store:
         return self._put(table, rows, conflict)
 
     def _put(self, table: str, rows: list[dict], conflict: list[str] | None, notify: bool = True) -> dict:
+        if table == "redaction":
+            for r in rows:
+                if isinstance(r, dict) and "pattern" in r:
+                    try:
+                        privacy.check(r["pattern"], bool(r.get("is_regex")))
+                    except ValueError as e:
+                        raise StoreError(f"redaction: {e}") from None
+        if table in privacy.REDACT_COLUMNS:
+            rows = privacy.redact_rows(self.redaction_rules(), table, rows)
         pk = self.primary_key(table)
         target = conflict or pk
         self._check_cols(table, target)
@@ -285,6 +300,10 @@ class Store:
         except Exception:
             self.db.execute("ROLLBACK")
             raise
+        if table == "embedding":
+            self._index_rows(rows)
+        if table == "redaction":
+            self._rules = None
         if notify:
             self._notify(table, "put", ids)
         return {"saved": len(rows), "ids": ids}
@@ -293,6 +312,7 @@ class Store:
         """Inserts rows whose primary key is not stored yet; never changes stored rows."""
         self._need_unlocked()
         n = 0
+        rows = privacy.redact_rows(self.redaction_rules(), table, rows)
         self.db.execute("BEGIN")
         try:
             for row in rows:
@@ -339,6 +359,10 @@ class Store:
             # Repeated screenshots point at their first copy's file; keep it while any row uses it.
             if self.db.execute("SELECT 1 FROM media WHERE path = ? LIMIT 1", (p,)).fetchone() is None:
                 (self.media_dir / p).unlink(missing_ok=True)
+        if table == "embedding":
+            self._vectors.clear()  # rebuilt on the next search
+        if table == "redaction":
+            self._rules = None
         if notify:
             self._notify(table, "delete", list(ids))
         return {"deleted": n}
@@ -352,23 +376,36 @@ class Store:
         where = " AND ".join(f"{c} = ?" for c in pk)
         return row_dict(self.db.execute(f"SELECT * FROM {table} WHERE {where}", [key[c] for c in pk]).fetchone())
 
-    def query(self, table: str, where: dict | None = None, order_by: str | None = None,
-              limit: int = 100, offset: int = 0) -> list[dict]:
-        """Rows matching every equality in `where` (a list value means IN, None means IS NULL).
-        order_by: a column, optionally with ' desc'."""
-        self._need_unlocked()
-        where = where or {}
+    _OPS = {">": ">", ">=": ">=", "<": "<", "<=": "<=", "!=": "!=", "like": "LIKE", "not_null": "IS NOT NULL"}
+
+    def _where(self, table: str, where: dict) -> tuple[list[str], list]:
+        """Clauses for `where`: a value means equality, a list IN, None IS NULL, and an object of operators
+        ({">": 5, "<=": 9}, {"!=": "done"}, {"like": "%x%"}, {"not_null": true}) a comparison."""
         self._check_cols(table, where)
         clauses, params = [], []
         for c, v in where.items():
             if v is None:
                 clauses.append(f"{c} IS NULL")
             elif isinstance(v, list):
-                clauses.append(f"{c} IN ({', '.join('?' * len(v))})")
+                clauses.append(f"{c} IN ({', '.join('?' * len(v))})" if v else "0")
                 params += [_to_sql(x) for x in v]
+            elif isinstance(v, dict) and v and set(v) <= set(self._OPS) and "$b64" not in v:
+                for op, x in v.items():
+                    if op == "not_null":
+                        clauses.append(f"{c} IS NOT NULL")
+                    else:
+                        clauses.append(f"{c} {self._OPS[op]} ?")
+                        params.append(_to_sql(x))
             else:
                 clauses.append(f"{c} = ?")
                 params.append(_to_sql(v))
+        return clauses, params
+
+    def query(self, table: str, where: dict | None = None, order_by: str | None = None,
+              limit: int = 100, offset: int = 0) -> list[dict]:
+        """Rows matching every condition in `where` (see _where). order_by: a column, optionally with ' desc'."""
+        self._need_unlocked()
+        clauses, params = self._where(table, where or {})
         sql = f"SELECT * FROM {table}"
         if clauses:
             sql += " WHERE " + " AND ".join(clauses)
@@ -385,12 +422,11 @@ class Store:
 
     def count(self, table: str, where: dict | None = None) -> int:
         self._need_unlocked()
-        where = where or {}
-        self._check_cols(table, where)
+        clauses, params = self._where(table, where or {})
         sql = f"SELECT count(*) FROM {table}"
-        if where:
-            sql += " WHERE " + " AND ".join(f"{c} = ?" for c in where)
-        return self.db.execute(sql, [_to_sql(v) for v in where.values()]).fetchone()[0]
+        if clauses:
+            sql += " WHERE " + " AND ".join(clauses)
+        return self.db.execute(sql, params).fetchone()[0]
 
     def search(self, text: str, limit: int = 50, kinds: list[str] | None = None) -> list[dict]:
         """Full-text search over transcript lines, messages, screen text and notes, newest first."""
@@ -427,6 +463,85 @@ class Store:
             hits += [row_dict(r) for r in self.db.execute(queries[k], (match, limit))]
         hits.sort(key=lambda h: h["ts"] or 0, reverse=True)
         return hits[:limit]
+
+    # ------------------------------------------------------------ vectors
+
+    def _index_rows(self, rows: list[dict]) -> None:
+        for r in rows:
+            idx = self._vectors.get(r.get("model"))
+            v = r.get("vector")
+            if idx is not None and isinstance(v, dict) and "$b64" in v:
+                idx.add(r["owner_kind"], r["owner_id"], floats(base64.b64decode(v["$b64"])))
+
+    def _vector_index(self, model: str) -> VectorIndex:
+        idx = self._vectors.get(model)
+        if idx is None or idx.dead > max(1000, len(idx)):
+            idx = VectorIndex(model)
+            for kind, oid, blob in self.db.execute(
+                    "SELECT owner_kind, owner_id, vector FROM embedding WHERE model = ?", (model,)):
+                idx.add(kind, oid, floats(blob))
+            self._vectors[model] = idx
+        return idx
+
+    def vector_search(self, model: str, vector: list | dict, limit: int = 20,
+                      kinds: list[str] | None = None) -> list[dict]:
+        """The stored vectors most like `vector` (a list of floats or {"$b64": float32 bytes}), best first:
+        [{owner_kind, owner_id, score}] with score the cosine similarity of the whole vectors."""
+        self._need_unlocked()
+        q = floats(base64.b64decode(vector["$b64"])) if isinstance(vector, dict) else array("f", vector)
+        if not len(q):
+            raise StoreError("vector is empty")
+        limit = max(1, min(int(limit), 500))
+        idx = self._vector_index(model)
+        cands = idx.candidates(q, max(limit * 4, 50), set(kinds) if kinds else None)
+        if not cands:
+            return []
+        qn = normalised(q)
+        values = ", ".join("(?, ?)" for _ in cands)
+        params = [model] + [x for _, k, o in cands for x in (k, o)]
+        hits = []
+        for kind, oid, blob in self.db.execute(
+                f"SELECT owner_kind, owner_id, vector FROM embedding WHERE model = ? "
+                f"AND (owner_kind, owner_id) IN (VALUES {values})", params):
+            full = floats(blob)
+            if len(full) == len(qn):
+                hits.append({"owner_kind": kind, "owner_id": oid, "score": round(dot(qn, normalised(full)), 4)})
+        hits.sort(key=lambda h: h["score"], reverse=True)
+        return hits[:limit]
+
+    # Rows that have no embedding from `model` yet, newest first, with the text to embed.
+    _UNEMBEDDED = {
+        "message": """SELECT m.id, m.subject, m.body AS text, m.sender_name, m.sent_at AS ts, m.source
+                      FROM message m WHERE m.body IS NOT NULL AND m.body != '' AND NOT EXISTS
+                      (SELECT 1 FROM embedding x WHERE x.owner_kind = 'message' AND x.owner_id = m.id AND x.model = ?)
+                      ORDER BY m.sent_at DESC LIMIT ?""",
+        "note": """SELECT n.id, n.text, n.created_at AS ts FROM note n WHERE NOT EXISTS
+                   (SELECT 1 FROM embedding x WHERE x.owner_kind = 'note' AND x.owner_id = n.id AND x.model = ?)
+                   ORDER BY n.created_at DESC LIMIT ?""",
+        "summary": """SELECT s.id, s.kind, s.text, s.event_id, s.created_at AS ts FROM summary s WHERE NOT EXISTS
+                      (SELECT 1 FROM embedding x WHERE x.owner_kind = 'summary' AND x.owner_id = s.id AND x.model = ?)
+                      ORDER BY s.created_at DESC LIMIT ?""",
+        "action_item": """SELECT a.id, a.text, a.owner_name, a.created_at AS ts FROM action_item a WHERE NOT EXISTS
+                          (SELECT 1 FROM embedding x WHERE x.owner_kind = 'action_item' AND x.owner_id = a.id
+                           AND x.model = ?) ORDER BY a.created_at DESC LIMIT ?""",
+        # Meetings whose transcript is final (after-call pass done, or ended over 6 hours ago) and has no
+        # chunk embedded. Chunks are keyed by their first segment.
+        "event": """SELECT e.id, e.title, e.started_at AS ts FROM event e
+                    WHERE e.kind = 'meeting' AND e.ended_at IS NOT NULL
+                    AND (e.processing_state = 'transcribed' OR e.ended_at < ?)
+                    AND EXISTS (SELECT 1 FROM transcript_segment s WHERE s.event_id = e.id)
+                    AND NOT EXISTS (SELECT 1 FROM transcript_segment s JOIN embedding x
+                        ON x.owner_kind = 'segment' AND x.owner_id = s.id AND x.model = ? WHERE s.event_id = e.id)
+                    ORDER BY e.started_at DESC LIMIT ?""",
+    }
+
+    def unembedded(self, kind: str, model: str, limit: int = 50) -> list[dict]:
+        self._need_unlocked()
+        if kind not in self._UNEMBEDDED:
+            raise StoreError(f"unknown kind {kind!r}")
+        limit = max(1, min(int(limit), 500))
+        params = (time.time() - 6 * 3600, model, limit) if kind == "event" else (model, limit)
+        return [row_dict(r) for r in self.db.execute(self._UNEMBEDDED[kind], params)]
 
     # ------------------------------------------------------------ meetings
 
@@ -479,12 +594,122 @@ class Store:
         self._notify("event_attendee", "put", [event_id])
         return self.attendees(event_id)
 
+    def merge_people(self, keep: str, merge: list[str]) -> dict:
+        """Makes several person rows one: every reference to a merged row moves to `keep` (attendees and
+        voiceprints included), empty fields of `keep` are filled from the others, then they are deleted."""
+        self._need_unlocked()
+        merge = [m for m in dict.fromkeys(merge) if m and m != keep]
+        db = self.db
+        if not merge:
+            return {"merged": 0}
+        if db.execute("SELECT 1 FROM person WHERE id = ?", (keep,)).fetchone() is None:
+            raise StoreError("no such person to keep")
+        refs = []
+        for (table,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall():
+            for fk in db.execute(f"PRAGMA foreign_key_list({table})").fetchall():
+                if fk[2] == "person" and table != "person":
+                    refs.append((table, fk[3]))
+        db.execute("BEGIN")
+        try:
+            kept = row_dict(db.execute("SELECT * FROM person WHERE id = ?", (keep,)).fetchone())
+            for m in merge:
+                other = row_dict(db.execute("SELECT * FROM person WHERE id = ?", (m,)).fetchone())
+                if other is None:
+                    continue
+                for table, col in refs:
+                    if table == "event_attendee":
+                        # One row per (event, person): keep ours where both were attendees.
+                        db.execute("""DELETE FROM event_attendee WHERE person_id = ? AND event_id IN
+                                      (SELECT event_id FROM event_attendee WHERE person_id = ?)""", (m, keep))
+                    db.execute(f"UPDATE {table} SET {col} = ? WHERE {col} = ?", (keep, m))
+                db.execute("""DELETE FROM embedding WHERE owner_kind = 'voice' AND owner_id = ? AND model IN
+                              (SELECT model FROM embedding WHERE owner_kind = 'voice' AND owner_id = ?)""", (m, keep))
+                db.execute("UPDATE embedding SET owner_id = ? WHERE owner_kind = 'voice' AND owner_id = ?", (keep, m))
+                for col in ("email", "slack_id"):
+                    if not kept.get(col) and other.get(col):
+                        kept[col] = other[col]
+                        db.execute(f"UPDATE person SET {col} = NULL WHERE id = ?", (m,))
+                if (not kept.get("name") or kept["name"] == kept.get("email")) and other.get("name"):
+                    kept["name"] = other["name"]
+                kept["is_me"] = int(bool(kept.get("is_me")) or bool(other.get("is_me")))
+                db.execute("DELETE FROM person WHERE id = ?", (m,))
+            db.execute("UPDATE person SET name = ?, email = ?, slack_id = ?, is_me = ? WHERE id = ?",
+                       (kept["name"], kept.get("email"), kept.get("slack_id"), kept["is_me"], keep))
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
+        self._vectors.clear()
+        self._notify("person", "put", [keep])
+        self._notify("person", "delete", merge)
+        return {"merged": len(merge), "person": self.get("person", keep)}
+
     def attendees(self, event_id: str) -> list[dict]:
         self._need_unlocked()
         rows = self.db.execute("""
             SELECT p.*, a.role, a.response, a.is_organizer, a.source
             FROM event_attendee a JOIN person p ON p.id = a.person_id
             WHERE a.event_id = ? ORDER BY a.is_organizer DESC, p.name COLLATE NOCASE""", (event_id,))
+        return [row_dict(r) for r in rows]
+
+    # ------------------------------------------------------------ privacy
+
+    def redaction_rules(self) -> list:
+        if self._rules is None:
+            rules = []
+            for r in self.db.execute("SELECT * FROM redaction ORDER BY created_at"):
+                try:
+                    rules.append(privacy.Rule(row_dict(r)))
+                except re.error:
+                    log.warning("a redaction rule is not a valid expression; skipped")
+            self._rules = rules
+        return self._rules
+
+    def redact_existing(self) -> dict:
+        """Applies the rules to text stored earlier. Rewrites it; cannot be undone."""
+        self._need_unlocked()
+        changed = privacy.redact_existing(self.db, self.redaction_rules())
+        for table in changed:
+            self._notify(table, "put", [])
+        return {"changed": changed, "rules": len(self.redaction_rules())}
+
+    def export(self, dest: str) -> dict:
+        self._need_unlocked()
+        tables = [r[0] for r in self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '%_fts%' "
+            "AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+        try:
+            return privacy.export(self.db, tables, Path(dest), schema.LATEST)
+        except ValueError as e:
+            raise StoreError(str(e)) from None
+
+    def people(self, query: str | None = None, limit: int = 200, ids: list[str] | None = None) -> list[dict]:
+        """People with how often you meet and write: meetings (recorded), last_meeting_at, next_meeting_at
+        (calendar), open_items they own, messages from them and last_message_at. Busiest first."""
+        self._need_unlocked()
+        where, params = [], []
+        if query:
+            where.append("(p.name LIKE ? OR p.email LIKE ?)")
+            params += [f"%{query}%", f"%{query}%"]
+        if ids:
+            where.append(f"p.id IN ({','.join('?' * len(ids))})")
+            params += list(ids)
+        sql = f"""
+            SELECT p.*,
+              (SELECT count(*) FROM event_attendee a JOIN event e ON e.id = a.event_id
+                 WHERE a.person_id = p.id AND e.kind = 'meeting') AS meetings,
+              (SELECT max(e.started_at) FROM event_attendee a JOIN event e ON e.id = a.event_id
+                 WHERE a.person_id = p.id AND e.kind = 'meeting') AS last_meeting_at,
+              (SELECT min(e.started_at) FROM event_attendee a JOIN event e ON e.id = a.event_id
+                 WHERE a.person_id = p.id AND e.kind = 'calendar' AND e.started_at > ?) AS next_meeting_at,
+              (SELECT count(*) FROM action_item i WHERE i.owner_person_id = p.id AND i.status = 'open') AS open_items,
+              (SELECT count(*) FROM message m WHERE m.sender_person_id = p.id) AS messages,
+              (SELECT max(m.sent_at) FROM message m WHERE m.sender_person_id = p.id) AS last_message_at
+            FROM person p {"WHERE " + " AND ".join(where) if where else ""}
+            ORDER BY p.is_me DESC, max(coalesce(last_meeting_at, 0), coalesce(last_message_at, 0)) DESC,
+                     p.name COLLATE NOCASE
+            LIMIT ?"""
+        rows = self.db.execute(sql, [time.time(), *params, max(1, min(int(limit), 2000))])
         return [row_dict(r) for r in rows]
 
     # ------------------------------------------------------------ media

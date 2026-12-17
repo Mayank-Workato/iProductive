@@ -1,0 +1,5 @@
+[
+  {"id": "mcp-slack", "name": "Slack", "url": "https://40136.apim.mcp.workato.com/", "auth": "oauth", "role": "slack"},
+  {"id": "mcp-gmail", "name": "Gmail", "url": "https://40135.apim.mcp.workato.com/", "auth": "oauth", "role": "gmail"},
+  {"id": "mcp-calendar", "name": "Google Calendar", "url": "https://40134.apim.mcp.workato.com/", "auth": "oauth", "role": "calendar"}
+]

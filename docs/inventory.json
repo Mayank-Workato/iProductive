@@ -1,0 +1,58 @@
+{
+  "_about": "Build inventory behind the architecture page. size: 1 small, 2 medium, 3 large. status: done (tested), untried (built, not yet tried on a real call or with your servers; counts 3/4), partly (counts 1/2), todo (0).",
+  "apps": {
+    "iOSService": [
+      ["Mic and system audio capture", 3, "untried"], ["Per-app call activity and window titles", 2, "untried"],
+      ["Apple live speech", 3, "done"], ["Permission checks and prompts", 1, "untried"],
+      ["Screenshots of a window or shared screen", 2, "untried"], ["Captions and active speaker from six call apps", 3, "partly"],
+      ["Vision OCR", 1, "done"], ["Translation", 2, "done"], ["Dictation hotkey and typing into any app", 2, "untried"],
+      ["Notifications", 1, "untried"], ["Service API for the Python apps", 2, "done"]
+    ],
+    "iCapture": [
+      ["Call detection in all six apps, auto start and stop", 3, "untried"], ["You and Them audio tracks with timestamps", 2, "untried"],
+      ["Screenshot every 10 s", 1, "untried"], ["Finding the shared screen", 2, "partly"], ["Marking duplicate screenshots", 1, "done"],
+      ["Captions and names on the timeline", 2, "partly"], ["Meeting chat with its senders", 2, "untried"], ["Rewritten in Python", 3, "done"]
+    ],
+    "iParse": [
+      ["Live English text, Apple + Whisper, revised in place", 3, "done"], ["Echo filter", 1, "done"], ["After-call Whisper transcript", 2, "done"],
+      ["Glossary per language", 1, "done"], ["Language detection EN · FR · DE", 2, "done"],
+      ["French and German transcription, quality-checked", 3, "partly"], ["Translation both ways", 2, "done"],
+      ["Screen text from screenshots", 1, "done"], ["Dictation text", 1, "untried"], ["Rewritten in Python", 3, "done"]
+    ],
+    "iStore": [
+      ["Schema, migrations, full-text search", 2, "done"], ["Meetings, attendees, people, segments", 2, "done"],
+      ["Messages, action items, coaching, drafts", 2, "done"], ["Suggestions, translations, screen text, summaries", 1, "done"],
+      ["Encryption with passphrase and recovery key", 3, "done"], ["Encrypted local backups", 2, "done"],
+      ["API for the other apps", 2, "done"], ["One person across sources", 2, "done"], ["Vector search", 2, "done"],
+      ["Redaction rules and export", 2, "done"], ["Rewritten in Python", 3, "done"]
+    ],
+    "iConnect": [
+      ["MCP client and sign-ins (OAuth, keys)", 3, "untried"], ["Gmail reading and filter", 2, "untried"],
+      ["Slack reading: DMs, mentions, @here, @channel", 3, "untried"], ["Google Calendar reading", 2, "untried"],
+      ["Zoom participants and transcripts", 2, "untried"], ["Knowledge search for iBrain", 1, "untried"],
+      ["Drafts after you approve", 2, "untried"], ["Log of what left the Mac", 1, "done"], ["Stand-in MCP servers for tests", 2, "done"],
+      ["CRM records for briefs (Salesforce, Gong)", 2, "todo"]
+    ],
+    "iBrain": [
+      ["Local AI model in a helper process", 3, "done"], ["Suggestions every 15 s", 3, "untried"],
+      ["Answers from history and knowledge search", 2, "untried"], ["Action items, owners, commitments both ways, dedupe", 3, "done"],
+      ["Naming speakers from captions and attendees", 2, "untried"], ["Separating several remote speakers", 3, "untried"],
+      ["Meeting-to-calendar matching", 1, "untried"], ["Summaries, briefs, digests", 2, "done"],
+      ["Coaching metrics and WSS coverage", 3, "done"], ["Follow-up, reply and calendar drafts", 2, "done"]
+    ],
+    "iShow": [
+      ["Live transcript window", 3, "done"], ["Menu bar, record and stop", 1, "done"], ["Settings and setup", 2, "done"],
+      ["Original beside translation", 2, "done"], ["Passphrase unlock and recovery", 2, "untried"], ["Health of all apps", 1, "done"],
+      ["Reading from iStore and the local channel", 2, "done"], ["Suggestions as they arrive", 2, "untried"],
+      ["Home: today, meetings, people, items, search", 3, "done"], ["Coaching scorecards and trends", 2, "done"],
+      ["Approve drafts", 1, "done"], ["Privacy: redaction, export, outbound log", 1, "done"], ["Server sign-in window", 1, "done"]
+    ],
+    "Platform": [
+      ["Signed app with bundled Whisper, model runner and Python", 3, "done"], ["Swift tests", 1, "done"],
+      ["Local channel between apps", 2, "done"], ["launchd keeps apps running", 2, "untried"],
+      ["Bundled, signed Python runtime", 2, "done"], ["Python tests", 1, "done"],
+      ["French and German quality benchmark", 1, "partly"], ["Model benchmark beside Whisper", 1, "done"],
+      ["Installer zip for the new app", 1, "todo"]
+    ]
+  }
+}

@@ -5,6 +5,8 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: SettingsModel
     @ObservedObject var store: StoreModel
+    let connections: ConnectionsModel
+    let privacy: PrivacyModel
 
     var body: some View {
         TabView {
@@ -12,10 +14,16 @@ struct SettingsView: View {
                 .tabItem { Label("Languages", systemImage: "globe") }
             RecordingTab(settings: settings)
                 .tabItem { Label("Recording", systemImage: "record.circle") }
+            AssistantTab(settings: settings)
+                .tabItem { Label("Assistant", systemImage: "sparkles") }
             SecurityTab(store: store)
                 .tabItem { Label("Security", systemImage: "lock") }
             BackupsTab(store: store)
                 .tabItem { Label("Backups", systemImage: "externaldrive") }
+            ConnectionsTab(model: connections)
+                .tabItem { Label("Connections", systemImage: "network") }
+            PrivacyTab(model: privacy, store: store)
+                .tabItem { Label("Privacy", systemImage: "hand.raised") }
         }
         .padding(.top, 8)
         .frame(width: 600, height: 520)
@@ -70,6 +78,64 @@ private struct RecordingTab: View {
             footer(settings) { await settings.saveCapture() }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct AssistantTab: View {
+    @ObservedObject var settings: SettingsModel
+
+    var body: some View {
+        Form {
+            Section {
+                Picker("AI model", selection: $settings.model) {
+                    ForEach(settings.models, id: \.key) { m in
+                        Text(m.installed ? m.name : "\(m.name) (not downloaded)").tag(m.key)
+                    }
+                }
+                Text("Runs on this Mac only. The larger model writes better suggestions and needs more memory "
+                     + "beside the call.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Suggestions during calls", isOn: $settings.liveSuggestions)
+                LabeledContent("Every") {
+                    Stepper("\(Int(settings.interval)) s", value: $settings.interval, in: 10...120, step: 5)
+                }
+                .disabled(!settings.liveSuggestions)
+                Toggle("Answers from knowledge servers", isOn: $settings.knowledgeAnswers)
+                Text("For an answer, a short search phrase goes to your knowledge servers in Connections; never "
+                     + "the transcript. Each phrase is logged.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Notes, commitments, briefs and digest", isOn: $settings.insights)
+                Picker("Morning digest after", selection: $settings.digestHour) {
+                    ForEach(4..<13, id: \.self) { h in Text(String(format: "%02d:00", h)).tag(h) }
+                }
+                .disabled(!settings.insights)
+                Text("Between calls the model writes meeting notes, finds commitments in Slack and Gmail, "
+                     + "prepares a brief for meetings in the next 3 hours, and writes a digest each morning.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Coaching numbers and nudges", isOn: $settings.coaching)
+                Toggle("WSS scorecard after customer calls", isOn: $settings.wss)
+                    .disabled(!settings.coaching)
+                Text("Talk ratio, questions and monologues from the transcript; during a call, a nudge after a "
+                     + "long monologue. After customer calls, which WSS areas were covered, with quotes.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Propose a follow-up email after customer calls", isOn: $settings.drafts)
+                    .disabled(!settings.insights)
+                Text("Drafts wait in Home › Drafts. Nothing reaches Gmail, Slack or your calendar until you approve "
+                     + "it there, and PersonalCoach never sends anything: you send drafts yourself.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            footer(settings) { await settings.saveBrain() }
+        }
+        .formStyle(.grouped)
+        .disabled(!settings.brainLoaded)
     }
 }
 
@@ -193,5 +259,116 @@ private struct BackupsTab: View {
         Task { @MainActor in
             do { try await store.setBackupDir(url.path) } catch { message = describe(error) }
         }
+    }
+}
+
+struct PrivacyTab: View {
+    @ObservedObject var model: PrivacyModel
+    @ObservedObject var store: StoreModel
+    @State private var pattern = ""
+    @State private var isRegex = false
+    @State private var replacement = ""
+    @State private var confirmApply = false
+    @State private var exportFolder: URL?
+
+    var body: some View {
+        Form {
+            Section {
+                ForEach(model.rules) { r in
+                    HStack {
+                        Text(r.pattern).font(r.isRegex ? .body.monospaced() : .body).lineLimit(1).truncationMode(.middle)
+                        if r.isRegex { Text("expression").font(.caption).foregroundStyle(.secondary) }
+                        Spacer()
+                        Text("→ \(r.replacement)").foregroundStyle(.secondary)
+                        Button { Task { await model.remove(r) } } label: { Image(systemName: "minus.circle") }
+                            .buttonStyle(.borderless).help("Remove this rule (text already stored stays as it is)")
+                    }
+                }
+                HStack {
+                    TextField("Rule", text: $pattern, prompt: Text("Word, phrase or expression"))
+                        .textFieldStyle(.roundedBorder).labelsHidden()
+                    Toggle("Expression", isOn: $isRegex).toggleStyle(.checkbox).fixedSize()
+                    TextField("Replace with", text: $replacement, prompt: Text("[redacted]"))
+                        .textFieldStyle(.roundedBorder).labelsHidden().frame(width: 110)
+                    Button("Add") {
+                        Task { if await model.add(pattern: pattern, isRegex: isRegex, replacement: replacement) {
+                            pattern = ""; replacement = ""; isRegex = false
+                        } }
+                    }
+                    .disabled(pattern.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+                HStack {
+                    Text("Replaced in every transcript, message, note and draft stored from now on, so it never "
+                         + "leaves the Mac either.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Apply to Stored Text…") { confirmApply = true }.disabled(model.rules.isEmpty)
+                }
+            } header: { Text("Redaction") }
+            Section {
+                HStack {
+                    Text("A decrypted copy of your meetings, messages, notes and items, one JSON Lines file per "
+                         + "table. Sign-ins, vectors and recordings are left out.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Export…") { chooseExportFolder() }
+                }
+                if model.exportedFolder != nil {
+                    Button("Show the export in Finder") { model.showExport() }.buttonStyle(.link)
+                }
+            } header: { Text("Export") }
+            Section {
+                if model.outbound.isEmpty {
+                    Text("Nothing has left the Mac yet.").foregroundStyle(.secondary)
+                }
+                ForEach(model.outbound) { o in
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(o.kindLabel).font(.caption.bold()).frame(width: 64, alignment: .leading)
+                        Text(o.summary).lineLimit(1).truncationMode(.tail)
+                        Spacer()
+                        Text(dayAndTime(o.at)).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } header: { Text("What left the Mac") }
+            if model.message != nil || model.busy {
+                HStack {
+                    if let m = model.message { Text(m).font(.caption).foregroundStyle(.secondary) }
+                    Spacer()
+                    if model.busy { ProgressView().controlSize(.small) }
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .disabled(!store.isUnlocked || model.busy)
+        .task { await model.load() }
+        .confirmationDialog("Rewrite text stored earlier?", isPresented: $confirmApply) {
+            Button("Rewrite Stored Text", role: .destructive) { Task { await model.applyToStored() } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Every stored transcript, message, note, item and draft that matches a rule is changed for good. "
+                 + "This cannot be undone, and backups made before keep the original text.")
+        }
+        .confirmationDialog("Export your data unencrypted?", isPresented: Binding(
+            get: { exportFolder != nil }, set: { if !$0 { exportFolder = nil } })) {
+            Button("Export") {
+                if let f = exportFolder { Task { await model.export(to: f) } }
+                exportFolder = nil
+            }
+            Button("Cancel", role: .cancel) { exportFolder = nil }
+        } message: {
+            Text("The copy in \(exportFolder?.lastPathComponent ?? "that folder") is not encrypted: anyone who can "
+                 + "open the folder can read your meetings and messages. Delete it when you no longer need it.")
+        }
+    }
+
+    private func chooseExportFolder() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.prompt = "Export Here"
+        panel.message = "A new folder named \"PersonalCoach export …\" is made inside the folder you choose."
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        exportFolder = url
     }
 }
