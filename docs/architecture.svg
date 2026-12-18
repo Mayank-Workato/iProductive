@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-label="PersonalCoach as six apps on one Mac over iOSService. iCapture takes audio, screenshots and captions from iOSService and passes them to iParse, which streams live text and translation to iShow, saves segments in iStore and sends final segments to iBrain. iBrain reads context from iStore, asks iConnect for knowledge, writes action items and sends suggestions to iShow every 15 seconds. iConnect polls your MCP servers every 60 seconds and writes filtered messages to iStore; only search phrases and drafts you approved leave the Mac. iOSService is the only code that calls macOS.">
+<style>
+.bx{stroke-width:1.5}
+.bx.in{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.5)}
+.bx.p{fill:rgba(143,211,255,.08);stroke:#8fd3ff;stroke-dasharray:6 3}
+.bx.n{fill:none;stroke:rgba(255,255,255,.55);stroke-dasharray:3 3}
+.bx.x{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.4)}
+.chip{fill:rgba(10,37,64,.6);stroke:rgba(143,211,255,.6)}
+.edge{fill:none;stroke:#ff5c8a;stroke-width:1.5;stroke-dasharray:8 5}
+.t{fill:#fff;font:600 13px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.s{fill:rgba(255,255,255,.7);font:400 11.5px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.s.c{fill:#fff;font-size:11px}
+.k{fill:rgba(255,255,255,.55);font:400 10.5px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.tag{fill:#8fd3ff;font:600 11px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.al{fill:rgba(255,255,255,.75);font:400 11px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.pkt{fill:#ff5c8a;font:600 11px "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.pkt.big{font-size:13px}
+.ar{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3}
+.ar.pk{stroke:#ff5c8a;stroke-width:1.6}
+.hd{fill:rgba(255,255,255,.75)}
+.hdp{fill:#ff5c8a}
+</style>
+<rect width="1240" height="860" fill="#0a2540"/>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker><marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hdp"/></marker></defs>
+<rect class="bx x" x="40" y="22" width="440" height="56" rx="7"/>
+<text class="t" x="52" y="43">Your MCP servers</text>
+<text class="s" x="52" y="61">Gmail · Slack · Google Calendar (given) · Zoom · CRM · knowledge</text>
+<rect class="edge" x="20" y="100" width="1200" height="740" rx="12"/>
+<text class="pkt big" x="1200" y="124" text-anchor="end">Your Mac</text>
+<rect class="bx p" x="40" y="175" width="230" height="165" rx="7"/>
+<text class="t" x="52" y="196">iConnect</text>
+<text class="k" x="258" y="196" text-anchor="end">Python</text>
+<text class="s" x="52" y="214">MCP client for your servers</text>
+<text class="s" x="52" y="229">Gmail: all but Promotions, Social</text>
+<text class="s" x="52" y="244">Slack: DMs, mentions, @here</text>
+<text class="s" x="52" y="259">polls every 60 s from a cursor</text>
+<text class="s" x="52" y="274">knowledge search for iBrain</text>
+<text class="s" x="52" y="289">drafts you approve</text>
+<text class="tag" x="52" y="330">71% built</text>
+<rect class="bx p" x="340" y="175" width="240" height="165" rx="7"/>
+<text class="t" x="352" y="196">iStore</text>
+<text class="k" x="568" y="196" text-anchor="end">Python</text>
+<text class="s" x="352" y="214">only writer of database and files</text>
+<text class="s" x="352" y="229">standard functions for every app</text>
+<text class="s" x="352" y="244">full-text and vector search</text>
+<text class="s" x="352" y="259">encrypted: passphrase + recovery</text>
+<text class="s" x="352" y="274">encrypted local backups</text>
+<text class="s" x="352" y="289">redaction rules · export</text>
+<text class="tag" x="352" y="330">100% built</text>
+<rect class="bx p" x="650" y="175" width="230" height="165" rx="7"/>
+<text class="t" x="662" y="196">iBrain</text>
+<text class="k" x="868" y="196" text-anchor="end">Python</text>
+<text class="s" x="662" y="214">Qwen3.5-9B on llama.cpp, own helper</text>
+<text class="s" x="662" y="229">every 15 s: action items,</text>
+<text class="s" x="662" y="244">reminders, nudges, answers</text>
+<text class="s" x="662" y="259">answers from knowledge search</text>
+<text class="s" x="662" y="274">matches meetings and names</text>
+<text class="s" x="662" y="289">notes · briefs · digest · coaching</text>
+<text class="tag" x="662" y="330">89% built</text>
+<rect class="bx p" x="950" y="175" width="250" height="390" rx="7"/>
+<text class="t" x="962" y="196">iShow</text>
+<text class="k" x="1188" y="196" text-anchor="end">Swift</text>
+<text class="s" x="962" y="214">home app with the full UI</text>
+<text class="s" x="962" y="229">live only during calls:</text>
+<text class="s" x="962" y="244">original beside translation</text>
+<text class="s" x="962" y="259">suggestions as they arrive</text>
+<text class="s" x="962" y="274">action items · meetings</text>
+<text class="s" x="962" y="289">people · search</text>
+<text class="s" x="962" y="304">coaching scorecards</text>
+<text class="s" x="962" y="319">approve drafts</text>
+<text class="s" x="962" y="334">unlock with your passphrase</text>
+<text class="s" x="962" y="349">settings · health of all apps</text>
+<text class="tag" x="962" y="555">96% built</text>
+<rect class="bx p" x="40" y="425" width="230" height="140" rx="7"/>
+<text class="t" x="52" y="446">iCapture</text>
+<text class="k" x="258" y="446" text-anchor="end">Python</text>
+<text class="s" x="52" y="464">spots calls: Zoom, Teams, Meet,</text>
+<text class="s" x="52" y="479">Chime, Slack huddles, Webex</text>
+<text class="s" x="52" y="494">audio You · Them, system clock</text>
+<text class="s" x="52" y="509">screenshot every 10 s</text>
+<text class="s" x="52" y="524">duplicates marked</text>
+<text class="tag" x="52" y="555">75% built</text>
+<rect class="bx p" x="340" y="425" width="240" height="140" rx="7"/>
+<text class="t" x="352" y="446">iParse</text>
+<text class="k" x="568" y="446" text-anchor="end">Python</text>
+<text class="s" x="352" y="464">detects language: EN · FR · DE</text>
+<text class="s" x="352" y="479">live text: Apple + Whisper helper</text>
+<text class="s" x="352" y="494">translation both ways: Apple</text>
+<text class="s" x="352" y="509">dictation text</text>
+<text class="s" x="352" y="524">speakers · echo · screen text</text>
+<text class="tag" x="352" y="555">91% built</text>
+<rect class="bx p" x="40" y="615" width="1160" height="105" rx="7"/>
+<text class="t" x="52" y="636">iOSService</text>
+<text class="k" x="1188" y="636" text-anchor="end">Swift</text>
+<text class="s" x="52" y="654">the only code that calls macOS; every app goes through it · holds every macOS permission: Microphone, Screen &amp; System Audio, Accessibility</text>
+<rect class="chip" x="52" y="667" width="118" height="24" rx="5"/><text class="s c" x="111" y="683" text-anchor="middle">Core Audio</text>
+<rect class="chip" x="178" y="667" width="118" height="24" rx="5"/><text class="s c" x="237" y="683" text-anchor="middle">ScreenCaptureKit</text>
+<rect class="chip" x="304" y="667" width="118" height="24" rx="5"/><text class="s c" x="363" y="683" text-anchor="middle">AVAudioEngine</text>
+<rect class="chip" x="430" y="667" width="118" height="24" rx="5"/><text class="s c" x="489" y="683" text-anchor="middle">Accessibility</text>
+<rect class="chip" x="556" y="667" width="118" height="24" rx="5"/><text class="s c" x="615" y="683" text-anchor="middle">Speech</text>
+<rect class="chip" x="682" y="667" width="118" height="24" rx="5"/><text class="s c" x="741" y="683" text-anchor="middle">Vision OCR</text>
+<rect class="chip" x="808" y="667" width="118" height="24" rx="5"/><text class="s c" x="867" y="683" text-anchor="middle">Translation</text>
+<rect class="chip" x="934" y="667" width="118" height="24" rx="5"/><text class="s c" x="993" y="683" text-anchor="middle">Hotkey</text>
+<rect class="chip" x="1060" y="667" width="118" height="24" rx="5"/><text class="s c" x="1119" y="683" text-anchor="middle">Notifications</text>
+<text class="tag" x="52" y="710">81% built: capture, speech, OCR, translation, hotkey and typing</text>
+<rect class="bx in" x="40" y="765" width="290" height="52" rx="7"/>
+<text class="t" x="52" y="786">Call apps</text>
+<text class="s" x="52" y="804">Zoom · Teams · Meet · Chime · Huddles · Webex</text>
+<path class="ar" d="M185,765 L185,720" marker-end="url(#h)"/>
+<rect class="bx in" x="355" y="765" width="170" height="52" rx="7"/>
+<text class="t" x="367" y="786">Mic &amp; speakers</text>
+<text class="s" x="367" y="804">You · Them</text>
+<path class="ar" d="M440,765 L440,720" marker-end="url(#h)"/>
+<rect class="bx in" x="550" y="765" width="230" height="52" rx="7"/>
+<text class="t" x="562" y="786">Meeting screen</text>
+<text class="s" x="562" y="804">shared screen, else call window</text>
+<path class="ar" d="M665,765 L665,720" marker-end="url(#h)"/>
+<rect class="bx in" x="805" y="765" width="185" height="52" rx="7"/>
+<text class="t" x="817" y="786">Captions &amp; names</text>
+<text class="s" x="817" y="804">shown in the call app</text>
+<path class="ar" d="M897,765 L897,720" marker-end="url(#h)"/>
+<rect class="bx in" x="1015" y="765" width="185" height="52" rx="7"/>
+<text class="t" x="1027" y="786">Dictation key</text>
+<text class="s" x="1027" y="804">hold ⌥Space in any app</text>
+<path class="ar" d="M1107,765 L1107,720" marker-end="url(#h)"/>
+<path class="ar" d="M90,78 L90,175" marker-end="url(#h)"/>
+<text class="al" x="98" y="140" text-anchor="start">polled every 60 s</text>
+<path class="ar pk" d="M230,175 L230,78" marker-end="url(#hp)"/>
+<text class="al pkt" x="238" y="140" text-anchor="start">search phrases · approved drafts</text>
+<path class="ar" d="M270,257 L340,257" marker-end="url(#h)"/>
+<text class="al" x="305" y="249" text-anchor="middle">filtered</text>
+<text class="al" x="305" y="274" text-anchor="middle">messages</text>
+<path class="ar" d="M580,257 L650,257" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="615" y="249" text-anchor="middle">context</text>
+<text class="al" x="615" y="274" text-anchor="middle">items</text>
+<path class="ar" d="M880,257 L950,257" marker-end="url(#h)"/>
+<text class="al" x="915" y="249" text-anchor="middle">every 15 s</text>
+<path class="ar" d="M460,175 L460,158 L1075,158 L1075,175" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="770" y="151" text-anchor="middle">history · search · edits · approvals</text>
+<path class="ar" d="M700,340 L700,362 L200,362 L200,340" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="330" y="356" text-anchor="middle">knowledge questions · results</text>
+<path class="ar" d="M270,480 L340,480" marker-end="url(#h)"/>
+<text class="al" x="305" y="472" text-anchor="middle">audio +</text>
+<text class="al" x="305" y="497" text-anchor="middle">screenshots</text>
+<path class="ar" d="M580,530 L950,530" marker-end="url(#h)"/>
+<text class="al" x="765" y="522" text-anchor="middle">live text + translation, paced by iParse</text>
+<path class="ar" d="M580,450 L765,450 L765,340" marker-end="url(#h)"/>
+<text class="al" x="773" y="400" text-anchor="start">final segments</text>
+<path class="ar" d="M460,425 L460,340" marker-end="url(#h)"/>
+<text class="al" x="468" y="400" text-anchor="start">segments · translations · screen text</text>
+<path class="ar" d="M155,615 L155,565" marker-end="url(#h)"/>
+<text class="al" x="163" y="595" text-anchor="start">audio · screenshots · captions</text>
+<path class="ar" d="M460,565 L460,615" marker-end="url(#h)" marker-start="url(#h)"/>
+<text class="al" x="468" y="595" text-anchor="start">speech · OCR · translation · dictation</text>
+</svg>

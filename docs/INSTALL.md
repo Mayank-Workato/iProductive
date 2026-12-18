@@ -1,5 +1,7 @@
 # Installing PersonalCoach on another Mac
 
+> This guide is for the **old single app**, still in use until the switch-over. For the new six-app version, see [Switching over from the old app](../README.md#switching-over-from-the-old-app) in the README.
+
 PersonalCoach records your calls (Zoom, Amazon Chime, Google Meet, Teams, Slack, FaceTime and others),
 shows a live transcript, and saves each meeting with its attendees. Everything runs on the Mac; nothing is
 sent anywhere unless you add a Claude API key for summaries.

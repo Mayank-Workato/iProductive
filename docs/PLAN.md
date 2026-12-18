@@ -1,12 +1,12 @@
 # PersonalCoach build plan
 
-A local-only meeting and inbox assistant for one person, on one Mac (M4 Max, 36 GB). It's being rebuilt as six cooperating apps on one macOS layer. Diagram and per-app build progress: [architecture-i-apps.html](architecture-i-apps.html) ([published page](https://claude.ai/artifact/X9RXiuxPSEZZ3q2mHaXap8)).
+A local-only meeting and inbox assistant for one person, on one Mac (M4 Max, 36 GB). It's being rebuilt as six cooperating apps on one macOS layer. Overview and the outcome of every phase: [README](../README.md). Diagram: [architecture.svg](architecture.svg); with per-app build progress: [architecture-i-apps.html](architecture-i-apps.html) ([published page](https://claude.ai/artifact/X9RXiuxPSEZZ3q2mHaXap8)).
 
 Plan rewritten 2026-12-14 for the six-app design. The single-app plan (Phases 0–10) is in git history before this date.
 
 ## Where things stand
 
-All eleven phases are built and tested on test folders; what is left needs you (a passphrase, permissions, sign-ins and a real call). The six apps run from one signed bundle, `build/next/PersonalCoach.app`, which now also carries the local model runner. Phase 6 waits on a real sign-in to your Slack, Gmail and Calendar servers. Phase 8's speaker separation is installed (Dec 16) and waits only on a real call. The old single app is still the one in use until you switch over (Phase 5, steps below).
+All eleven phases are built and tested on test folders (546 Swift and 174 Python tests pass, Dec 18); what is left needs you (a passphrase, permissions, sign-ins and a real call). The six apps run from one signed bundle, `build/next/PersonalCoach.app`, which now also carries the local model runner. Phase 6 waits on a real sign-in to your Slack, Gmail and Calendar servers. Phase 8's speaker separation is installed (Dec 16) and waits only on a real call. The old single app is still the one in use until you switch over (Phase 5, steps below).
 
 **Measured on this Mac with recorded audio:**
 - Live English text 1.0% WER on the test call (Apple alone 1.9%), 0.3% after the call. Whisper's correction lands 0.9 s (p50) after Apple's line.
