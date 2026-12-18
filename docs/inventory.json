@@ -52,7 +52,7 @@
       ["Local channel between apps", 2, "done"], ["launchd keeps apps running", 2, "untried"],
       ["Bundled, signed Python runtime", 2, "done"], ["Python tests", 1, "done"],
       ["French and German quality benchmark", 1, "partly"], ["Model benchmark beside Whisper", 1, "done"],
-      ["Installer zip for the new app", 1, "todo"]
+      ["Installer zip for the new app", 1, "untried"]
     ]
   }
 }

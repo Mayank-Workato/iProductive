@@ -545,10 +545,17 @@ class Store:
 
     # ------------------------------------------------------------ meetings
 
-    def set_attendees(self, event_id: str, attendees: list[dict], source: str = "calendar") -> list[dict]:
+    def set_attendees(self, event_id: str, attendees: list[dict], source: str = "calendar") -> list[dict] | None:
         """Replaces the attendees an event has from `source`. People are matched by email
         (case-insensitive), or by name when there is no email, so one person is one row across
-        meetings. Each attendee: name, email, role, response, is_organizer, is_current_user."""
+        meetings. Each attendee: name, email, role, response, is_organizer, is_current_user.
+        When locked, the change is spooled (applied at unlock, after the event row spooled before it)
+        and None is returned."""
+        if self.state == NEW:
+            raise NotSetUp("set a passphrase first")
+        if self.state == LOCKED:
+            self._spool({"op": "set_attendees", "event_id": event_id, "attendees": attendees, "source": source})
+            return None
         self._need_unlocked()
         db = self.db
         db.execute("BEGIN")
@@ -787,6 +794,10 @@ class Store:
                     self._put(rec["table"], rec["rows"], rec.get("conflict"))
                 elif rec["op"] == "delete":
                     self._delete(rec["table"], rec["ids"])
+                elif rec["op"] == "set_attendees":
+                    self.set_attendees(rec["event_id"], rec["attendees"], rec.get("source", "calendar"))
+                else:
+                    raise StoreError(f"unknown spool op {rec['op']!r}")
                 f.unlink()
                 applied += 1
             except Exception as e:  # noqa: BLE001

@@ -98,6 +98,7 @@ rsync -a --exclude '__pycache__' --exclude 'tests' --exclude 'devstack.py' --exc
 "$PYR/bin/python3" -I -m compileall -q -j 0 "$A" >/dev/null
 if [ -d "$A/vendor/sherpa_onnx" ]; then
     cp "$ROOT"/python/vendor/sherpa_onnx-*.dist-info/licenses/LICENSE "$C/Resources/licenses/sherpa-onnx-LICENSE"
+    cp "$PKG/licenses/onnxruntime-LICENSE" "$C/Resources/licenses/onnxruntime-LICENSE"   # not in the wheel
     echo "  speaker separation included (its models stay in ~/Library/Application Support/PersonalCoach/models/speakers)"
 else
     echo "  speaker separation not installed (scripts/vendor-speakers.sh): lines are named from captions only"

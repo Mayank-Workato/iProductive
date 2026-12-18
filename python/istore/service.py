@@ -17,7 +17,8 @@ Methods (body fields; see contracts/README.md for the frame format)
     store.query {table, where?, order_by?, limit?, offset?} -> rows
     store.count {table, where?}                    -> count
     store.search {text, limit?, kinds?}            -> hits
-    store.set_attendees {event_id, attendees, source?} / store.attendees {event_id}
+    store.set_attendees {event_id, attendees, source?} -> attendees, spooled? (when locked: applied at unlock)
+    store.attendees {event_id}
     store.vector_search {model, vector, limit?, kinds?} -> hits [{owner_kind, owner_id, score}]
     store.merge_people {keep, merge: [ids]}         -> merged, person  (every reference moves to keep)
     store.redact_existing {confirm: true}          -> changed {table: rows}  (applies redaction rules to stored
@@ -248,6 +249,8 @@ class IStoreService(Service):
     async def m_set_attendees(self, body, payload):
         rows = await self.run_store(self.store.set_attendees, body["event_id"], body["attendees"],
                                     body.get("source", "calendar"))
+        if rows is None:   # locked: applied at unlock
+            return {"attendees": [], "spooled": True}
         return {"attendees": rows}
 
     async def m_attendees(self, body, payload):

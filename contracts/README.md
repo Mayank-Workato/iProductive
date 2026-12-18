@@ -72,7 +72,7 @@ the next one; `index / 16000` is the same clock as the `speech` topic's `start` 
 
 The full list of methods and topics is in the docstring of `python/istore/service.py`. In short:
 `store.status/setup/unlock/lock`, passphrase and recovery-key changes, `store.put/delete/get/query/
-count/search`, `store.set_attendees/attendees`, `store.vector_search {vector, kinds?, limit?}` (cosine over
+count/search`, `store.set_attendees/attendees` (`set_attendees` is spooled while locked and applied at unlock), `store.vector_search {vector, kinds?, limit?}` (cosine over
 stored embeddings, Accelerate), `store.unembedded`, `store.merge_people`, `store.people {query?, ids?}` (with
 meeting, item and message counts), `store.redact_existing {confirm: true}`, `store.export {dest}`,
 `media.put` (one payload) or `media.begin/append/finish` (streamed), `media.read`, `store.backup`,

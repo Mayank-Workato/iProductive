@@ -101,8 +101,7 @@ class CallSession:
             try:
                 await self.store.call("store.set_attendees", {"event_id": self.event_id,
                                                              "attendees": match["attendees"]})
-            except ChannelError as e:
-                # Locked: the calendar event id is kept, so attendees can be added after unlock.
+            except ChannelError as e:   # while locked iStore spools them and adds them at unlock
                 self.notes.append(f"attendees: {e.code}")
 
     async def _start_audio(self) -> None:

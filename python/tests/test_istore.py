@@ -217,6 +217,26 @@ class StoreStateTests(StoreTestCase):
         self.assertEqual(self.store.search("locked")[0]["event_id"], "locked-event")
         self.assertEqual(self.store.read_media(m["id"]), b"png bytes")
 
+    def test_attendees_set_while_locked_arrive_after_unlock(self):
+        self.store.lock()
+        self.store.put("event", [ev(id="locked-call")])
+        self.assertIsNone(self.store.set_attendees("locked-call", [
+            {"name": "Ann Lee", "email": "Ann@X.com", "is_organizer": True},
+            {"name": "Me", "email": "me@x.com", "is_current_user": True}]))
+        for f in (self.dir / "store/spool").iterdir():
+            self.assertNotIn(b"Ann Lee", f.read_bytes())          # sealed like every other locked write
+        self.assertEqual(self.store.unlock(passphrase=PASS), {"applied": 2, "failed": 0})
+        att = {a["name"]: a for a in self.store.attendees("locked-call")}
+        self.assertEqual(set(att), {"Ann Lee", "Me"})
+        self.assertEqual(att["Ann Lee"]["email"], "ann@x.com")
+        self.assertTrue(att["Me"]["is_me"])
+
+    def test_unknown_spool_record_is_set_aside(self):
+        self.store.lock()
+        self.store._spool({"op": "something_new"})
+        self.assertEqual(self.store.unlock(passphrase=PASS), {"applied": 0, "failed": 1})
+        self.assertEqual(len(list((self.dir / "store/spool/failed").iterdir())), 1)
+
 
 class StoreBehaviourTests(StoreTestCase):
     """Ported from the Swift store tests."""

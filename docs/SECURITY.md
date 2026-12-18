@@ -75,6 +75,9 @@ Settings › Privacy shows that log.
   notifications).
 - The channel is Unix sockets in a 0700 folder under your Application Support; other users on the Mac cannot
   connect.
+- The installer zip (`scripts/package-next.sh`) is built only from a bundle whose signature verifies and
+  that holds no store, keys, spooled writes, recordings, logs or tests; the zip is unpacked and checked again.
+  Models are not in it: `get-models.sh` downloads them and keeps a file only if its SHA-256 matches.
 - Third-party code inside the app is pinned and checked: speaker separation (sherpa-onnx 2.0.4 and its
   onnxruntime) is installed by `scripts/vendor-speakers.sh` only from files whose SHA-256 matches the values
   in the script. Nothing from those downloads is run during install; their libraries link only to macOS

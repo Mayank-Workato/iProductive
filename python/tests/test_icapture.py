@@ -316,7 +316,9 @@ class WholeCallTests(unittest.TestCase):
             self.assertTrue(all(m["bytes"] == 0 for m in dups))
             caps = (await c.call("store.query", {"table": "caption", "where": {"event_id": ev["id"]}}))["rows"]
             self.assertEqual([(x["speaker_name"], x["text"]) for x in caps], [("Ann Lee", "Let's look at the renewal")])
-            # Attendees could not be stored while locked; the calendar id is there to add them later.
+            # Attendees from the calendar were spooled while locked and added at unlock.
+            att = (await c.call("store.attendees", {"event_id": ev["id"]}))["attendees"]
+            self.assertEqual(sorted((x["name"], bool(x["is_me"])) for x in att), [("Ann Lee", False), ("Me", True)])
             await c.close()
             await ic.close()
             await cap.stop()

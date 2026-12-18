@@ -6,7 +6,7 @@ Plan rewritten 2026-12-14 for the six-app design. The single-app plan (Phases 0â
 
 ## Where things stand
 
-All eleven phases are built and tested on test folders (546 Swift and 174 Python tests pass, Dec 18); what is left needs you (a passphrase, permissions, sign-ins and a real call). The six apps run from one signed bundle, `build/next/PersonalCoach.app`, which now also carries the local model runner. Phase 6 waits on a real sign-in to your Slack, Gmail and Calendar servers. Phase 8's speaker separation is installed (Dec 16) and waits only on a real call. The old single app is still the one in use until you switch over (Phase 5, steps below).
+All eleven phases are built and tested on test folders (546 Swift and 176 Python tests pass, Dec 18); what is left needs you (a passphrase, permissions, sign-ins and a real call). The six apps run from one signed bundle, `build/next/PersonalCoach.app`, which now also carries the local model runner. `scripts/package-next.sh` zips it with its install guide and `get-models.sh` for another Mac (Dec 18). Phase 6 waits on a real sign-in to your Slack, Gmail and Calendar servers. Phase 8's speaker separation is installed (Dec 16) and waits only on a real call. The old single app is still the one in use until you switch over (Phase 5, steps below).
 
 **Measured on this Mac with recorded audio:**
 - Live English text 1.0% WER on the test call (Apple alone 1.9%), 0.3% after the call. Whisper's correction lands 0.9 s (p50) after Apple's line.
@@ -109,7 +109,7 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 - iOSService: call activity, both audio tracks (16 kHz for speech engines, AAC at 32 kbit/s for storage, about 14 MB per track per hour), windows and screenshots with a 256-bit fingerprint, Accessibility text reader (also switches on Chrome's web content for Meet), permissions, calendar, notifications.
 - iCapture: detector ported with its tests; calendar match and attendees; each track streamed into an encrypted media file; screenshot target (call window, or your display while you share); repeats found by fingerprint, and by screen text once OCR exists (Phase 4); captions parsed into (speaker, text) rows that update as they grow. A simulated call while the store was locked stored everything after unlock.
 - Not yet verified: everything that needs macOS permissions and real calls. The sharing-toolbar titles and caption areas per app are first guesses; `pc-python icapture ax-dump` during a real call with captions on gives the data to fix them.
-- Attendees need the store unlocked; a call recorded while locked keeps its calendar event id so they can be added later (not built yet).
+- Attendees found while the store is locked are spooled, sealed, with the rest of the call and added at unlock (Dec 18).
 
 ### 4. Three languages and translation (iParse)
 - Port the hybrid transcriber (Apple partials from iOSService, Whisper helper corrects each final line), echo filter, refinement guard, overlap trimming, after-call transcript and glossary, with today's tests.
@@ -211,7 +211,6 @@ The old single app keeps working until the switch-over in Phase 5. Phase 6 can r
 
 - Your MCP servers: Slack, Gmail and Google Calendar given (Workato, OAuth sign-in). Still open: whether their sign-in accepts PersonalCoach's registration (first sign-in tells), their call limits, a Zoom server, and the knowledge servers for Phase 7. Drafts need `create_draft` / `create_reply_draft` (Gmail), `create_message_draft` (Slack) and `create_default_event` (Calendar) on those servers; the stand-ins assume those names.
 - Speaker separation on real calls (Phase 8): the voice threshold (0.6) and clustering threshold (0.5) are tuned on test voices only; check them on your first calls with several remote people.
-- onnxruntime (inside the sherpa-onnx wheel, MIT) ships without its licence text; add it to `Resources/licenses` before the app is shared with anyone.
 - Model helpers outside iOSService: drawn this way and assumed in Phase 1, not yet confirmed.
 - Backup folder: on the same disk it won't survive a disk failure or a lost Mac. An external drive or Time Machine would; files stay encrypted either way.
 - Phase 4 needs public French and German test audio downloaded, with your OK at the time.

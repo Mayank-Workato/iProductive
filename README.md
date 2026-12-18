@@ -7,7 +7,7 @@ A local-only meeting and inbox assistant for one person on one Mac. It records y
 - **Very little leaves the Mac.** Only search phrases sent to your knowledge servers, and drafts you approved, ever leave, and each one is logged.
 - **The app never sends a message.** It creates drafts; you send them yourself.
 
-> **Status (Dec 18, 2026):** all eleven phases are built and tested on test folders: **87% built** by the build inventory below. 546 Swift and 174 Python tests pass. What is left needs you: a passphrase, macOS permissions, sign-ins to your servers, and a real call. Until you switch over, the old single app (see [Repository layout](#repository-layout)) is still the one in daily use.
+> **Status (Dec 18, 2026):** all eleven phases are built and tested on test folders: **87% built** by the build inventory below. 546 Swift and 176 Python tests pass. An installer zip for the new app is built. What is left needs you: a passphrase, macOS permissions, sign-ins to your servers, and a real call. Until you switch over, the old single app (see [Repository layout](#repository-layout)) is still the one in daily use.
 
 ![Live window during a call: each line with its speaker and language, the translation beside it, and suggestions on the right](docs/images/live.png)
 
@@ -99,7 +99,7 @@ The interactive version of the diagram, with build progress per app, is [docs/ar
   - Each track streamed into an encrypted media file.
   - Screenshots of the call window, or of your display while you share. Repeats are found by fingerprint and by screen text.
   - Captions parsed into speaker and text rows that update as they grow.
-  - A simulated call made while the store was locked had everything stored after unlock.
+  - A simulated call made while the store was locked had everything stored after unlock, attendees included.
 - **Not yet verified:** everything that needs macOS permissions and a real call. The sharing-toolbar titles and caption areas for each call app are first guesses. Running `pc-python icapture ax-dump` during a real call gives the data to fix them.
 
 ### 4. Three languages and translation (iParse)
@@ -194,7 +194,7 @@ The interactive version of the diagram, with build progress per app, is [docs/ar
 
 ## Build progress by app
 
-From the build inventory in [docs/inventory.json](docs/inventory.json): 82 items, recounted Dec 16. Each item is weighted by rough size (small 1, medium 2, large 3).
+From the build inventory in [docs/inventory.json](docs/inventory.json): 82 items, recounted Dec 18. Each item is weighted by rough size (small 1, medium 2, large 3).
 - Built and tested counts in full.
 - Built but not yet tried on a real call or with your servers counts three quarters.
 - Partly built counts half.
@@ -209,7 +209,7 @@ From the build inventory in [docs/inventory.json](docs/inventory.json): 82 items
 | iConnect | 71% | CRM records for briefs (Salesforce, Gong) |
 | iBrain | 89% | |
 | iShow | 96% | |
-| Platform | 86% | Installer zip for the new app; French and German benchmark (partly) |
+| Platform | 91% | French and German benchmark (partly) |
 
 Most of the remaining gap is "not yet tried on a real call or with your servers", not code still to write.
 
@@ -257,15 +257,27 @@ swift run PersonalCoachTests          # 546 tests
 **Python apps** use the bundled runtime in `.vendor/python-runtime` and the packages in `python/vendor`. Neither is in git; see *Third-party parts* below.
 
 ```bash
-.vendor/python-runtime/extracted/python/bin/python3 -I python/run_tests.py          # 174 tests
+.vendor/python-runtime/extracted/python/bin/python3 -I python/run_tests.py          # 176 tests
 .vendor/python-runtime/extracted/python/bin/python3 -I python/run_tests.py "test_drafts*"
 .vendor/python-runtime/extracted/python/bin/python3 -I python/devstack.py           # all apps on a temporary folder
 ```
 
-**Bundle:** builds and signs `build/next/PersonalCoach.app` (about 137 MB).
+**Bundle:** builds and signs `build/next/PersonalCoach.app` (about 135 MB).
 
 ```bash
 scripts/bundle-next.sh
+```
+
+**Installer zip:** builds the release bundle and zips it with the install guide ([docs/INSTALL-next.md](docs/INSTALL-next.md)) and `get-models.sh`, giving `build/PersonalCoach-<version>-arm64.zip` (about 46 MB). The script refuses to zip a bundle that fails its signature check or holds a store, keys, recordings, logs or tests. It then unpacks the zip and checks the signature again.
+
+```bash
+scripts/package-next.sh
+```
+
+**Models** (not in the zip; about 6.5 GB). Each file is checked against a pinned SHA-256; add `--gemma` for the alternative chat model, or `--check` to see what is installed:
+
+```bash
+scripts/get-models.sh
 ```
 
 **Third-party parts:** under `.vendor/`, `python/vendor/` and Application Support; none is in git.
@@ -279,7 +291,7 @@ scripts/bundle-next.sh
 | llama.cpp `llama-server` | b12977 | `scripts/vendor-llama.sh` (checks the release SHA-256) |
 | sherpa-onnx with onnxruntime | 2.0.4 | `scripts/vendor-speakers.sh` (checks pinned SHA-256s) |
 
-Models live in `~/Library/Application Support/PersonalCoach/models` and are never in git:
+Models live in `~/Library/Application Support/PersonalCoach/models` and are never in git; `scripts/get-models.sh` downloads them:
 - `ggml-large-v3-turbo-q5_0.bin`: Whisper.
 - `qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf`: the default chat model.
 - `gemma-4-12b/gemma-4-12b-it-Q4_K_M.gguf`: the alternative chat model.
@@ -313,6 +325,7 @@ Models live in `~/Library/Application Support/PersonalCoach/models` and are neve
 - French and German accuracy on real speech.
 - A day of Slack, Gmail and Calendar reading, compared with what those apps show.
 - Whether your servers' sign-in accepts PersonalCoach's registration; the first sign-in tells.
+- The installer zip on a second Mac: it is checked here (it unpacks, the signature verifies, the bundled Python passes its self-check) but not yet installed elsewhere.
 - Whether your servers have the draft tools the stand-ins assume:
   - Gmail: `create_draft` and `create_reply_draft`.
   - Slack: `create_message_draft`.
@@ -321,7 +334,6 @@ Models live in `~/Library/Application Support/PersonalCoach/models` and are neve
 **Open points**
 - No server yet for CRM (Salesforce, Gong) briefs, Zoom, or knowledge search.
 - Backups default to the same disk. An external drive or Time Machine would survive a lost Mac.
-- onnxruntime's MIT licence text must be added to the bundle before the app is shared with anyone.
 - Windows support is tracked in [issue #1](https://github.com/Mayank-Workato/iProductive/issues/1).
 
 **Risks:** [docs/PLAN.md › Risks](docs/PLAN.md#risks).
@@ -353,4 +365,5 @@ Models live in `~/Library/Application Support/PersonalCoach/models` and are neve
 | [docs/architecture-i-apps.html](docs/architecture-i-apps.html) | The architecture diagram with build progress per app |
 | [docs/inventory.json](docs/inventory.json) | The build inventory behind the percentages |
 | [docs/PHASE1-SPIKE.md](docs/PHASE1-SPIKE.md), [docs/PHASE1-STREAMING.md](docs/PHASE1-STREAMING.md) | Why these speech engines, and how live transcription works |
+| [docs/INSTALL-next.md](docs/INSTALL-next.md) | Installing the new app from the zip (shipped inside it as INSTALL.md) |
 | [docs/INSTALL.md](docs/INSTALL.md) | Installing the old single app |
